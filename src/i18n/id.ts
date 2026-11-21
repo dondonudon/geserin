@@ -385,6 +385,10 @@ export const id: Dictionary = {
     },
     fallbackTitle: 'Rute Anda tidak ada di daftar?',
     fallbackDescription: 'Sampaikan lokasi asal & tujuan, admin kami hitung rutenya.',
+    mapTitle: 'Geserin di Semarang',
+    mapCta: 'Tampilkan Peta',
+    mapNote: 'Peta interaktif dari Google Maps',
+    mapFrameTitle: 'Peta lokasi Geserin di Semarang',
   },
 
   faq: {

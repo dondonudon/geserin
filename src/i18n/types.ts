@@ -210,6 +210,10 @@ export interface Dictionary {
     areas: Record<CoverageId, { title: string; subtitle: string }>;
     fallbackTitle: string;
     fallbackDescription: string;
+    mapTitle: string;
+    mapCta: string;
+    mapNote: string;
+    mapFrameTitle: string;
   };
 
   faq: {

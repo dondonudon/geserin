@@ -71,6 +71,7 @@ src/config/hero-intents.ts  ?layanan= intent → estimator tier mapping
 src/lib/tracking.ts       attribution + zero-drop WhatsApp dispatcher
 src/lib/structured-data.ts  MovingCompany / WebSite / FAQPage JSON-LD
 src/lib/metadata.ts       per-locale metadata + hreflang alternates
+src/lib/maps.ts           Maps profile / embed URLs, all derived from the place CID
 src/lib/formatters.ts     IDR + locale-aware date formatting
 ```
 
@@ -86,6 +87,10 @@ src/lib/formatters.ts     IDR + locale-aware date formatting
 - **Any user-facing copy** → `src/i18n/id.ts` first, then mirror it in
   `src/i18n/en.ts`. TypeScript fails the build if the two dictionaries drift.
   The FAQ, hero headlines, navigation labels and metadata all come from there.
+- **Google Maps profile / address** → `site.maps` in `src/config/site.ts` (place
+  CID, coordinates, postal address). The footer link, the click-to-load embed in
+  the coverage section and the `MovingCompany` JSON-LD all derive from it, so the
+  NAP data cannot drift from the Google listing.
 - **Ads message-match** → `src/config/hero-intents.ts`. Supported:
   `?layanan=kantor`, `?layanan=kos`, `?layanan=rumah`. The parameter works on
   both locales and survives a language switch.

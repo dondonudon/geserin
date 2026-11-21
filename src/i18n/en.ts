@@ -388,6 +388,10 @@ export const en: Dictionary = {
     },
     fallbackTitle: 'Do not see your route?',
     fallbackDescription: 'Send us your origin and destination and we will price the route.',
+    mapTitle: 'Geserin in Semarang',
+    mapCta: 'Show the Map',
+    mapNote: 'Interactive map from Google Maps',
+    mapFrameTitle: 'Map of the Geserin location in Semarang',
   },
 
   faq: {

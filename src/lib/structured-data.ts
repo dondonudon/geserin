@@ -1,5 +1,6 @@
 import { site } from '@/config/site';
 import type { Dictionary } from '@/i18n/types';
+import { mapsCanonicalUrl } from '@/lib/maps';
 
 /**
  * JSON-LD for the landing page:
@@ -28,20 +29,25 @@ export function buildHomeStructuredData(dict: Dictionary): unknown[] {
     email: site.email,
     priceRange: '$$',
     currenciesAccepted: 'IDR',
+    /**
+     * Address, coordinates and map all come from the owner's Google Business
+     * Profile, so the NAP data here matches what Google already publishes.
+     */
     address: {
       '@type': 'PostalAddress',
-      addressLocality: 'Semarang',
-      addressRegion: 'Jawa Tengah',
-      addressCountry: 'ID',
+      streetAddress: site.maps.address.street,
+      addressLocality: site.maps.address.locality,
+      addressRegion: site.maps.address.region,
+      postalCode: site.maps.address.postalCode,
+      addressCountry: site.maps.address.country,
     },
-    /** Confirmed from the Google Business Profile; no street address is published. */
     geo: {
       '@type': 'GeoCoordinates',
       latitude: site.maps.latitude,
       longitude: site.maps.longitude,
     },
-    hasMap: site.maps.canonical,
-    sameAs: [site.maps.canonical],
+    hasMap: mapsCanonicalUrl(),
+    sameAs: [mapsCanonicalUrl()],
     areaServed: site.serviceAreas.map((name) => ({
       '@type': 'AdministrativeArea',
       name,
