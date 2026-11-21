@@ -45,6 +45,8 @@ export function CostEstimatorSection({ dict }: { dict: Dictionary }) {
     addonFurniture,
     moveDate,
     destination,
+    contactName,
+    contactPhone,
     minDate,
     setProperty,
     setRoute,
@@ -52,6 +54,8 @@ export function CostEstimatorSection({ dict }: { dict: Dictionary }) {
     setAddonFurniture,
     setMoveDate,
     setDestination,
+    setContactName,
+    setContactPhone,
   } = useEstimator();
 
   const copy = dict.estimator;
@@ -284,6 +288,52 @@ export function CostEstimatorSection({ dict }: { dict: Dictionary }) {
                 />
                 <p className="mt-2 text-xs text-slate-500">{copy.dateNote}</p>
               </div>
+
+              <fieldset>
+                <legend className="flex items-center gap-2 text-sm font-extrabold text-navy-900">
+                  <span className="flex h-5 w-5 items-center justify-center rounded-full bg-emerald-500 text-[11px] font-extrabold text-white">
+                    5
+                  </span>
+                  {copy.contactLegend}{' '}
+                  <span className="font-medium text-slate-500">{copy.contactOptional}</span>
+                </legend>
+                <p className="mt-1.5 text-xs leading-relaxed text-slate-500">
+                  {copy.contactHelper}
+                </p>
+                <div className="mt-2.5 grid grid-cols-1 gap-3 sm:grid-cols-2">
+                  <div>
+                    <label htmlFor="contact-name" className="sr-only">
+                      {copy.nameLabel}
+                    </label>
+                    <input
+                      id="contact-name"
+                      type="text"
+                      value={contactName}
+                      onChange={(event) => setContactName(event.target.value)}
+                      maxLength={80}
+                      autoComplete="name"
+                      placeholder={copy.namePlaceholder}
+                      className="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-3 text-sm font-semibold text-navy-900 outline-none transition placeholder:font-normal placeholder:text-slate-400 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500"
+                    />
+                  </div>
+                  <div>
+                    <label htmlFor="contact-phone" className="sr-only">
+                      {copy.phoneLabel}
+                    </label>
+                    <input
+                      id="contact-phone"
+                      type="tel"
+                      inputMode="tel"
+                      value={contactPhone}
+                      onChange={(event) => setContactPhone(event.target.value)}
+                      maxLength={20}
+                      autoComplete="tel"
+                      placeholder={copy.phonePlaceholder}
+                      className="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-3 text-sm font-semibold text-navy-900 outline-none transition placeholder:font-normal placeholder:text-slate-400 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500"
+                    />
+                  </div>
+                </div>
+              </fieldset>
             </form>
 
             <aside
@@ -354,6 +404,16 @@ export function CostEstimatorSection({ dict }: { dict: Dictionary }) {
                   sourceSection="cost_estimator_cta"
                   estimatedValue={estimate.min}
                   message={message}
+                  contact={{ name: contactName, phone: contactPhone }}
+                  leadContext={{
+                    service: propertyCopy.label,
+                    route: routeCopy.label,
+                    destination: destination.trim() || undefined,
+                    moveDate: moveDate || undefined,
+                    estimateMin: estimate.min,
+                    estimateMax: estimate.max,
+                  }}
+                  locale={dict.locale}
                   className="flex w-full items-center justify-center gap-2 rounded-xl bg-emerald-500 px-5 py-4 text-sm font-bold text-white shadow-lg shadow-emerald-500/20 transition-colors hover:bg-emerald-600"
                 >
                   <Send aria-hidden="true" className="h-4 w-4" />

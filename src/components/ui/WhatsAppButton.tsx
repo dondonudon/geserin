@@ -2,6 +2,7 @@
 
 import type { ReactNode } from 'react';
 import { cn } from '@/lib/cn';
+import type { LeadContact, LeadContext } from '@/lib/lead-intake';
 import { handleWhatsAppConversion } from '@/lib/tracking';
 
 interface WhatsAppButtonProps {
@@ -10,6 +11,16 @@ interface WhatsAppButtonProps {
   /** Section identifier used in analytics, e.g. `hero_cta`. */
   sourceSection: string;
   estimatedValue?: number;
+  /**
+   * Optional contact captured on the page. When both fields are usable the lead
+   * is also persisted to the dashboard, so a visitor who never actually sends
+   * the WhatsApp message is still followable.
+   */
+  contact?: LeadContact;
+  /** Estimator snapshot forwarded with the persisted lead. */
+  leadContext?: LeadContext;
+  /** Page locale, recorded on the persisted lead. */
+  locale?: string;
   className?: string;
   children: ReactNode;
   'aria-label'?: string;
@@ -23,6 +34,9 @@ export function WhatsAppButton({
   message,
   sourceSection,
   estimatedValue = 0,
+  contact,
+  leadContext,
+  locale,
   className,
   children,
   'aria-label': ariaLabel,
@@ -31,7 +45,16 @@ export function WhatsAppButton({
     <button
       type="button"
       aria-label={ariaLabel}
-      onClick={() => handleWhatsAppConversion({ message, sourceSection, estimatedValue })}
+      onClick={() =>
+        handleWhatsAppConversion({
+          message,
+          sourceSection,
+          estimatedValue,
+          contact,
+          leadContext,
+          locale,
+        })
+      }
       className={cn('cursor-pointer', className)}
     >
       {children}

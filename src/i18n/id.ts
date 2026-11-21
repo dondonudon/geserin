@@ -261,6 +261,14 @@ export const id: Dictionary = {
       'Rute di luar pilihan di atas tetap bisa. Tulis kota tujuan Anda — admin memberi penawaran pastinya.',
     dateLabel: 'Perkiraan Tanggal Pindahan',
     dateNote: 'Kosongkan jika belum pasti — admin bantu cek ketersediaan armada.',
+    contactLegend: 'Data Kontak',
+    contactOptional: '(opsional)',
+    contactHelper:
+      'Isi nama dan nomor WhatsApp agar tim kami bisa menyiapkan penawaran dan menghubungi Anda, meskipun chat belum sempat terkirim.',
+    nameLabel: 'Nama',
+    namePlaceholder: 'Nama Anda',
+    phoneLabel: 'Nomor WhatsApp',
+    phonePlaceholder: '08xxxxxxxxxx',
     addons: {
       packing: {
         title: 'Full Packing & Material Kemas',

@@ -9,6 +9,13 @@
  */
 
 import { analytics, site } from '@/config/site';
+import {
+	isUsableContact,
+	normalizeLeadPhone,
+	sendLeadToDashboard,
+	type LeadContact,
+	type LeadContext,
+} from '@/lib/lead-intake';
 
 export const ATTRIBUTION_KEY = 'geserin_attribution';
 
@@ -33,6 +40,16 @@ export interface WhatsAppConversionOptions {
   estimatedValue?: number;
   /** Pre-filled message body. The attribution tag is appended automatically. */
   message: string;
+  /**
+   * Optional contact captured alongside the message (currently only on the
+   * estimator). When present and valid, the lead is persisted to the dashboard
+   * in addition to the WhatsApp hand-off.
+   */
+  contact?: LeadContact;
+  /** Estimator snapshot forwarded with the persisted lead. */
+  leadContext?: LeadContext;
+  /** Active page locale; recorded so the operator knows which copy the lead saw. */
+  locale?: string;
 }
 
 declare global {
@@ -151,6 +168,35 @@ export function buildWhatsAppUrl(message: string): string {
 let isRedirecting = false;
 
 /**
+ * Persist the lead to the dashboard before the WhatsApp hand-off. No-ops unless
+ * the dashboard is configured and the visitor actually left a usable contact —
+ * the estimator's contact fields are optional, so most conversions still only
+ * produce a WhatsApp message.
+ */
+function persistLead({
+  sourceSection,
+  contact,
+  leadContext,
+  locale,
+}: Pick<WhatsAppConversionOptions, 'sourceSection' | 'contact' | 'leadContext' | 'locale'>): void {
+  if (!site.dashboardUrl || !contact || !isUsableContact(contact)) return;
+
+  const phone = normalizeLeadPhone(contact.phone);
+  if (!phone) return;
+
+  sendLeadToDashboard(
+    {
+      ...leadContext,
+      name: contact.name.trim(),
+      phone,
+      sourceSection,
+      locale: locale ?? 'id',
+    },
+    getAttribution(),
+  );
+}
+
+/**
  * Fires every configured lead signal, then hands the user to WhatsApp.
  * Never use a raw `<a href="https://wa.me/...">` on a primary CTA.
  */
@@ -158,12 +204,19 @@ export function handleWhatsAppConversion({
   sourceSection,
   estimatedValue = 0,
   message,
+  contact,
+  leadContext,
+  locale,
 }: WhatsAppConversionOptions): void {
   if (!isBrowser() || isRedirecting) return;
   isRedirecting = true;
 
   const finalMessage = `${message}\n\n${getAttributionTag()}`;
   const whatsappUrl = buildWhatsAppUrl(finalMessage);
+
+  // 0. Persist the lead while we still control the JS thread. `keepalive` lets
+  //    the request outlive the navigation (see lib/lead-intake.ts).
+  persistLead({ sourceSection, contact, leadContext, locale });
 
   let hasNavigated = false;
 

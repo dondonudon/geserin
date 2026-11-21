@@ -264,6 +264,14 @@ export const en: Dictionary = {
       'Any route outside these zones still works. Type your destination city and our team will quote it.',
     dateLabel: 'Planned Moving Date',
     dateNote: 'Leave blank if you are unsure — we will check fleet availability for you.',
+    contactLegend: 'Contact Details',
+    contactOptional: '(optional)',
+    contactHelper:
+      'Add your name and WhatsApp number so our team can prepare a quote and reach you even if the chat is not sent.',
+    nameLabel: 'Name',
+    namePlaceholder: 'Your name',
+    phoneLabel: 'WhatsApp number',
+    phonePlaceholder: '08xxxxxxxxxx',
     addons: {
       packing: {
         title: 'Full Packing & Materials',
