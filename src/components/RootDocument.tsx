@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import { Analytics } from '@/components/analytics/Analytics';
+import { Analytics as VercelAnalytics } from '@vercel/analytics/next';
 import type { Dictionary } from '@/i18n/types';
 import { jakarta } from '@/lib/font';
 import '@/app/globals.css';
@@ -24,6 +25,7 @@ export function RootDocument({ dict, children }: { dict: Dictionary; children: R
         </a>
         {children}
         <Analytics />
+        <VercelAnalytics />
       </body>
     </html>
   );
