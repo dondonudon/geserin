@@ -34,6 +34,14 @@ export function buildHomeStructuredData(dict: Dictionary): unknown[] {
       addressRegion: 'Jawa Tengah',
       addressCountry: 'ID',
     },
+    /** Confirmed from the Google Business Profile; no street address is published. */
+    geo: {
+      '@type': 'GeoCoordinates',
+      latitude: site.maps.latitude,
+      longitude: site.maps.longitude,
+    },
+    hasMap: site.maps.canonical,
+    sameAs: [site.maps.canonical],
     areaServed: site.serviceAreas.map((name) => ({
       '@type': 'AdministrativeArea',
       name,
@@ -50,8 +58,9 @@ export function buildHomeStructuredData(dict: Dictionary): unknown[] {
           'Saturday',
           'Sunday',
         ],
-        opens: '07:00',
-        closes: '21:00',
+        // Google reads a 24-hour business as 00:00–23:59.
+        opens: '00:00',
+        closes: '23:59',
       },
     ],
     hasOfferCatalog: {

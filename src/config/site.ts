@@ -37,6 +37,21 @@ export const site = {
   waDisplay: readEnv(process.env.NEXT_PUBLIC_WHATSAPP_DISPLAY, '+62 812-3456-7890'),
   email: readEnv(process.env.NEXT_PUBLIC_CONTACT_EMAIL, 'halo@geserin.com'),
   serviceAreas: ['Semarang', 'Ungaran', 'Salatiga', 'Surakarta', 'Yogyakarta', 'Jawa Tengah'],
+  /**
+   * Google Business Profile.
+   *
+   * `profile` is the owner's share link (short, stable, always resolves) and is
+   * what the footer links to. `canonical` is the resolved CID URL, used in
+   * structured data so crawlers do not follow a redirect. Coordinates come from
+   * the profile itself — they are the only location data confirmed by the owner,
+   * so no street address is published here.
+   */
+  maps: {
+    profile: 'https://maps.app.goo.gl/KGa1eoHZhVTCEmMNA',
+    canonical: 'https://www.google.com/maps?cid=1286253831957360803',
+    latitude: -7.0040098,
+    longitude: 110.4823256,
+  },
 } as const;
 
 /**
