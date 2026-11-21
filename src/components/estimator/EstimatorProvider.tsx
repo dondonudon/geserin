@@ -23,6 +23,9 @@ interface EstimatorContextValue {
   moveDate: string;
   /** Free-text destination, e.g. "Jakarta Selatan". Optional. */
   destination: string;
+  /** Optional contact captured on the estimator so the dashboard can follow up. */
+  contactName: string;
+  contactPhone: string;
   /** Active Search Ads message-match, `null` for organic traffic. */
   intent: ServiceIntent | null;
   minDate: string;
@@ -32,6 +35,8 @@ interface EstimatorContextValue {
   setAddonFurniture: (enabled: boolean) => void;
   setMoveDate: (value: string) => void;
   setDestination: (value: string) => void;
+  setContactName: (value: string) => void;
+  setContactPhone: (value: string) => void;
   /** Package card CTA: select the tier, track it, then scroll to #simulasi. */
   selectPackage: (property: PropertyType) => void;
 }
@@ -55,6 +60,8 @@ export function EstimatorProvider({
   const [addonFurniture, setAddonFurnitureState] = useState(false);
   const [moveDate, setMoveDateState] = useState('');
   const [destination, setDestinationState] = useState('');
+  const [contactName, setContactNameState] = useState('');
+  const [contactPhone, setContactPhoneState] = useState('');
   const [minDate, setMinDate] = useState('');
   const [intent, setIntent] = useState<ServiceIntent | null>(null);
 
@@ -113,6 +120,14 @@ export function EstimatorProvider({
     setDestinationState(value.slice(0, 80));
   }, []);
 
+  const setContactName = useCallback((value: string) => {
+    setContactNameState(value.slice(0, 80));
+  }, []);
+
+  const setContactPhone = useCallback((value: string) => {
+    setContactPhoneState(value.slice(0, 20));
+  }, []);
+
   const selectPackage = useCallback(
     (next: PropertyType) => {
       setPropertyState(next);
@@ -141,6 +156,8 @@ export function EstimatorProvider({
       addonFurniture,
       moveDate,
       destination,
+      contactName,
+      contactPhone,
       intent,
       minDate,
       setProperty,
@@ -149,6 +166,8 @@ export function EstimatorProvider({
       setAddonFurniture,
       setMoveDate,
       setDestination,
+      setContactName,
+      setContactPhone,
       selectPackage,
     }),
     [
@@ -158,6 +177,8 @@ export function EstimatorProvider({
       addonFurniture,
       moveDate,
       destination,
+      contactName,
+      contactPhone,
       intent,
       minDate,
       setProperty,
@@ -166,6 +187,8 @@ export function EstimatorProvider({
       setAddonFurniture,
       setMoveDate,
       setDestination,
+      setContactName,
+      setContactPhone,
       selectPackage,
     ],
   );

@@ -161,6 +161,13 @@ export interface Dictionary {
     destinationHelper: string;
     dateLabel: string;
     dateNote: string;
+    contactLegend: string;
+    contactOptional: string;
+    contactHelper: string;
+    nameLabel: string;
+    namePlaceholder: string;
+    phoneLabel: string;
+    phonePlaceholder: string;
     addons: {
       packing: { title: string; description: string; feeLabel: string };
       furniture: { title: string; description: string; feeLabel: string };

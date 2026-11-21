@@ -36,6 +36,13 @@ export const site = {
   /** Human-readable version of the number for the footer. */
   waDisplay: readEnv(process.env.NEXT_PUBLIC_WHATSAPP_DISPLAY, '+62 812-3456-7890'),
   email: readEnv(process.env.NEXT_PUBLIC_CONTACT_EMAIL, 'halo@geserin.com'),
+  /**
+   * Origin of the internal operations dashboard (geserin-ops). Leads captured on
+   * this page are POSTed here before the WhatsApp hand-off — see
+   * `src/lib/lead-intake.ts`. Empty string disables the hand-off entirely, which
+   * is the safe default if the dashboard is not deployed yet.
+   */
+  dashboardUrl: readEnv(process.env.NEXT_PUBLIC_DASHBOARD_URL, '').replace(/\/+$/, ''),
   serviceAreas: ['Semarang', 'Ungaran', 'Salatiga', 'Surakarta', 'Yogyakarta', 'Jawa Tengah'],
   /**
    * Google Business Profile.
