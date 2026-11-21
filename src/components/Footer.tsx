@@ -1,4 +1,4 @@
-import { Clock, Mail, MapPin, MessageCircle } from 'lucide-react';
+import { Clock, Mail, MapPin, MapPinned, MessageCircle } from 'lucide-react';
 import { BrandLogo } from '@/components/BrandLogo';
 import { WhatsAppButton } from '@/components/ui/WhatsAppButton';
 import { NAV_ITEMS, site } from '@/config/site';
@@ -48,6 +48,17 @@ export function Footer({ dict }: { dict: Dictionary }) {
               <li className="flex items-start gap-2.5">
                 <MapPin aria-hidden="true" className="mt-1 h-4 w-4 shrink-0 text-emerald-400" />
                 <span>{copy.address}</span>
+              </li>
+              <li className="flex items-center gap-2.5">
+                <MapPinned aria-hidden="true" className="h-4 w-4 shrink-0 text-emerald-400" />
+                <a
+                  href={site.maps.profile}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="rounded transition-colors hover:text-white"
+                >
+                  {copy.mapsLabel}
+                </a>
               </li>
               <li className="flex items-center gap-2.5">
                 <Mail aria-hidden="true" className="h-4 w-4 shrink-0 text-emerald-400" />

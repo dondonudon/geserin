@@ -226,6 +226,7 @@ export interface Dictionary {
     navHeading: string;
     contactHeading: string;
     address: string;
+    mapsLabel: string;
     hours: string;
     /** `{year}` is replaced with the current year. */
     copyright: string;
