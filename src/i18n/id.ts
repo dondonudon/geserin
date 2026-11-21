@@ -450,7 +450,6 @@ export const id: Dictionary = {
     serviceLine: 'Jasa Pindahan & Packing Profesional Semarang',
     navHeading: 'Navigasi',
     contactHeading: 'Operasional & Kontak',
-    address: 'Kota Semarang, Jawa Tengah (Melayani Dalam Kota & Antar-Kota)',
     mapsLabel: 'Lihat profil Google Maps',
     hours: 'Buka 24 Jam Setiap Hari',
     copyright: '© {year} Geserin (geserin.com). Hak Cipta Dilindungi.',

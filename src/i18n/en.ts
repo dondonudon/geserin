@@ -453,7 +453,6 @@ export const en: Dictionary = {
     serviceLine: 'Professional Moving & Packing in Semarang',
     navHeading: 'Navigation',
     contactHeading: 'Operations & Contact',
-    address: 'Semarang, Central Java (in-city and inter-city service)',
     mapsLabel: 'View on Google Maps',
     hours: 'Open 24 hours, every day',
     copyright: '© {year} Geserin (geserin.com). All rights reserved.',

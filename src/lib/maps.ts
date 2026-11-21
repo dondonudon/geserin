@@ -24,3 +24,12 @@ export function mapsProfileUrl(): string {
 export function mapsEmbedUrl(locale: Locale): string {
   return `https://www.google.com/maps?cid=${site.maps.cid}&z=16&hl=${locale}&output=embed`;
 }
+
+/**
+ * Visible NAP line — "street, city postal code". Rendered in the footer and on
+ * the map poster so the page text matches the JSON-LD and the Google listing.
+ */
+export function mapsAddressLine(): string {
+  const { street, locality, postalCode } = site.maps.address;
+  return `${street}, ${locality} ${postalCode}`;
+}

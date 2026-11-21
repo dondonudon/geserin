@@ -3,6 +3,7 @@ import { BrandLogo } from '@/components/BrandLogo';
 import { WhatsAppButton } from '@/components/ui/WhatsAppButton';
 import { NAV_ITEMS, site } from '@/config/site';
 import type { Dictionary } from '@/i18n/types';
+import { mapsAddressLine } from '@/lib/maps';
 
 export function Footer({ dict }: { dict: Dictionary }) {
   const year = new Date().getFullYear();
@@ -47,7 +48,7 @@ export function Footer({ dict }: { dict: Dictionary }) {
             <ul className="space-y-3 text-sm text-slate-400">
               <li className="flex items-start gap-2.5">
                 <MapPin aria-hidden="true" className="mt-1 h-4 w-4 shrink-0 text-emerald-400" />
-                <span>{copy.address}</span>
+                <span>{mapsAddressLine()}</span>
               </li>
               <li className="flex items-center gap-2.5">
                 <MapPinned aria-hidden="true" className="h-4 w-4 shrink-0 text-emerald-400" />
