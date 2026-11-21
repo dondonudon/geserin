@@ -1,0 +1,239 @@
+/**
+ * Dictionary contract.
+ *
+ * `Dictionary` is the shape every locale must satisfy, so TypeScript fails the
+ * build the moment a translation drops a field. The Indonesian dictionary is
+ * the canonical one; `en.ts` is typed `satisfies Dictionary`.
+ *
+ * Nothing in here may be a function: dictionaries cross the server/client
+ * boundary as plain props, and functions are not serialisable.
+ */
+
+export type Locale = 'id' | 'en';
+
+/** Hero headline fragments; `accent` paints the phrase emerald. */
+export interface HeadlinePart {
+  text: string;
+  accent?: boolean;
+  /** Force a line break before this fragment on wide screens. */
+  break?: boolean;
+}
+
+/** Inline emphasis inside a paragraph. */
+export interface RichTextPart {
+  text: string;
+  strong?: boolean;
+  em?: boolean;
+}
+
+export type HeroIntentKey = 'default' | 'kos' | 'kantor' | 'rumah';
+
+export type PropertyId = 'kos' | 'rumah1' | 'rumah2' | 'kantor';
+export type RouteId = 'dalam_kota' | 'jateng_diy' | 'antar_provinsi';
+
+export type TrustId = 'safe' | 'fleet' | 'price';
+export type ChecklistId = 'furniture' | 'boxing' | 'loading' | 'unload';
+export type DifferentiatorId = 'packing' | 'price' | 'assembly' | 'inventory';
+export type PackageId = 'kos' | 'rumah2' | 'kantor';
+export type StepId = 'consult' | 'lock' | 'load' | 'deliver';
+export type CoverageId = 'semarang' | 'jateng' | 'antar';
+export type NavKey = 'why' | 'packages' | 'estimator' | 'process' | 'coverage' | 'faq';
+
+export interface Dictionary {
+  locale: Locale;
+  /** Value for `<html lang>`. */
+  htmlLang: string;
+  /** Open Graph locale, e.g. `id_ID`. */
+  ogLocale: string;
+  /** Canonical path of this locale. */
+  path: string;
+  /** Path of the other locale (used by the switcher). */
+  alternatePath: string;
+
+  meta: {
+    title: string;
+    description: string;
+    keywords: readonly string[];
+    ogImageAlt: string;
+    shortDescription: string;
+  };
+
+  a11y: {
+    skipToContent: string;
+    primaryNav: string;
+    mobileNav: string;
+    footerNav: string;
+    openMenu: string;
+    closeMenu: string;
+    backToTop: string;
+    backToHome: string;
+    languageLabel: string;
+    /** `{number}` is replaced with the human-readable WhatsApp number. */
+    waChatAria: string;
+  };
+
+  nav: Record<NavKey, string>;
+
+  cta: {
+    consult: string;
+    consultLong: string;
+    survey: string;
+    calculate: string;
+    calculateShort: string;
+    chat: string;
+    checkPrice: string;
+    askRoute: string;
+    askAdmin: string;
+  };
+
+  /** Pre-filled WhatsApp bodies, one per entry point. */
+  wa: {
+    navbar: string;
+    mobileMenu: string;
+    hero: string;
+    coverage: string;
+    faq: string;
+    footer: string;
+    stickyBar: string;
+    notFound: string;
+  };
+
+  hero: {
+    badges: Record<HeroIntentKey, string>;
+    headlines: Record<HeroIntentKey, readonly HeadlinePart[]>;
+    intro: readonly RichTextPart[];
+    microcopy: string;
+    trust: Record<TrustId, { title: string; caption: string }>;
+    trustOrder: readonly TrustId[];
+    card: {
+      eyebrow: string;
+      title: string;
+      badge: string;
+      origin: string;
+      destination: string;
+      checklist: Record<ChecklistId, { title: string; description: string }>;
+      checklistOrder: readonly ChecklistId[];
+      crewTitle: string;
+      crewCaption: string;
+    };
+  };
+
+  differentiators: {
+    eyebrow: string;
+    title: string;
+    description: string;
+    order: readonly DifferentiatorId[];
+    items: Record<DifferentiatorId, { title: string; description: string }>;
+  };
+
+  packages: {
+    eyebrow: string;
+    title: string;
+    description: string;
+    featuredBadge: string;
+    footnote: string;
+    order: readonly PackageId[];
+    items: Record<
+      PackageId,
+      {
+        eyebrow: string;
+        title: string;
+        description: string;
+        priceLabel: string;
+        price: string;
+        priceNote: string;
+        features: readonly string[];
+        cta: string;
+      }
+    >;
+  };
+
+  estimator: {
+    eyebrow: string;
+    title: string;
+    description: string;
+    propertyLegend: string;
+    routeLegend: string;
+    addonsLegend: string;
+    destinationLabel: string;
+    destinationOptional: string;
+    destinationPlaceholder: string;
+    destinationHelper: string;
+    dateLabel: string;
+    dateNote: string;
+    addons: {
+      packing: { title: string; description: string; feeLabel: string };
+      furniture: { title: string; description: string; feeLabel: string };
+    };
+    /** Shown in the WhatsApp payload when no add-on is selected. */
+    noAddons: string;
+    resultEyebrow: string;
+    fleetLabel: string;
+    crewLabel: string;
+    protectionLabel: string;
+    protectionValue: string;
+    priceLabel: string;
+    note: string;
+    zoneLabel: string;
+    destinationSummaryLabel: string;
+    cta: string;
+    subtext: string;
+    properties: Record<PropertyId, { label: string; subtitle: string; fleet: string; crew: string }>;
+    routes: Record<RouteId, { label: string; segmentLabel: string; hint: string }>;
+    message: {
+      intro: string;
+      property: string;
+      route: string;
+      destination: string;
+      fleet: string;
+      addons: string;
+      date: string;
+      estimate: string;
+      emptyDestination: string;
+      emptyDate: string;
+      outro: string;
+    };
+  };
+
+  process: {
+    eyebrow: string;
+    title: string;
+    order: readonly StepId[];
+    steps: Record<StepId, { title: string; description: string }>;
+  };
+
+  coverage: {
+    eyebrow: string;
+    title: string;
+    description: string;
+    order: readonly CoverageId[];
+    areas: Record<CoverageId, { title: string; subtitle: string }>;
+    fallbackTitle: string;
+    fallbackDescription: string;
+  };
+
+  faq: {
+    eyebrow: string;
+    title: string;
+    items: readonly { id: string; question: string; answer: string }[];
+    helpTitle: string;
+    helpDescription: string;
+  };
+
+  footer: {
+    tagline: string;
+    serviceLine: string;
+    navHeading: string;
+    contactHeading: string;
+    address: string;
+    hours: string;
+    /** `{year}` is replaced with the current year. */
+    copyright: string;
+    bottomLine: string;
+  };
+
+  notFound: {
+    title: string;
+    description: string;
+  };
+}

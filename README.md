@@ -1,0 +1,161 @@
+# Geserin — `geserin.com`
+
+Production landing page and WhatsApp conversion engine for **Geserin**, a moving
+company based in Semarang. Built as a statically rendered Next.js App Router
+site, styled with the approved Navy/Emerald design system.
+
+---
+
+## Stack
+
+| Layer | Choice |
+| --- | --- |
+| Framework | Next.js 16 (App Router, static prerender) |
+| Language | TypeScript (strict) |
+| Styling | Tailwind CSS v4 (`@theme` tokens in `src/app/globals.css`) |
+| Icons | `lucide-react` |
+| Font | Plus Jakarta Sans via `next/font/google` (self-hosted at build) |
+| Deploy | Vercel + Hostinger DNS |
+
+## Commands
+
+```bash
+npm install
+cp .env.example .env.local   # fill in the real IDs, then:
+npm run dev                  # http://localhost:3000
+npm run typecheck            # tsc --noEmit
+npm run lint                 # eslint
+npm run build                # production build (must pass before deploy)
+```
+
+## Environment variables
+
+All of them live in Vercel → Project → Settings → Environment Variables.
+Missing values are safe: the related script is simply not loaded and tracking
+calls become no-ops.
+
+| Variable | Purpose |
+| --- | --- |
+| `NEXT_PUBLIC_SITE_URL` | Canonical origin (`https://geserin.com`) |
+| `NEXT_PUBLIC_WA_NUMBER` | WhatsApp number, digits only (`62812...`) |
+| `NEXT_PUBLIC_WHATSAPP_DISPLAY` | Formatted number shown in the footer |
+| `NEXT_PUBLIC_CONTACT_EMAIL` | Footer email (`halo@geserin.com`) |
+| `NEXT_PUBLIC_GTM_ID` | Google Tag Manager container (optional) |
+| `NEXT_PUBLIC_GA_MEASUREMENT_ID` | GA4 `G-…` |
+| `NEXT_PUBLIC_GOOGLE_ADS_SEND_TO` | Google Ads `AW-…/label` |
+| `NEXT_PUBLIC_META_PIXEL_ID` | Meta Pixel ID |
+
+> Load **either** GTM **or** the direct GA4 tag, not both, otherwise page views
+> are counted twice. Google Ads conversion calls always go through `gtag()`, so
+> the Ads ID must be present even when GTM is the container.
+
+## Project structure
+
+```
+public/assets/            official logo SVGs (cropped to ink bounds)
+public/assets/logo-mark-* mark-only exports (source for the app icon)
+public/og-image.png       WhatsApp / social link preview
+public/apple-touch-icon.png
+src/app/(id)/             root layout + page for /        (html lang="id")
+src/app/(en)/             root layout + page for /en      (html lang="en")
+src/app/global-not-found.tsx  document-level 404 for both locales
+src/i18n/id.ts            Indonesian copy (canonical dictionary)
+src/i18n/en.ts            English copy (typed against the same contract)
+src/i18n/types.ts         the Dictionary contract both files must satisfy
+src/components/           one component per page section
+src/components/LandingPage.tsx  page composition shared by both locales
+src/components/estimator/ shared estimator state (URL intent, presets)
+src/config/site.ts        env-backed contact + analytics config + nav anchors
+src/config/pricing.ts     zone pricing matrix (single source of truth)
+src/config/hero-intents.ts  ?layanan= intent → estimator tier mapping
+src/lib/tracking.ts       attribution + zero-drop WhatsApp dispatcher
+src/lib/structured-data.ts  MovingCompany / WebSite / FAQPage JSON-LD
+src/lib/metadata.ts       per-locale metadata + hreflang alternates
+src/lib/formatters.ts     IDR + locale-aware date formatting
+```
+
+## Where to edit things
+
+- **Prices** → `src/config/pricing.ts`. Never hardcode rupiah in components; the
+  estimator and the WhatsApp summary both read this file. The estimator uses
+  three pricing **zones** plus a free-text destination: the zone sets the range,
+  the destination is carried into the WhatsApp lead so routes outside the three
+  buckets (e.g. Balikpapan) still reach sales with a manual-quote request.
+- **Fleet / crew names, labels, route hints** → `src/i18n/*`, keyed by the ids in
+  `pricing.ts`. They are translated copy, so they live with the rest of the copy.
+- **Any user-facing copy** → `src/i18n/id.ts` first, then mirror it in
+  `src/i18n/en.ts`. TypeScript fails the build if the two dictionaries drift.
+  The FAQ, hero headlines, navigation labels and metadata all come from there.
+- **Ads message-match** → `src/config/hero-intents.ts`. Supported:
+  `?layanan=kantor`, `?layanan=kos`, `?layanan=rumah`. The parameter works on
+  both locales and survives a language switch.
+- **Logo** → replace `public/assets/logo-geserin-light.svg` (light surfaces) and
+  `logo-geserin-dark.svg` (navy footer). Keep the artwork cropped to its ink
+  bounds, otherwise the built-in whitespace makes the logo render tiny.
+  The supplied exports are named by foreground colour, which is the opposite
+  convention — the current mapping is:
+  `Geserin_Logo_Dark.svg` → `logo-geserin-light.svg`, and vice versa.
+
+## Conversion architecture (do not bypass)
+
+1. `initAttribution()` persists `utm_*`, `gclid`, `fbclid` in `sessionStorage`
+   on landing.
+2. Every primary CTA is a `<WhatsAppButton>`, never a raw `wa.me` anchor.
+3. `handleWhatsAppConversion()` fires Meta `Lead`, GA4 `generate_lead`, and the
+   Google Ads `conversion` event, then redirects inside `event_callback` **or**
+   after a guaranteed 300 ms timeout — mobile in-app browsers suspend JS on app
+   switch, which is how leads silently disappear.
+4. The message always ends with `[Ref: GADS | campaign]`, `[Ref: META | …]`, or
+   `[Ref: ORGANIC]` so sales can attribute leads in the CRM.
+5. Estimator interactions fire `calculator_interact` (micro-conversion), and the
+   estimated minimum value is forwarded as the lead value for value-based
+   bidding.
+
+## Languages
+
+The site is bilingual, Indonesian first.
+
+| URL | Locale | `<html lang>` |
+| --- | --- | --- |
+| `/` | Indonesian (default) | `id` |
+| `/en` | English | `en` |
+
+Both routes are statically prerendered. They are separate root route groups
+(`app/(id)` and `app/(en)`) purely so each can own its `<html lang>` — a nested
+layout cannot change that attribute, and an English page announced as Indonesian
+is misread by screen readers. The switcher is therefore a real link, not a state
+toggle, and it carries `?layanan=` across so Search Ads message-match survives.
+
+`src/i18n/types.ts` defines `Dictionary`; `id.ts` is the canonical copy and
+`en.ts` is declared `satisfies Dictionary`, so a missing key is a type error.
+
+## SEO
+
+- Static prerender, canonical URL per locale, `hreflang` alternates (`id-ID`,
+  `en`, `x-default`), `sitemap.xml` listing both languages, `robots.txt`.
+- `MovingCompany`, `WebSite`, and `FAQPage` JSON-LD are generated from the same
+  dictionary the UI renders, including `inLanguage`, so structured data and
+  visible content cannot diverge.
+
+## Deploy
+
+1. Import the repo into Vercel (framework preset: Next.js, no extra config).
+2. Add the environment variables above.
+3. Point `geserin.com` in Hostinger DNS to Vercel, then set the domain in Vercel.
+4. Keep `halo@geserin.com` on Hostinger MX records — the site does not host mail.
+
+## Known brand constraint
+
+The design system mandates white text on `emerald-500` (`#10B981`) for conversion
+buttons and `emerald-600` (`#059669`) for small uppercase eyebrow labels. Both
+pairings are below WCAG AA (~2.5:1 and ~3.8:1). They are kept because they are
+the approved brand treatment; every button uses bold labels, generous size, and
+a visible focus ring.
+
+An automated axe audit reports exactly one rule category — `color-contrast` —
+and no structural, ARIA, label, or heading-order issues. If strict AA is ever
+required, the minimal fix is:
+- buttons → background `emerald-700` (`#047857`) with white text;
+- eyebrows/badges → text `emerald-700` instead of `emerald-600`.
+
+Both changes stay inside the approved emerald ramp and do not affect layout.

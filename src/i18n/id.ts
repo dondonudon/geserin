@@ -1,0 +1,452 @@
+import type { Dictionary } from './types';
+
+/**
+ * Indonesian copy — the canonical dictionary.
+ *
+ * The site defaults to `id`, so this file is the source of truth: edit wording
+ * here first, then mirror the change in `en.ts`.
+ */
+export const id: Dictionary = {
+  locale: 'id',
+  htmlLang: 'id',
+  ogLocale: 'id_ID',
+  path: '/',
+  alternatePath: '/en',
+
+  meta: {
+    title: 'Geserin — Jasa Pindahan Rumah, Kos & Kantor Profesional Semarang',
+    description:
+      'Layanan jasa pindahan terima beres di Semarang, Jawa Tengah & antar-kota. Full packing, bongkar pasang furnitur, armada pindahan, dan harga transparan di awal.',
+    keywords: [
+      'jasa pindahan semarang',
+      'jasa pindahan rumah semarang',
+      'jasa pindahan kos semarang',
+      'jasa pindahan kantor semarang',
+      'jasa packing pindahan jawa tengah',
+      'jasa pindahan antar kota',
+      'sewa truk pindahan semarang',
+      'pindahan terima beres',
+    ],
+    ogImageAlt: 'Geserin — Jasa Pindahan Terima Beres Semarang, Jawa Tengah & Antar-Kota',
+    shortDescription: 'Jasa pindahan terima beres di Semarang, Jawa Tengah & antar-kota.',
+  },
+
+  a11y: {
+    skipToContent: 'Lewati ke konten utama',
+    primaryNav: 'Navigasi utama',
+    mobileNav: 'Navigasi seluler',
+    footerNav: 'Navigasi footer',
+    openMenu: 'Buka menu',
+    closeMenu: 'Tutup menu',
+    backToTop: 'kembali ke atas',
+    backToHome: 'kembali ke beranda',
+    languageLabel: 'Bahasa situs',
+    waChatAria: 'Chat WhatsApp Geserin di {number}',
+  },
+
+  nav: {
+    why: 'Kenapa Geserin',
+    packages: 'Paket Layanan',
+    estimator: 'Simulasi Biaya',
+    process: 'Cara Kerja',
+    coverage: 'Area Layanan',
+    faq: 'FAQ',
+  },
+
+  cta: {
+    consult: 'Konsultasi WA',
+    consultLong: 'Konsultasi via WhatsApp',
+    survey: 'Survei & Konsultasi Gratis',
+    calculate: 'Hitung Estimasi Biaya',
+    calculateShort: 'Hitung Biaya',
+    chat: 'Chat WhatsApp',
+    checkPrice: 'Cek Harga',
+    askRoute: 'Tanya Rute via WhatsApp',
+    askAdmin: 'Tanya Admin',
+  },
+
+  wa: {
+    navbar: 'Halo *Geserin*, saya ingin konsultasi jadwal dan biaya pindahan.',
+    mobileMenu: 'Halo *Geserin*, saya ingin konsultasi jadwal dan biaya pindahan.',
+    hero: 'Halo *Geserin*, saya ingin konsultasi dan menjadwalkan survei gratis untuk pindahan.',
+    coverage: 'Halo *Geserin*, saya ingin menanyakan rute pindahan dari dan ke lokasi berikut.',
+    faq: 'Halo *Geserin*, saya ingin menanyakan hal lain seputar jasa pindahan.',
+    footer: 'Halo *Geserin*, saya ingin konsultasi jadwal dan biaya pindahan.',
+    stickyBar: 'Halo *Geserin*, saya ingin konsultasi jadwal & estimasi pindahan.',
+    notFound: 'Halo *Geserin*, saya ingin bertanya seputar jasa pindahan.',
+  },
+
+  hero: {
+    badges: {
+      default: 'Jasa Pindahan Profesional Semarang, Jateng & Antar-Kota',
+      kantor: 'Jasa Pindahan Kantor, Ruko & Komersial Semarang',
+      kos: 'Jasa Pindahan Kos & Apartemen Semarang',
+      rumah: 'Jasa Pindahan Rumah Keluarga Semarang & Luar Kota',
+    },
+    headlines: {
+      default: [
+        { text: 'Pindahan Beres Tanpa Stres, ' },
+        { text: 'Dari', break: true },
+        { text: ' Kemas', accent: true },
+        { text: ' Hingga ' },
+        { text: 'Tata Ulang.', accent: true },
+      ],
+      kantor: [
+        { text: 'Relokasi Kantor Rapi ' },
+        { text: 'Tanpa Ganggu ', break: true },
+        { text: 'Operasional', accent: true },
+        { text: ' Bisnis Anda.' },
+      ],
+      kos: [
+        { text: 'Pindahan Kos & Apartemen ' },
+        { text: 'Cepat, Praktis', accent: true, break: true },
+        { text: ' & Terima Beres.' },
+      ],
+      rumah: [
+        { text: 'Pindahan Rumah Terima Beres, ' },
+        { text: 'Dari', break: true },
+        { text: ' Kemas', accent: true },
+        { text: ' Hingga ' },
+        { text: 'Tata Ulang.', accent: true },
+      ],
+    },
+    intro: [
+      {
+        text: 'Tinggalkan cara pindahan lama yang bikin capek dan khawatir barang lecet. Tim terlatih ',
+      },
+      { text: 'Geserin', strong: true },
+      { text: ' menangani ' },
+      { text: 'packing', em: true },
+      {
+        text: ' material tebal, bongkar pasang furnitur, hingga penataan di lokasi baru dengan harga pasti di awal.',
+      },
+    ],
+    microcopy:
+      'Gratis konsultasi & survei area Semarang • Respon admin < 5 menit • Harga transparan di awal',
+    trustOrder: ['safe', 'fleet', 'price'],
+    trust: {
+      safe: { title: '100% Aman', caption: 'Garansi & proteksi barang' },
+      fleet: { title: 'Armada', caption: 'Blind Van–CDD' },
+      price: { title: 'Fix Price', caption: 'Tanpa biaya siluman' },
+    },
+    card: {
+      eyebrow: 'Standar Operasional Geserin',
+      title: 'Checklist Pindahan Terima Beres',
+      badge: 'Terjadwal',
+      origin: 'Banyumanik, Semarang',
+      destination: 'Lokasi Baru',
+      checklistOrder: ['furniture', 'boxing', 'loading', 'unload'],
+      checklist: {
+        furniture: {
+          title: 'Wrapping & Proteksi Furnitur',
+          description: 'Sofa, kasur & lemari dibalut bubble wrap & moving blanket.',
+        },
+        boxing: {
+          title: 'Labeling Kardus Per Ruangan',
+          description: 'Setiap boks diberi kode ruangan & daftar isi agar tidak tertukar.',
+        },
+        loading: {
+          title: 'Loading & Penataan Muatan',
+          description: 'Barang dimuat dan ditata di armada sesuai volume dan rute pindahan.',
+        },
+        unload: {
+          title: 'Bongkar & Penataan Ulang',
+          description: 'Ranjang & lemari dirakit kembali di posisi yang Anda inginkan.',
+        },
+      },
+      crewTitle: 'Tim Terlatih Geserin',
+      crewCaption: 'Termasuk material packing',
+    },
+  },
+
+  differentiators: {
+    eyebrow: 'Standar Baru Jasa Pindahan',
+    title: 'Kenapa Pindahan Pakai Geserin?',
+    description:
+      'Kami merancang proses pindahan yang rapi dan terukur—bukan sekadar sewa truk lepas kunci tanpa perlindungan barang.',
+    order: ['packing', 'price', 'assembly', 'inventory'],
+    items: {
+      packing: {
+        title: 'Terima Beres (Full Packing)',
+        description:
+          'Kardus tebal, bubble wrap, stretch film, hingga selimut pelindung kami siapkan. Anda tidak perlu repot belanja material kemas sendiri.',
+      },
+      price: {
+        title: 'Harga Transparan di Awal',
+        description:
+          'Rincian biaya armada, kru, dan material disepakati sebelum hari-H. Bebas drama negosiasi ulang atau pungutan tambahan di lokasi.',
+      },
+      assembly: {
+        title: 'Bongkar Pasang Furnitur',
+        description:
+          'Tim kami dilengkapi peralatan pertukangan untuk membongkar lemari besar, ranjang, meja kerja, serta memasangnya kembali secara presisi.',
+      },
+      inventory: {
+        title: 'Inventaris & Garansi Aman',
+        description:
+          'Pencatatan jumlah boks dan barang pecah belah saat muat dan bongkar, didukung jaminan perlindungan untuk ketenangan Anda.',
+      },
+    },
+  },
+
+  packages: {
+    eyebrow: 'Pilihan Layanan Fleksibel',
+    title: 'Pilih Paket Sesuai Skala Pindahan',
+    description:
+      'Mulai dari pindahan kamar kos di area kampus Semarang hingga relokasi kantor antar-kota.',
+    featuredBadge: 'Paling Favorit',
+    footnote: 'Langsung terisi di simulasi biaya',
+    order: ['kos', 'rumah2', 'kantor'],
+    items: {
+      kos: {
+        eyebrow: 'Praktis & Cepat',
+        title: 'Geser Kos & Apartemen',
+        description: 'Ideal untuk mahasiswa, profesional muda, atau hunian tipe Studio / 1BR.',
+        priceLabel: 'Estimasi mulai dari',
+        price: 'Rp 450rb',
+        priceNote: '/ trip dalam kota',
+        features: [
+          'Armada Blind Van / Pick-up Box',
+          '2 Kru Angkut sigap & ramah',
+          'Gratis 5 kardus standar & stretch film',
+          'Bantu angkut hingga ke dalam unit/kamar',
+        ],
+        cta: 'Simulasikan Paket Ini',
+      },
+      rumah2: {
+        eyebrow: 'Terima Beres Total',
+        title: 'Geser Rumah Keluarga',
+        description: 'Solusi pindahan lengkap untuk rumah 2–4 kamar tidur beserta seluruh perabot.',
+        priceLabel: 'Estimasi mulai dari',
+        price: 'Rp 1,45jt',
+        priceNote: '/ paket all-in',
+        features: [
+          'Armada Truk Engkel / CDD Box berkapasitas besar',
+          '4–5 Kru Spesialis packing & teknisi furnitur',
+          'Full Material Packing (kardus, bubble wrap, lakban)',
+          'Bongkar pasang lemari, tempat tidur & penataan ulang',
+        ],
+        cta: 'Simulasikan Paket Ini',
+      },
+      kantor: {
+        eyebrow: 'Korporat & B2B',
+        title: 'Geser Kantor & Usaha',
+        description: 'Relokasi kantor, ruko, klinik, atau gudang tanpa mengganggu jam operasional.',
+        priceLabel: 'Penawaran disesuaikan volume',
+        price: 'Custom',
+        priceNote: '/ gratis survei lokasi',
+        features: [
+          'Jadwal Fleksibel (malam hari atau akhir pekan)',
+          'Sistem Labeling & Inventaris per divisi/meja kerja',
+          'Proteksi khusus perangkat IT, server, & arsip dokumen',
+          'Dukungan dokumen penawaran resmi & invoice perusahaan',
+        ],
+        cta: 'Jadwalkan Survei Kantor',
+      },
+    },
+  },
+
+  estimator: {
+    eyebrow: 'Kalkulator Cepat',
+    title: 'Simulasi Armada & Estimasi Biaya',
+    description:
+      'Pilih skala properti dan rute pindahan Anda untuk melihat rekomendasi truk, jumlah kru, serta perkiraan biaya secara instan.',
+    propertyLegend: 'Jenis & Ukuran Properti',
+    routeLegend: 'Zona Rute Pindahan',
+    addonsLegend: 'Layanan Tambahan (Opsional)',
+    destinationLabel: 'Kota tujuan',
+    destinationOptional: '(opsional)',
+    destinationPlaceholder: 'Contoh: Jakarta Selatan',
+    destinationHelper:
+      'Rute di luar pilihan di atas tetap bisa. Tulis kota tujuan Anda — admin memberi penawaran pastinya.',
+    dateLabel: 'Perkiraan Tanggal Pindahan',
+    dateNote: 'Kosongkan jika belum pasti — admin bantu cek ketersediaan armada.',
+    addons: {
+      packing: {
+        title: 'Full Packing & Material Kemas',
+        description: 'Kardus tebal, bubble wrap, lakban & jasa kemas oleh kru',
+        feeLabel: '+Terima Beres',
+      },
+      furniture: {
+        title: 'Bongkar Pasang Furnitur Besar',
+        description: 'Lemari pakaian 2–4 pintu, dipan ranjang, meja kerja',
+        feeLabel: 'Teknisi',
+      },
+    },
+    noAddons: 'Angkut Standar',
+    resultEyebrow: 'Hasil Simulasi Anda',
+    fleetLabel: 'Rekomendasi Armada',
+    crewLabel: 'Jumlah Kru',
+    protectionLabel: 'Proteksi Barang',
+    protectionValue: 'Termasuk',
+    priceLabel: 'Perkiraan Rentang Biaya',
+    note: '*Estimasi awal berdasarkan rata-rata volume. Harga final dikunci setelah konsultasi daftar barang atau survei gratis.',
+    zoneLabel: 'Zona',
+    destinationSummaryLabel: 'Tujuan',
+    cta: 'Kunci Harga & Jadwal via WhatsApp',
+    subtext: 'Tanpa DP di awal • Admin langsung merespon rincian Anda',
+    properties: {
+      kos: {
+        label: 'Kos / Studio',
+        subtitle: '1 ruangan, barang pribadi',
+        fleet: 'Blind Van / Pick-up Box',
+        crew: '2 Orang',
+      },
+      rumah1: {
+        label: 'Rumah 1–2 Kamar',
+        subtitle: 'Perabot keluarga standar',
+        fleet: 'Truk Engkel Box (4 Roda)',
+        crew: '3 – 4 Orang',
+      },
+      rumah2: {
+        label: 'Rumah 3+ Kamar',
+        subtitle: 'Isi rumah penuh & elektronik',
+        fleet: 'Truk CDD Box (6 Roda)',
+        crew: '4 – 5 Orang',
+      },
+      kantor: {
+        label: 'Kantor / Ruko',
+        subtitle: 'Meja kerja, arsip & perangkat',
+        fleet: 'Truk Engkel / CDD Box',
+        crew: '4 – 6 Orang',
+      },
+    },
+    routes: {
+      dalam_kota: {
+        label: 'Dalam Kota Semarang & Sekitarnya',
+        segmentLabel: 'Dalam Kota',
+        hint: 'Ungaran, Mranggen, Kaliwungu, dan seluruh kecamatan Semarang.',
+      },
+      jateng_diy: {
+        label: 'Jawa Tengah & DIY',
+        segmentLabel: 'Jateng–DIY',
+        hint: 'Solo, Jogja, Magelang, Kudus, Pekalongan, Tegal.',
+      },
+      antar_provinsi: {
+        label: 'Antar Provinsi',
+        segmentLabel: 'Antar Provinsi',
+        hint: 'Jabodetabek, Bandung, Surabaya, Malang. Rute lain? Tulis kota tujuan Anda.',
+      },
+    },
+    message: {
+      intro:
+        'Halo *Geserin*, saya sudah menghitung simulasi di website dan ingin konsultasi pindahan:',
+      property: 'Properti',
+      route: 'Zona Rute',
+      destination: 'Kota Tujuan',
+      fleet: 'Armada',
+      addons: 'Layanan Tambahan',
+      date: 'Rencana Tanggal',
+      estimate: 'Estimasi Web',
+      emptyDestination: 'Belum diisi',
+      emptyDate: 'Belum ditentukan',
+      outro: 'Mohon info ketersediaan jadwal dan langkah selanjutnya. Terima kasih!',
+    },
+  },
+
+  process: {
+    eyebrow: 'Alur Kerja Sistematis',
+    title: '4 Langkah Pindahan Tanpa Ribet',
+    order: ['consult', 'lock', 'load', 'deliver'],
+    steps: {
+      consult: {
+        title: 'Konsultasi & Cek Barang',
+        description:
+          'Kirim foto/video barang via WhatsApp atau jadwalkan survei gratis ke lokasi Anda di Semarang untuk menghitung kebutuhan armada.',
+      },
+      lock: {
+        title: 'Kunci Jadwal & Harga',
+        description:
+          'Terima penawaran resmi yang transparan. Pilih tanggal dan jam kedatangan tim sesuai kenyamanan Anda.',
+      },
+      load: {
+        title: 'Packing & Muat Armada',
+        description:
+          'Tim tiba tepat waktu membawa material kemas, membongkar furnitur, melabeli boks, dan menata barang ke dalam armada.',
+      },
+      deliver: {
+        title: 'Antar & Tata di Lokasi Baru',
+        description:
+          'Barang diturunkan sesuai label ruangan, furnitur dirakit kembali, dan dicek bersama Anda hingga seluruhnya selesai.',
+      },
+    },
+  },
+
+  coverage: {
+    eyebrow: 'Jangkauan Operasional',
+    title: 'Berbasis di Semarang, Melayani Dalam Kota & Antar-Provinsi',
+    description:
+      'Armada dan kru Geserin berangkat dari Semarang. Dalam kota, antar kabupaten, atau lintas provinsi—rutenya kami hitung terbuka sejak awal.',
+    order: ['semarang', 'jateng', 'antar'],
+    areas: {
+      semarang: { title: 'Dalam Kota Semarang', subtitle: 'Same-day & jadwal harian' },
+      jateng: { title: 'Jawa Tengah & DIY', subtitle: 'Rute reguler antar-kota' },
+      antar: { title: 'Antar Provinsi', subtitle: 'Armada jarak jauh' },
+    },
+    fallbackTitle: 'Rute Anda tidak ada di daftar?',
+    fallbackDescription: 'Sampaikan lokasi asal & tujuan, admin kami hitung rutenya.',
+  },
+
+  faq: {
+    eyebrow: 'Pertanyaan Umum',
+    title: 'Sering Ditanyakan Calon Pelanggan',
+    items: [
+      {
+        id: 'material-packing',
+        question: 'Apakah kardus, bubble wrap, dan lakban sudah disediakan oleh Geserin?',
+        answer:
+          'Ya. Jika Anda memilih paket Terima Beres (Full Packing), seluruh material mulai dari kardus gelombang ganda, bubble wrap, stretch film, hingga selimut pelindung furnitur sudah kami sediakan dan kerjakan di lokasi. Anda tidak perlu berbelanja material kemas sendiri.',
+      },
+      {
+        id: 'cuaca-hujan',
+        question: 'Bagaimana jika cuaca hujan saat proses pindahan berlangsung?',
+        answer:
+          'Geserin memiliki armada box tertutup dan open box. Untuk barang yang sensitif terhadap hujan atau debu—seperti elektronik, kasur, dan dokumen—sampaikan saat konsultasi agar admin menjadwalkan unit box tertutup sesuai ketersediaan armada dan rute Anda. Pada paket Full Packing, barang juga dibungkus material pelindung sebelum dimuat.',
+      },
+      {
+        id: 'luar-kota',
+        question: 'Apakah Geserin melayani pindahan luar kota dari Semarang?',
+        answer:
+          'Tentu. Selain rute dalam kota Semarang (Tembalang, Banyumanik, Ngaliyan, Pedurungan, Semarang Barat/Timur/Tengah), kami rutin melayani rute Jawa Tengah & DIY (Solo, Jogja, Magelang, Kudus, Tegal) serta antar-provinsi ke Jabodetabek, Bandung, dan Surabaya.',
+      },
+      {
+        id: 'lead-time',
+        question: 'Berapa hari sebelumnya saya harus melakukan pemesanan?',
+        answer:
+          'Untuk pindahan rumah penuh atau kantor, kami menyarankan pemesanan minimal 3–5 hari sebelum hari-H agar jadwal armada dan kru dapat dikunci. Namun untuk pindahan mendadak dalam kota, silakan hubungi WhatsApp kami untuk cek ketersediaan armada same-day.',
+      },
+      {
+        id: 'barang-pecah-belah',
+        question: 'Bagaimana keamanan barang pecah belah dan elektronik?',
+        answer:
+          'Barang pecah belah dan elektronik dibungkus bubble wrap berlapis, diberi label FRAGILE, lalu ditempatkan di posisi khusus agar tidak tertindih. Jumlah kardus dan barang dicatat saat muat dan bongkar sebagai inventaris bersama.',
+      },
+      {
+        id: 'tambah-kru',
+        question: 'Apakah bisa menambah kru atau armada sesuai kebutuhan?',
+        answer:
+          'Bisa. Kebutuhan kru dan armada disesuaikan dengan volume barang Anda, termasuk bila lokasi lama atau baru memiliki tangga, lift terbatas, atau akses parkir yang sempit. Sampaikan kondisinya saat konsultasi atau survei gratis agar tim yang datang sudah lengkap.',
+      },
+    ],
+    helpTitle: 'Masih ada pertanyaan lain?',
+    helpDescription: 'Admin kami siap bantu memilih paket dan jadwal yang paling pas.',
+  },
+
+  footer: {
+    tagline:
+      'Partner pindahan rumah, kos, apartemen, dan kantor berbasis di Semarang. Mengutamakan keamanan barang, ketepatan waktu, dan harga yang jujur sejak awal.',
+    serviceLine: 'Jasa Pindahan & Packing Profesional Semarang',
+    navHeading: 'Navigasi',
+    contactHeading: 'Operasional & Kontak',
+    address: 'Kota Semarang, Jawa Tengah (Melayani Dalam Kota & Antar-Kota)',
+    hours: 'Setiap Hari: 07.00 – 21.00 WIB',
+    copyright: '© {year} Geserin (geserin.com). Hak Cipta Dilindungi.',
+    bottomLine: 'Jasa Pindahan & Packing Profesional Semarang • Jawa Tengah • Antar-Kota',
+  },
+
+  notFound: {
+    title: 'Halaman tidak ditemukan',
+    description:
+      'Tautan yang Anda buka mungkin sudah dipindahkan. Kembali ke beranda, atau langsung tanyakan kebutuhan pindahan Anda ke admin kami.',
+  },
+};

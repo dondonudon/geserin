@@ -1,0 +1,47 @@
+import { CostEstimatorSection } from '@/components/estimator/CostEstimatorSection';
+import { EstimatorProvider } from '@/components/estimator/EstimatorProvider';
+import { CoverageSection } from '@/components/CoverageSection';
+import { DifferentiatorsSection } from '@/components/DifferentiatorsSection';
+import { FaqSection } from '@/components/FaqSection';
+import { Footer } from '@/components/Footer';
+import { HeroSection } from '@/components/HeroSection';
+import { HowItWorksSection } from '@/components/HowItWorksSection';
+import { MobileStickyCtaBar } from '@/components/MobileStickyCtaBar';
+import { Navbar } from '@/components/Navbar';
+import { PackagesSection } from '@/components/PackagesSection';
+import type { Dictionary } from '@/i18n/types';
+import { buildHomeStructuredData, serializeJsonLd } from '@/lib/structured-data';
+
+/**
+ * The landing page body, shared by `/` (Indonesian) and `/en` (English).
+ * Both routes are statically prerendered; only the dictionary differs.
+ */
+export function LandingPage({ dict }: { dict: Dictionary }) {
+  const structuredData = buildHomeStructuredData(dict);
+
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(structuredData) }}
+      />
+
+      <EstimatorProvider dict={dict}>
+        <Navbar dict={dict} />
+
+        <main id="konten">
+          <HeroSection dict={dict} />
+          <DifferentiatorsSection dict={dict} />
+          <PackagesSection dict={dict} />
+          <CostEstimatorSection dict={dict} />
+          <HowItWorksSection dict={dict} />
+          <CoverageSection dict={dict} />
+          <FaqSection dict={dict} />
+        </main>
+
+        <Footer dict={dict} />
+        <MobileStickyCtaBar dict={dict} />
+      </EstimatorProvider>
+    </>
+  );
+}
