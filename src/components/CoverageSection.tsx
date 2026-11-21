@@ -1,4 +1,5 @@
 import { MapPin, MessageCircle, Milestone, Route, type LucideIcon } from 'lucide-react';
+import { MiniMap } from '@/components/MiniMap';
 import { SectionHeading } from '@/components/ui/SectionHeading';
 import { WhatsAppButton } from '@/components/ui/WhatsAppButton';
 import type { CoverageId, Dictionary } from '@/i18n/types';
@@ -86,19 +87,25 @@ export function CoverageSection({ dict }: { dict: Dictionary }) {
           ))}
         </ul>
 
-        <div className="mt-10 flex flex-col items-start justify-between gap-5 rounded-2xl border border-navy-700 bg-navy-800/60 p-6 sm:flex-row sm:items-center">
-          <div>
-            <p className="text-lg font-extrabold text-white">{copy.fallbackTitle}</p>
-            <p className="mt-1 text-sm text-slate-300">{copy.fallbackDescription}</p>
+        <div className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-12">
+          <div className="lg:col-span-7">
+            <MiniMap dict={dict} />
           </div>
-          <WhatsAppButton
-            sourceSection="coverage_cta"
-            message={dict.wa.coverage}
-            className="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl bg-emerald-500 px-5 py-3.5 text-sm font-bold text-white transition-colors hover:bg-emerald-600"
-          >
-            <MessageCircle aria-hidden="true" className="h-4 w-4" />
-            <span>{dict.cta.askRoute}</span>
-          </WhatsAppButton>
+
+          <div className="flex flex-col justify-center gap-5 rounded-2xl border border-navy-700 bg-navy-800/60 p-6 lg:col-span-5">
+            <div>
+              <p className="text-lg font-extrabold text-white">{copy.fallbackTitle}</p>
+              <p className="mt-1 text-sm text-slate-300">{copy.fallbackDescription}</p>
+            </div>
+            <WhatsAppButton
+              sourceSection="coverage_cta"
+              message={dict.wa.coverage}
+              className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-emerald-500 px-5 py-3.5 text-sm font-bold text-white transition-colors hover:bg-emerald-600"
+            >
+              <MessageCircle aria-hidden="true" className="h-4 w-4" />
+              <span>{dict.cta.askRoute}</span>
+            </WhatsAppButton>
+          </div>
         </div>
       </div>
     </section>

@@ -48,9 +48,18 @@ export const site = {
    */
   maps: {
     profile: 'https://maps.app.goo.gl/KGa1eoHZhVTCEmMNA',
-    canonical: 'https://www.google.com/maps?cid=1286253831957360803',
+    /** Place CID — the stable identifier behind the profile and the embed. */
+    cid: '1286253831957360803',
     latitude: -7.0040098,
     longitude: 110.4823256,
+    /** Postal address exactly as published on the Business Profile. */
+    address: {
+      street: 'Perum Royal Dewi 9, Jl. Aryamukti Bar. V, Pedurungan Lor',
+      locality: 'Semarang',
+      region: 'Jawa Tengah',
+      postalCode: '50192',
+      country: 'ID',
+    },
   },
 } as const;
 
