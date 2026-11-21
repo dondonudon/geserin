@@ -2,9 +2,8 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { ChevronRight, MapPinned } from 'lucide-react';
-import { site } from '@/config/site';
 import type { Dictionary } from '@/i18n/types';
-import { mapsEmbedUrl } from '@/lib/maps';
+import { mapsAddressLine, mapsEmbedUrl } from '@/lib/maps';
 
 /**
  * Click-to-load Google Maps embed.
@@ -21,7 +20,7 @@ export function MiniMap({ dict }: { dict: Dictionary }) {
   const [loaded, setLoaded] = useState(false);
   const frameRef = useRef<HTMLIFrameElement>(null);
   const copy = dict.coverage;
-  const { street, locality, postalCode } = site.maps.address;
+  const addressLine = mapsAddressLine();
 
   // The button unmounts once the map replaces it; move focus to the frame so
   // keyboard users are not dropped back to the top of the document.
@@ -58,7 +57,7 @@ export function MiniMap({ dict }: { dict: Dictionary }) {
               </span>
               <p className="text-sm font-extrabold text-white">{copy.mapTitle}</p>
               <p className="max-w-xs text-[11px] leading-relaxed text-slate-400">
-                {street}, {locality} {postalCode}
+                {addressLine}
               </p>
               <button
                 type="button"
