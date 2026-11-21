@@ -1,0 +1,98 @@
+import { site } from '@/config/site';
+import type { Dictionary } from '@/i18n/types';
+
+/**
+ * JSON-LD for the landing page:
+ * - MovingCompany → local pack / knowledge panel eligibility
+ * - FAQPage      → rich results, mirrors the visible accordion
+ * - WebSite      → sitelinks + language signal
+ *
+ * Built from the same dictionary as the visible page, so the structured data
+ * can never advertise copy (or a language) the visitor does not see.
+ */
+export function buildHomeStructuredData(dict: Dictionary): unknown[] {
+  const pageUrl = dict.path === '/' ? site.url : `${site.url}${dict.path}`;
+  const organisationId = `${site.url}/#organization`;
+  const websiteId = `${site.url}/#website`;
+
+  const movingCompany = {
+    '@context': 'https://schema.org',
+    '@type': 'MovingCompany',
+    '@id': organisationId,
+    name: site.name,
+    url: site.url,
+    logo: `${site.url}/assets/logo-geserin-light.svg`,
+    image: `${site.url}/og-image.png`,
+    description: dict.meta.description,
+    telephone: `+${site.waNumber}`,
+    email: site.email,
+    priceRange: '$$',
+    currenciesAccepted: 'IDR',
+    address: {
+      '@type': 'PostalAddress',
+      addressLocality: 'Semarang',
+      addressRegion: 'Jawa Tengah',
+      addressCountry: 'ID',
+    },
+    areaServed: site.serviceAreas.map((name) => ({
+      '@type': 'AdministrativeArea',
+      name,
+    })),
+    openingHoursSpecification: [
+      {
+        '@type': 'OpeningHoursSpecification',
+        dayOfWeek: [
+          'Monday',
+          'Tuesday',
+          'Wednesday',
+          'Thursday',
+          'Friday',
+          'Saturday',
+          'Sunday',
+        ],
+        opens: '07:00',
+        closes: '21:00',
+      },
+    ],
+    hasOfferCatalog: {
+      '@type': 'OfferCatalog',
+      name: `${site.name} — ${dict.nav.packages}`,
+      itemListElement: dict.packages.order.map((id) => ({
+        '@type': 'Offer',
+        itemOffered: { '@type': 'Service', name: dict.packages.items[id].title },
+      })),
+    },
+  };
+
+  const faqPage = {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    inLanguage: dict.ogLocale.replace('_', '-'),
+    mainEntity: dict.faq.items.map((entry) => ({
+      '@type': 'Question',
+      name: entry.question,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: entry.answer,
+      },
+    })),
+  };
+
+  const website = {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    '@id': websiteId,
+    url: pageUrl,
+    name: site.name,
+    description: dict.meta.shortDescription,
+    inLanguage: dict.ogLocale.replace('_', '-'),
+    publisher: { '@id': organisationId },
+  };
+
+  return [movingCompany, website, faqPage];
+}
+
+/** Escape `<` so a stray tag in content can never break out of the script tag. */
+export function serializeJsonLd(data: unknown): string {
+  return JSON.stringify(data).replace(/</g, '\\u003c');
+}
