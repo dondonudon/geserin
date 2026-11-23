@@ -12,7 +12,6 @@ import { mapsCanonicalUrl } from '@/lib/maps';
  * can never advertise copy (or a language) the visitor does not see.
  */
 export function buildHomeStructuredData(dict: Dictionary): unknown[] {
-  const pageUrl = dict.path === '/' ? site.url : `${site.url}${dict.path}`;
   const organisationId = `${site.url}/#organization`;
   const websiteId = `${site.url}/#website`;
 
@@ -93,14 +92,20 @@ export function buildHomeStructuredData(dict: Dictionary): unknown[] {
     })),
   };
 
+  /**
+   * One WebSite entity for the whole property, shared by both locales.
+   * `url` must stay the root homepage: claiming `/en` under the same `@id`
+   * told Google two different URLs were the same site, which weakens the
+   * site-name signal that renders above a search result.
+   */
   const website = {
     '@context': 'https://schema.org',
     '@type': 'WebSite',
     '@id': websiteId,
-    url: pageUrl,
+    url: site.url,
     name: site.name,
     description: dict.meta.shortDescription,
-    inLanguage: dict.ogLocale.replace('_', '-'),
+    inLanguage: ['id-ID', 'en-US'],
     publisher: { '@id': organisationId },
   };
 

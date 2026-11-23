@@ -10,6 +10,7 @@ export default function robots(): MetadataRoute.Robots {
       },
     ],
     sitemap: `${site.url}/sitemap.xml`,
-    host: site.url,
+    /** `Host` takes a bare hostname, not a URL (Yandex directive; Google ignores it). */
+    host: new URL(site.url).host,
   };
 }
