@@ -35,10 +35,13 @@ export interface AboutPageContent {
       hours: string;
       languages: string;
       services: string;
+      model: string;
       contact: string;
     };
     /** Short list for the fact table; the six page titles are too long here. */
     servicesValue: string;
+    /** Stated plainly: no payroll, no owned fleet. */
+    modelValue: string;
   };
   team: {
     title: string;
@@ -56,7 +59,7 @@ export const ABOUT_PAGE: AboutPageContent = {
   meta: {
     title: 'Tentang Geserin — Jasa Pindah Semarang oleh PT Pindah Tanpa Drama',
     description:
-      'Geserin adalah jasa pindah di Semarang yang dijalankan PT Pindah Tanpa Drama sejak 2026. Kru tetap, armada box tertutup, harga dikunci di awal, dan klaim punya badan usaha yang bisa ditagih.',
+      'Geserin adalah jasa pindah di Semarang yang dijalankan PT Pindah Tanpa Drama sejak 2026. Kru dan armada dipanggil per pindahan, harga dikunci di awal, dan klaim punya badan usaha yang bisa ditagih.',
     keywords: [
       'tentang geserin',
       'pt pindah tanpa drama',
@@ -89,7 +92,7 @@ export const ABOUT_PAGE: AboutPageContent = {
     title: 'Kenapa nama PT-nya kami tulis di depan',
     paragraphs: [
       'Banyak jasa pindah di Semarang dijalankan perorangan: nomor WhatsApp, kesepakatan lisan, dan harga yang berubah begitu barang sudah naik ke truk. Untuk pindahan satu kamar kos, itu sering cukup. Untuk isi rumah keluarga atau satu lantai kantor, risikonya terlalu besar untuk ditanggung tanpa pihak yang jelas.',
-      'Karena itu kami menulis badan usahanya di depan. Geserin adalah merek dari PT Pindah Tanpa Drama. Setiap penawaran keluar atas nama PT, setiap pembayaran punya invoice, dan setiap klaim punya alamat. Kalau kru kami memecahkan kaca lemari, yang Anda hadapi bukan orang yang kebetulan membawa truk hari itu.',
+      'Karena itu kami menulis badan usahanya di depan. Geserin adalah merek dari PT Pindah Tanpa Drama. Setiap penawaran keluar atas nama PT, setiap pembayaran punya invoice, dan setiap klaim punya alamat. Kalau kaca lemari pecah di jalan, yang Anda hadapi bukan orang yang kebetulan membawa truk hari itu.',
       'Kami juga tidak akan berpura-pura sudah berpuluh tahun di bidang ini. Perusahaan ini berdiri 2026. Yang kami tawarkan bukan rekam jejak panjang, melainkan proses yang bisa diperiksa: daftar barang tertulis, harga yang dikunci, inventaris yang dicocokkan sebelum kru pulang.',
     ],
   },
@@ -103,32 +106,35 @@ export const ABOUT_PAGE: AboutPageContent = {
       hours: 'Jam operasional',
       languages: 'Bahasa',
       services: 'Layanan',
+      model: 'Model operasional',
       contact: 'Kontak',
     },
     servicesValue: 'Rumah, kos, apartemen, kantor, dan antar kota',
+    modelValue: 'Kru dan armada dipanggil per pindahan dari jaringan mitra',
   },
   team: {
-    title: 'Siapa yang mengerjakan pindahan Anda',
+    title: 'Tidak punya kru tetap, dan itu bagian dari layanannya',
     paragraphs: [
-      'Jumlah kru menyesuaikan volume, bukan sebaliknya: pindahan kos biasanya dua orang dengan blind van, rumah 1–2 kamar tiga sampai empat orang dengan engkel box, dan rumah besar atau kantor empat sampai enam orang dengan CDD box. Komposisi ini yang kami kutip saat survei, jadi Anda tahu berapa orang yang akan datang ke rumah.',
-      'Satu hal yang jarang kami tawar: kru yang memuat di Semarang adalah kru yang menurunkan di lokasi tujuan. Untuk rute antar kota, barang tidak diserahkan ke agen lain di tengah jalan. Itu sebabnya penataan di kota tujuan bisa kami janjikan waktunya.',
+      'Geserin tidak menggaji kru tetap dan tidak memiliki armada sendiri. Setiap pindahan memanggil kru dan armada sesuai volume dari jaringan mitra yang bekerja dengan kami. Kalau kami menyimpan enam kru dan tiga truk untuk berjaga-jaga, biaya menganggurnya tetap harus dibayar — dan itu akan muncul di harga pindahan Anda meski truknya tidak bergerak.',
+      'Yang tidak ikut fleksibel adalah tanggung jawabnya. Jumlah kru ditentukan saat survei — dua orang untuk satu kamar, tiga sampai empat untuk rumah 1–2 kamar, empat sampai enam untuk rumah besar atau kantor — dan yang memuat di Semarang adalah kru yang sama yang menurunkan di lokasi tujuan. Kalau ada yang rusak, yang Anda hadapi adalah PT, bukan orang yang kebetulan membawa truk hari itu.',
+      'Yang membuat ini bekerja adalah seleksi, bukan kepemilikan. Kru yang kami panggil sudah sering mengerjakan pindahan bersama, tahu cara membungkus lemari dan mengikat muatan, dan tahu bahwa satu pindahan buruk berarti tidak dipanggil lagi. Itu insentif yang lebih tajam daripada absensi kantor.',
     ],
     highlights: [
       {
         title: 'Kru 2–6 orang per pindahan',
-        body: 'Menyesuaikan jumlah barang dan armada yang dipakai.',
+        body: 'Dipanggil sesuai volume dan jenis properti, bukan diambil dari daftar karyawan yang menganggur.',
       },
       {
-        title: 'Armada box tertutup',
-        body: 'Blind van, engkel box, atau CDD box — bukan bak terbuka.',
+        title: 'Armada sesuai muatan',
+        body: 'Blind van, engkel box, atau CDD box — didatangkan per jadwal, seluruhnya box tertutup.',
       },
       {
-        title: 'Muatan diikat ke rangka',
-        body: 'Bukan hanya ditumpuk, supaya tidak bergeser di tanjakan dan tikungan.',
+        title: 'Satu kru dari muat sampai tata',
+        body: 'Tidak diserahkan ke agen lain di tengah jalan, termasuk untuk rute antar kota.',
       },
       {
-        title: 'Inventaris dicocokkan',
-        body: 'Jumlah boks dan kondisi furnitur dicek bersama sebelum kru pulang.',
+        title: 'Rekam kerja yang harus dijaga',
+        body: 'Kru yang merusak barang tidak dipanggil lagi. Itu pengawasan yang tidak perlu rapat.',
       },
     ],
   },
@@ -157,6 +163,12 @@ export const ABOUT_PAGE: AboutPageContent = {
       question: 'Siapa yang bertanggung jawab kalau barang rusak?',
       answer:
         'PT Pindah Tanpa Drama. Setiap pengiriman memiliki jaminan perlindungan sesuai yang tertulis di penawaran, dan klaim diajukan ke badan usaha — bukan ke kru perorangan. Barang bernilai khusus sebaiknya disebutkan saat survei agar proteksinya disiapkan lebih detail.',
+    },
+    {
+      id: 'kru-tetap',
+      question: 'Apakah kru dan armadanya milik Geserin sendiri?',
+      answer:
+        'Tidak. Kru dan armada dipanggil per pindahan dari jaringan mitra yang bekerja dengan kami, sesuai volume dan jenis properti. Yang tetap adalah tanggung jawabnya: penawaran, invoice, dan klaim semuanya atas nama PT Pindah Tanpa Drama, dan kru yang sama memuat serta menurunkan barang Anda.',
     },
     {
       id: 'baru',
