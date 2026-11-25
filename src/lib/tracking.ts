@@ -31,7 +31,51 @@ const TRACKING_KEYS = [
 
 type TrackingKey = (typeof TRACKING_KEYS)[number];
 
-export type Attribution = Partial<Record<TrackingKey, string>>;
+export type Attribution = Partial<Record<TrackingKey | 'ai_source', string>>;
+
+/**
+ * Referrers that mean "an answer engine sent this visitor".
+ *
+ * This matters more than it looks: the site's AEO work (answer-first
+ * summaries, tables, FAQ) is invisible in every conventional report. Search
+ * Console does not show it, and GA4 files it under "referral". Naming the
+ * sources here (a) tags the WhatsApp message so the operator sees `[Ref: AI |
+ * chatgpt]` in the chat, and (b) emits an event you can chart.
+ *
+ * Google's own AI surfaces are deliberately absent: AI Overviews arrive as
+ * ordinary organic google.com traffic with no referrer to distinguish them, so
+ * a `gemini.google.com` entry would only ever catch the chat product.
+ */
+const AI_REFERRERS: Readonly<Record<string, string>> = {
+  'chatgpt.com': 'chatgpt',
+  'chat.openai.com': 'chatgpt',
+  'perplexity.ai': 'perplexity',
+  'www.perplexity.ai': 'perplexity',
+  'copilot.microsoft.com': 'copilot',
+  'claude.ai': 'claude',
+  'you.com': 'you',
+  'www.phind.com': 'phind',
+};
+
+/** Which answer engine referred this session, if any. */
+export function detectAiReferrer(): string | null {
+  if (!isBrowser() || !document.referrer) return null;
+
+  try {
+    const host = new URL(document.referrer).hostname.toLowerCase();
+
+    const direct = AI_REFERRERS[host];
+    if (direct) return direct;
+
+    // Any subdomain of a known engine (e.g. `chat.perplexity.ai`).
+    const parent = Object.keys(AI_REFERRERS).find(
+      (domain) => host === domain || host.endsWith(`.${domain}`),
+    );
+    return (parent && AI_REFERRERS[parent]) || null;
+  } catch {
+    return null;
+  }
+}
 
 export interface WhatsAppConversionOptions {
   /** Where the click happened, e.g. `hero_cta` or `cost_estimator_cta`. */
@@ -85,8 +129,23 @@ export function initAttribution(): void {
       if (value) captured[key] = value;
     }
 
-    if (Object.keys(captured).length > 0) {
-      window.sessionStorage.setItem(ATTRIBUTION_KEY, JSON.stringify(captured));
+    const stored = getAttribution();
+    const aiSource = detectAiReferrer();
+    const next: Attribution = { ...stored, ...captured };
+
+    if (aiSource) {
+      next.ai_source = aiSource;
+      // Fire once per session, not once per page view.
+      if (!stored.ai_source) {
+        gtag('event', 'ai_referral', {
+          ai_source: aiSource,
+          page_path: window.location.pathname,
+        });
+      }
+    }
+
+    if (Object.keys(next).length > 0) {
+      window.sessionStorage.setItem(ATTRIBUTION_KEY, JSON.stringify(next));
     }
   } catch {
     // sessionStorage can be blocked (private mode, cookie banners). Attribution
@@ -122,6 +181,12 @@ export function getAttributionTag(): string {
 
   if (data.fbclid || ['facebook', 'instagram', 'meta', 'ig', 'fb'].includes(source)) {
     return `[Ref: META${campaign}]`;
+  }
+
+  // An answer engine referral outranks a generic utm_source: it is the one
+  // signal that tells the operator the AEO work produced this conversation.
+  if (data.ai_source) {
+    return `[Ref: AI | ${data.ai_source}]`;
   }
 
   if (source) {
@@ -242,6 +307,9 @@ export function handleWhatsAppConversion({
   gtag('event', 'generate_lead', {
     event_category: 'WhatsApp_Lead',
     event_label: sourceSection,
+    /** Lets you rank CTAs by page, not just by section name. */
+    page_path: window.location.pathname,
+    ai_source: getAttribution().ai_source ?? '(none)',
     value: estimatedValue,
     currency: 'IDR',
   });

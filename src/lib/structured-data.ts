@@ -1,8 +1,9 @@
 import { company } from '@/config/company';
-import { PRICE_PAGE_PATH } from '@/config/pages';
+import { EN_MOVERS_PATH, PRICE_PAGE_PATH } from '@/config/pages';
 import { PROPERTY_PRICING, PROPERTY_ORDER } from '@/config/pricing';
 import { routeEstimate, routePath } from '@/config/routes';
 import { serviceEstimate, servicePath } from '@/config/services';
+import type { EnMoversContent } from '@/content/en/movers';
 import type { RouteContent } from '@/content/routes';
 import type { ServiceContent } from '@/content/services';
 import { site } from '@/config/site';
@@ -306,6 +307,47 @@ export function buildRouteStructuredData(dict: Dictionary, route: RouteContent):
       { name: dict.routes.items[route.id].title, item: url },
     ]),
     faqNode(dict, route.faq),
+  ];
+}
+
+/**
+ * English expat page graph.
+ *
+ * Same shape as a service page, with two differences that matter:
+ *
+ * - `inLanguage` comes from the English dictionary, so the node says `en-US`
+ *   rather than claiming the Indonesian locale.
+ * - the breadcrumb starts at `/en`, not `/`, because the English homepage is
+ *   the parent of this page in the crawl path an English visitor follows.
+ *
+ * The price band is read from the same `PROPERTY_PRICING` matrix the page
+ * renders, so an English visitor cannot be shown a band a local visitor is not.
+ */
+export function buildEnMoversStructuredData(
+  dict: Dictionary,
+  page: EnMoversContent,
+  faq: readonly { question: string; answer: string }[],
+): unknown[] {
+  const url = `${site.url}${EN_MOVERS_PATH}`;
+
+  return [
+    organisationNode(dict),
+    serviceNode({
+      dict,
+      url,
+      name: page.hero.h1,
+      serviceType: page.estimate.serviceType,
+      description: page.meta.description,
+      estimate: {
+        min: PROPERTY_PRICING.kos.baseRanges.dalam_kota[0],
+        max: PROPERTY_PRICING.rumah2.baseRanges.dalam_kota[1],
+      },
+    }),
+    breadcrumbNode([
+      { name: dict.services.breadcrumbHome, item: `${site.url}/en` },
+      { name: 'Movers in Semarang', item: url },
+    ]),
+    faqNode(dict, faq),
   ];
 }
 

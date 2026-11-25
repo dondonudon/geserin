@@ -1,11 +1,14 @@
 'use client';
 
+import Link from 'next/link';
 import { Briefcase, Building2, CheckCircle2, Home, type LucideIcon } from 'lucide-react';
 import { useEstimator } from '@/components/estimator/EstimatorProvider';
 import { SectionHeading } from '@/components/ui/SectionHeading';
 import type { PropertyType } from '@/config/pricing';
 import type { Dictionary, PackageId } from '@/i18n/types';
+import { PRICE_PAGE_PATH } from '@/config/pages';
 import { cn } from '@/lib/cn';
+import { fillPriceTokens } from '@/lib/price-tokens';
 
 const PACKAGE_META: Record<
   PackageId,
@@ -105,7 +108,7 @@ export function PackagesSection({ dict }: { dict: Dictionary }) {
                           featured ? 'text-white' : 'text-navy-900',
                         )}
                       >
-                        {item.price}
+                        {fillPriceTokens(item.price, dict.locale)}
                       </span>
                       <span
                         className={cn('text-xs', featured ? 'text-slate-400' : 'text-slate-500')}
@@ -162,6 +165,20 @@ export function PackagesSection({ dict }: { dict: Dictionary }) {
             );
           })}
         </ul>
+
+        {/*
+          A contextual route to the price reference page. It was previously
+          reachable only from the footer, which is where links go to be ignored.
+        */}
+        <p className="mt-10 text-center text-sm text-slate-600">
+          {copy.priceLink}{' '}
+          <Link
+            href={PRICE_PAGE_PATH}
+            className="font-bold text-emerald-700 underline-offset-2 transition-colors hover:underline"
+          >
+            {dict.services.priceLabel}
+          </Link>
+        </p>
       </div>
     </section>
   );
