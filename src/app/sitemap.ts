@@ -1,4 +1,5 @@
 import type { MetadataRoute } from 'next';
+import { ROUTE_ORDER, routePath } from '@/config/routes';
 import { SERVICE_SLUG } from '@/config/services';
 import { site } from '@/config/site';
 
@@ -41,5 +42,16 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.8,
   }));
 
-  return [...home, ...services];
+  /**
+   * Route pages sit one level below the inter-city hub, so they get a slightly
+   * lower priority than the service pages that link to them.
+   */
+  const routes: MetadataRoute.Sitemap = ROUTE_ORDER.map((id) => ({
+    url: `${site.url}${routePath(id)}`,
+    lastModified,
+    changeFrequency: 'monthly',
+    priority: 0.7,
+  }));
+
+  return [...home, ...services, ...routes];
 }

@@ -1,6 +1,7 @@
 import { Clock, Mail, MapPin, MapPinned, MessageCircle } from 'lucide-react';
 import Link from 'next/link';
 import { BrandLogo } from '@/components/BrandLogo';
+import { InstagramIcon } from '@/components/icons/InstagramIcon';
 import { WhatsAppButton } from '@/components/ui/WhatsAppButton';
 import { servicePath } from '@/config/services';
 import { NAV_ITEMS, site } from '@/config/site';
@@ -79,6 +80,19 @@ export function Footer({ dict }: { dict: Dictionary }) {
                   className="rounded transition-colors hover:text-white"
                 >
                   {copy.mapsLabel}
+                </a>
+              </li>
+              <li className="flex items-center gap-2.5">
+                <InstagramIcon className="h-4 w-4 shrink-0 text-emerald-400" />
+                <a
+                  href={site.social.instagram}
+                  target="_blank"
+                  /* `rel="me"` marks this as the site owner's own profile, which
+                     is the same claim the JSON-LD `sameAs` makes in machine form. */
+                  rel="me noopener noreferrer"
+                  className="rounded transition-colors hover:text-white"
+                >
+                  @geserin.jasapindahbarang
                 </a>
               </li>
               <li className="flex items-center gap-2.5">

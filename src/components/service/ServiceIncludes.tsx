@@ -1,11 +1,11 @@
-import type { ServiceContent } from '@/content/services';
+import type { IncludedBlock } from '@/content/types';
 
 /**
  * Scope table rendered as a numbered list. Numbering is not decoration: it is
  * what lets a visitor (and a sales rep on the phone) tick items off one by one
  * instead of arguing later about what "all included" meant.
  */
-export function ServiceIncludes({ service }: { service: ServiceContent }) {
+export function ServiceIncludes({ included }: { included: IncludedBlock }) {
   return (
     <section
       aria-labelledby="service-includes-title"
@@ -17,15 +17,15 @@ export function ServiceIncludes({ service }: { service: ServiceContent }) {
             id="service-includes-title"
             className="text-3xl font-extrabold tracking-tight text-navy-900 sm:text-4xl"
           >
-            {service.included.title}
+            {included.title}
           </h2>
           <p className="mt-3 text-base leading-relaxed text-slate-600">
-            {service.included.description}
+            {included.description}
           </p>
         </div>
 
         <ol className="mt-12 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {service.included.items.map((item, index) => (
+          {included.items.map((item, index) => (
             <li
               key={item.title}
               className="flex gap-4 rounded-2xl border border-slate-200 bg-white p-6"

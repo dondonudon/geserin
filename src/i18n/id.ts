@@ -292,6 +292,49 @@ export const id: Dictionary = {
     breadcrumbLabel: 'Remah roti',
   },
 
+  routes: {
+    eyebrow: 'Rute Antar Kota',
+    title: 'Rute Pindah Antar Kota dari Semarang',
+    description:
+      'Enam rute yang paling sering kami layani, masing-masing dengan jarak, waktu tempuh, dan kisaran biaya sendiri.',
+    factsHeading: 'Ringkasan rute',
+    items: {
+      jakarta: {
+        title: 'Jasa Pindah Semarang – Jakarta',
+        description: 'Rute ±450 km lewat tol Trans Jawa, armada box tertutup.',
+        ctaLabel: 'Lihat rute Jakarta',
+      },
+      surabaya: {
+        title: 'Jasa Pindah Semarang – Surabaya',
+        description: '±300 km, bisa selesai dalam satu hari kerja.',
+        ctaLabel: 'Lihat rute Surabaya',
+      },
+      bandung: {
+        title: 'Jasa Pindah Semarang – Bandung',
+        description: '±430 km lewat Cipularang, satu malam di jalan.',
+        ctaLabel: 'Lihat rute Bandung',
+      },
+      solo: {
+        title: 'Jasa Pindah Semarang – Solo',
+        description: '±100 km, berangkat pagi tiba sebelum sore.',
+        ctaLabel: 'Lihat rute Solo',
+      },
+      jogja: {
+        title: 'Jasa Pindah Semarang – Yogyakarta',
+        description: '±130 km, rute harian yang paling sering kami tempuh.',
+        ctaLabel: 'Lihat rute Yogyakarta',
+      },
+      malang: {
+        title: 'Jasa Pindah Semarang – Malang',
+        description: '±380 km lewat Surabaya, tiba hari berikutnya.',
+        ctaLabel: 'Lihat rute Malang',
+      },
+    },
+    relatedHeading: 'Rute lain dari Semarang',
+    relatedDescription:
+      'Satu armada yang sama bisa melayani rute berbeda pada minggu yang sama.',
+  },
+
   estimator: {
     eyebrow: 'Kalkulator Cepat',
     title: 'Simulasi Armada & Estimasi Biaya',

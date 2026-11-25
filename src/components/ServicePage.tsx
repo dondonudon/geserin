@@ -9,10 +9,12 @@ import { MobileStickyCtaBar } from '@/components/MobileStickyCtaBar';
 import { Navbar } from '@/components/Navbar';
 import { PackagesSection } from '@/components/PackagesSection';
 import { ReviewsSection } from '@/components/ReviewsSection';
-import { ServiceHero } from '@/components/service/ServiceHero';
+import { IntentHero } from '@/components/service/IntentHero';
+import { RouteLinks } from '@/components/service/RouteLinks';
 import { ServiceIncludes } from '@/components/service/ServiceIncludes';
 import { ServiceIntro } from '@/components/service/ServiceIntro';
 import { ServiceLinks } from '@/components/service/ServiceLinks';
+import { serviceEstimate } from '@/config/services';
 import type { ServiceContent } from '@/content/services';
 import type { Dictionary } from '@/i18n/types';
 import { buildServiceStructuredData, serializeJsonLd } from '@/lib/structured-data';
@@ -28,7 +30,9 @@ import { buildServiceStructuredData, serializeJsonLd } from '@/lib/structured-da
  * 5. differentiators + process — trust, reused
  * 6. page-specific FAQ — mirrors the `FAQPage` JSON-LD exactly
  * 7. sibling links — so every page is a crawl path to the other five
- * 8. coverage — districts and inter-city routes, reused
+ * 8. route links — only on the inter-city hub, which is the sole path to the
+ *    six corridor pages
+ * 9. coverage — districts and inter-city routes, reused
  *
  * The shared sections carry the site's boilerplate, which is intentional: they
  * are the same promise on every page. The unique parts (hero, intro, includes,
@@ -36,6 +40,7 @@ import { buildServiceStructuredData, serializeJsonLd } from '@/lib/structured-da
  */
 export function ServicePage({ dict, service }: { dict: Dictionary; service: ServiceContent }) {
   const structuredData = buildServiceStructuredData(dict, service);
+  const title = dict.services.items[service.id].title;
 
   return (
     <>
@@ -48,9 +53,17 @@ export function ServicePage({ dict, service }: { dict: Dictionary; service: Serv
         <Navbar dict={dict} />
 
         <main id="konten">
-          <ServiceHero dict={dict} service={service} />
-          <ServiceIntro service={service} />
-          <ServiceIncludes service={service} />
+          <IntentHero
+            dict={dict}
+            crumbs={[{ label: dict.services.breadcrumbHome, href: '/' }, { label: title }]}
+            hero={service.hero}
+            cardLabel={title}
+            estimate={{ ...serviceEstimate(service.id), ...service.estimate }}
+            waMessage={`Halo *Geserin*, saya ingin konsultasi ${service.serviceType.toLowerCase()} di Semarang.`}
+            sourceSection={`service_hero_${service.id}`}
+          />
+          <ServiceIntro intro={service.intro} />
+          <ServiceIncludes included={service.included} />
           <PackagesSection dict={dict} />
           <CostEstimatorSection dict={dict} />
           <DifferentiatorsSection dict={dict} />
@@ -65,6 +78,17 @@ export function ServicePage({ dict, service }: { dict: Dictionary; service: Serv
             description={dict.services.relatedDescription}
             tone="slate"
           />
+          {service.routeLinks ? (
+            <RouteLinks
+              dict={dict}
+              ids={service.routeLinks}
+              headingId="rute-antar-kota"
+              eyebrow={dict.routes.eyebrow}
+              title={dict.routes.title}
+              description={dict.routes.description}
+              tone="white"
+            />
+          ) : null}
           <CoverageSection dict={dict} />
         </main>
 

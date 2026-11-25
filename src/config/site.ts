@@ -45,6 +45,21 @@ export const site = {
   dashboardUrl: readEnv(process.env.NEXT_PUBLIC_DASHBOARD_URL, '').replace(/\/+$/, ''),
   serviceAreas: ['Semarang', 'Ungaran', 'Salatiga', 'Surakarta', 'Yogyakarta', 'Jawa Tengah'],
   /**
+   * Public profiles of the business.
+   *
+   * Every URL here is emitted verbatim in the `MovingCompany` node's `sameAs`
+   * list. That is how Google ties the website, the Business Profile and the
+   * social account into one entity instead of three loosely related pages —
+   * which matters more for a new domain than any single page's copy.
+   *
+   * Rule: add a profile only when it is public, controlled by the owner, and
+   * shows the same business name and city. A mismatched profile splits the
+   * entity and does more harm than the missing link.
+   */
+  social: {
+    instagram: 'https://www.instagram.com/geserin.jasapindahbarang',
+  },
+  /**
    * Google Business Profile.
    *
    * `profile` is the owner's share link (short, stable, always resolves) and is

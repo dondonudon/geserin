@@ -294,6 +294,48 @@ export const en: Dictionary = {
     breadcrumbLabel: 'Breadcrumb',
   },
 
+  routes: {
+    eyebrow: 'Inter-City Routes',
+    title: 'Inter-City Moving Routes from Semarang',
+    description:
+      'The six routes we run most often, each with its own distance, travel time and price band.',
+    factsHeading: 'Route summary',
+    items: {
+      jakarta: {
+        title: 'Semarang – Jakarta Moving',
+        description: '±450 km on the Trans Java toll road, enclosed box truck.',
+        ctaLabel: 'See the Jakarta route',
+      },
+      surabaya: {
+        title: 'Semarang – Surabaya Moving',
+        description: '±300 km, usually finished within one working day.',
+        ctaLabel: 'See the Surabaya route',
+      },
+      bandung: {
+        title: 'Semarang – Bandung Moving',
+        description: '±430 km via Cipularang, one night on the road.',
+        ctaLabel: 'See the Bandung route',
+      },
+      solo: {
+        title: 'Semarang – Solo Moving',
+        description: '±100 km, leave in the morning and arrive before afternoon.',
+        ctaLabel: 'See the Solo route',
+      },
+      jogja: {
+        title: 'Semarang – Yogyakarta Moving',
+        description: '±130 km, the route we run most often.',
+        ctaLabel: 'See the Yogyakarta route',
+      },
+      malang: {
+        title: 'Semarang – Malang Moving',
+        description: '±380 km via Surabaya, arriving the next day.',
+        ctaLabel: 'See the Malang route',
+      },
+    },
+    relatedHeading: 'Other routes from Semarang',
+    relatedDescription: 'The same fleet can cover different routes in the same week.',
+  },
+
   estimator: {
     eyebrow: 'Quick Calculator',
     title: 'Fleet Recommendation & Cost Estimate',
