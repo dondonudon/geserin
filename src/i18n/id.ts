@@ -80,9 +80,9 @@ export const id: Dictionary = {
   hero: {
     badges: {
       default: 'Jasa Pindah Semarang — Rumah, Kos, Kantor & Antar-Kota',
-      kantor: 'Jasa Pindahan Kantor, Ruko & Komersial Semarang',
-      kos: 'Jasa Pindahan Kos & Apartemen Semarang',
-      rumah: 'Jasa Pindahan Rumah Keluarga Semarang & Luar Kota',
+      kantor: 'Jasa Pindah Kantor, Ruko & Komersial Semarang',
+      kos: 'Jasa Pindah Kos & Apartemen Semarang',
+      rumah: 'Jasa Pindah Rumah Keluarga Semarang & Luar Kota',
     },
     headlines: {
       default: [

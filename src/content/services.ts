@@ -41,10 +41,11 @@ export interface ServiceContent {
   serviceType: string;
   /** H2 above the page-specific FAQ accordion. */
   faqTitle: string;
-  /** In-city estimate range, mirrored from `pricing.ts`. */
+  /**
+   * Copy for the hero price block. The numbers are derived from `pricing.ts`
+   * by `serviceEstimate()` — never paste a rupiah figure in this file.
+   */
   estimate: {
-    min: number;
-    max: number;
     label: string;
     note: string;
   };
@@ -86,10 +87,8 @@ export const SERVICE_CONTENT: Record<ServiceId, ServiceContent> = {
     serviceType: 'Jasa Pindah Rumah',
     faqTitle: 'Pertanyaan seputar jasa pindah rumah',
     estimate: {
-      min: 900_000,
-      max: 2_100_000,
       label: 'Estimasi dalam kota Semarang',
-      note: 'Rumah 1–2 kamar mulai Rp 900 ribu; rumah 3 kamar ke atas hingga Rp 2,1 juta, termasuk armada, kru, dan material packing dasar.',
+      note: 'Dari rumah 1–2 kamar sampai rumah 3 kamar ke atas, termasuk armada, kru, dan material packing dasar.',
     },
     hero: {
       eyebrow: 'Rumah 1–4 Kamar & Barang Keluarga',
@@ -219,10 +218,8 @@ export const SERVICE_CONTENT: Record<ServiceId, ServiceContent> = {
     serviceType: 'Jasa Pindah Kantor',
     faqTitle: 'Pertanyaan seputar relokasi kantor',
     estimate: {
-      min: 1_400_000,
-      max: 2_200_000,
       label: 'Estimasi dalam kota Semarang',
-      note: 'Ruko dan kantor kecil mulai Rp 1,4 juta; kantor dengan 15–40 meja kerja hingga Rp 2,2 juta, termasuk armada, kru, dan material packing dasar.',
+      note: 'Dari ruko dan kantor kecil sampai kantor 15–40 meja kerja, termasuk armada, kru, dan material packing dasar.',
     },
     hero: {
       eyebrow: 'Kantor, Ruko, Klinik & Gudang',
@@ -352,8 +349,6 @@ export const SERVICE_CONTENT: Record<ServiceId, ServiceContent> = {
     serviceType: 'Jasa Pindah Kos',
     faqTitle: 'Pertanyaan seputar pindah kos & studio',
     estimate: {
-      min: 450_000,
-      max: 650_000,
       label: 'Estimasi dalam kota Semarang',
       note: 'Satu trip blind van dengan dua kru untuk isi satu kamar kos atau studio, termasuk lima kardus dan stretch film.',
     },
@@ -485,10 +480,8 @@ export const SERVICE_CONTENT: Record<ServiceId, ServiceContent> = {
     serviceType: 'Jasa Pindah Apartemen',
     faqTitle: 'Pertanyaan seputar pindah apartemen',
     estimate: {
-      min: 900_000,
-      max: 2_100_000,
       label: 'Estimasi dalam kota Semarang',
-      note: 'Studio dan 1BR mulai Rp 900 ribu; unit 2–3BR dengan furnitur lengkap hingga Rp 2,1 juta. Biaya lift atau deposit gedung, bila ada, dibayar terpisah ke pengelola.',
+      note: 'Dari studio dan 1BR sampai unit 2–3BR dengan furnitur lengkap. Biaya lift atau deposit gedung, bila ada, dibayar terpisah ke pengelola.',
     },
     hero: {
       eyebrow: 'Apartemen & Kondominium',
@@ -618,10 +611,8 @@ export const SERVICE_CONTENT: Record<ServiceId, ServiceContent> = {
     serviceType: 'Jasa Pindah Hemat',
     faqTitle: 'Pertanyaan seputar pindah murah',
     estimate: {
-      min: 450_000,
-      max: 1_300_000,
       label: 'Estimasi dalam kota Semarang',
-      note: 'Angkut standar tanpa packing mulai Rp 450 ribu; paket terima beres untuk rumah kecil mulai Rp 900 ribu.',
+      note: 'Dari angkut standar tanpa packing sampai paket terima beres untuk rumah kecil.',
     },
     hero: {
       eyebrow: 'Angkut Standar & Terima Beres',
@@ -751,10 +742,8 @@ export const SERVICE_CONTENT: Record<ServiceId, ServiceContent> = {
     serviceType: 'Jasa Pindah Antar Kota',
     faqTitle: 'Pertanyaan seputar pindah antar kota',
     estimate: {
-      min: 1_200_000,
-      max: 8_500_000,
       label: 'Estimasi berdasarkan rute & volume',
-      note: 'Rute Jawa Tengah–DIY mulai Rp 1,2 juta untuk kos; rumah ke luar provinsi mulai Rp 4,2 juta hingga Rp 8,5 juta untuk kantor.',
+      note: 'Dari pindahan kos di Jawa Tengah–DIY sampai relokasi kantor ke luar provinsi.',
     },
     hero: {
       eyebrow: 'Jawa Tengah, Jabodetabek, Jawa Timur',

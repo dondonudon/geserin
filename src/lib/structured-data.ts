@@ -1,4 +1,4 @@
-import { servicePath } from '@/config/services';
+import { serviceEstimate, servicePath } from '@/config/services';
 import type { ServiceContent } from '@/content/services';
 import { site } from '@/config/site';
 import type { Dictionary } from '@/i18n/types';
@@ -130,6 +130,7 @@ export function buildServiceStructuredData(
   service: ServiceContent,
 ): unknown[] {
   const url = `${site.url}${servicePath(service.id)}`;
+  const estimate = serviceEstimate(service.id);
 
   const serviceNode = {
     '@context': 'https://schema.org',
@@ -157,8 +158,8 @@ export function buildServiceStructuredData(
       url,
       priceSpecification: {
         '@type': 'PriceSpecification',
-        minPrice: service.estimate.min,
-        maxPrice: service.estimate.max,
+        minPrice: estimate.min,
+        maxPrice: estimate.max,
         priceCurrency: 'IDR',
       },
     },

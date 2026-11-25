@@ -9,9 +9,10 @@
  *
  * Display copy does NOT live here — the card labels for the homepage grid are
  * translated, so they live in `dict.services`. This file only maps intent ids
- * to routes, which are language-neutral.
+ * to routes and price bounds, which are language-neutral.
  */
 
+import { PROPERTY_PRICING, type PropertyType, type RouteType } from '@/config/pricing';
 import type { ServiceId } from '@/i18n/types';
 
 /** URL path per service, without a trailing slash (Next.js normalises it). */
@@ -29,13 +30,41 @@ export function servicePath(id: ServiceId): string {
   return `/${SERVICE_SLUG[id]}`;
 }
 
+export interface ServiceEstimate {
+  min: number;
+  max: number;
+}
+
+/** A single cell of the pricing matrix: which tier, which route zone. */
+type PriceBound = readonly [PropertyType, RouteType];
+
 /**
- * Reverse lookup used by the route files and the sitemap.
- * Returns `undefined` for anything that is not a known slug.
+ * Which pricing cell each page quotes.
+ *
+ * The hero shows the cheapest opening price and the dearest ceiling for that
+ * page's scope, read straight out of `pricing.ts`. This exists so the range on
+ * a landing page and the range the estimator produces are the *same* numbers —
+ * a price change is made once, in `pricing.ts`, and every page follows.
  */
-export function serviceIdFromSlug(slug: string): ServiceId | undefined {
-  const match = (Object.entries(SERVICE_SLUG) as [ServiceId, string][]).find(
-    ([, value]) => value === slug,
-  );
-  return match?.[0];
+const ESTIMATE_BOUNDS: Record<ServiceId, { min: PriceBound; max: PriceBound }> = {
+  // 1–2 bedroom house floor → 3+ bedroom ceiling, in-city.
+  rumah: { min: ['rumah1', 'dalam_kota'], max: ['rumah2', 'dalam_kota'] },
+  kantor: { min: ['kantor', 'dalam_kota'], max: ['kantor', 'dalam_kota'] },
+  kos: { min: ['kos', 'dalam_kota'], max: ['kos', 'dalam_kota'] },
+  apartemen: { min: ['rumah1', 'dalam_kota'], max: ['rumah2', 'dalam_kota'] },
+  // Transport-only room move floor → small-house fully-handled ceiling.
+  murah: { min: ['kos', 'dalam_kota'], max: ['rumah1', 'dalam_kota'] },
+  // Cheapest inter-city room move → dearest office move out of province.
+  'antar-kota': { min: ['kos', 'jateng_diy'], max: ['kantor', 'antar_provinsi'] },
+};
+
+export function serviceEstimate(id: ServiceId): ServiceEstimate {
+  const bounds = ESTIMATE_BOUNDS[id];
+  const [minProperty, minRoute] = bounds.min;
+  const [maxProperty, maxRoute] = bounds.max;
+
+  return {
+    min: PROPERTY_PRICING[minProperty].baseRanges[minRoute][0],
+    max: PROPERTY_PRICING[maxProperty].baseRanges[maxRoute][1],
+  };
 }

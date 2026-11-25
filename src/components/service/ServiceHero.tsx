@@ -1,6 +1,7 @@
 import { ArrowRight, Calculator, CheckCircle2, MessageCircle, Wallet } from 'lucide-react';
 import Link from 'next/link';
 import { WhatsAppButton } from '@/components/ui/WhatsAppButton';
+import { serviceEstimate } from '@/config/services';
 import type { ServiceContent } from '@/content/services';
 import type { Dictionary } from '@/i18n/types';
 import { formatIDRRangeDisplay } from '@/lib/formatters';
@@ -16,6 +17,7 @@ import { formatIDRRangeDisplay } from '@/lib/formatters';
  */
 export function ServiceHero({ dict, service }: { dict: Dictionary; service: ServiceContent }) {
   const waMessage = `Halo *Geserin*, saya ingin konsultasi ${service.serviceType.toLowerCase()} di Semarang.`;
+  const estimate = serviceEstimate(service.id);
 
   return (
     <section
@@ -93,7 +95,7 @@ export function ServiceHero({ dict, service }: { dict: Dictionary; service: Serv
                   {service.estimate.label}
                 </p>
                 <p className="mt-0.5 text-lg font-extrabold text-navy-900">
-                  {formatIDRRangeDisplay(service.estimate.min, service.estimate.max)}
+                  {formatIDRRangeDisplay(estimate.min, estimate.max)}
                 </p>
                 <p className="mt-1 text-xs leading-relaxed text-slate-600">
                   {service.estimate.note}
