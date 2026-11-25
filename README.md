@@ -266,10 +266,11 @@ Automated axe runs at 1440 px and 390 px over all eight indexable pages report
 **no `color-contrast` violations**. Two caveats worth knowing before trusting a
 green run:
 
-- The hero's dot-matrix background (`bg-grid-slate`) makes axe return
-  `incomplete` rather than pass/fail for everything sitting on it — it cannot
-  compute a background colour. Those pairings are the ones measured by hand in
-  the table above.
+- Anything sitting on a painted background — the hero's dot matrix
+  (`bg-grid-slate`), the map poster's gradients — comes back `incomplete` rather
+  than pass/fail, because axe cannot compute a background colour. Those pairings
+  are the ones measured by hand in the table above; keep that habit when you
+  change copy inside them.
 - Single-character text (the estimator's step numerals) is likewise reported
   `incomplete`; those numerals are white on `emerald-700` (5.48:1).
 
