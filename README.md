@@ -240,18 +240,40 @@ does not print "5 hari lalu" under an English heading.
 3. Point `geserin.com` in Hostinger DNS to Vercel, then set the domain in Vercel.
 4. Keep `halo@geserin.com` on Hostinger MX records — the site does not host mail.
 
-## Known brand constraint
+## Colour contrast (WCAG AA)
 
-The design system mandates white text on `emerald-500` (`#10B981`) for conversion
-buttons and `emerald-600` (`#059669`) for small uppercase eyebrow labels. Both
-pairings are below WCAG AA (~2.5:1 and ~3.8:1). They are kept because they are
-the approved brand treatment; every button uses bold labels, generous size, and
-a visible focus ring.
+The emerald ramp is a brand asset, so contrast is solved *inside* it — no new
+hue, no layout change. Three steps of the existing ramp do all the work:
 
-An automated axe audit reports exactly one rule category — `color-contrast` —
-and no structural, ARIA, label, or heading-order issues. If strict AA is ever
-required, the minimal fix is:
-- buttons → background `emerald-700` (`#047857`) with white text;
-- eyebrows/badges → text `emerald-700` instead of `emerald-600`.
+| Use | Token | Measured |
+| --- | --- | --- |
+| White text or a white mark on emerald (buttons, badges, step numerals) | `emerald-700` `#047857` | 5.48:1 |
+| Small emerald text on white / `slate-50` / `emerald-50` (eyebrows, fee labels, in-card CTA labels) | `emerald-700` | 5.48:1 · 5.24:1 · 5.21:1 |
+| Large display text only (≥ 24px, or ≥ 18.66px bold) | `emerald-600` `#059669` | 3.60:1 on `slate-50` |
+| Emerald text on navy surfaces | `emerald-400` `#34d399` | 9.29:1 on `navy-900` |
 
-Both changes stay inside the approved emerald ramp and do not affect layout.
+Hover and active states go one step darker than their base (`emerald-800`,
+7.68:1 under white), and focus indicators use `emerald-600` — the 3:1 non-text
+minimum, which `emerald-500` missed on white.
+
+`emerald-500` (`#10B981`) is now **decorative only**: pulse dots, gradient
+rules, hover borders, tinted icon wells, shadow glows. It never carries text.
+Its numbers are why: white on it is 2.54:1 and it is 2.42:1 against `slate-50`,
+so it fails even the 3:1 large-text floor. `emerald-600` is no better under
+white text (3.77:1), which is why solid surfaces start at `emerald-700`.
+
+Automated axe runs at 1440 px and 390 px over all eight indexable pages report
+**no `color-contrast` violations**. Two caveats worth knowing before trusting a
+green run:
+
+- The hero's dot-matrix background (`bg-grid-slate`) makes axe return
+  `incomplete` rather than pass/fail for everything sitting on it — it cannot
+  compute a background colour. Those pairings are the ones measured by hand in
+  the table above.
+- Single-character text (the estimator's step numerals) is likewise reported
+  `incomplete`; those numerals are white on `emerald-700` (5.48:1).
+
+One non-colour finding is still open: at mobile width axe reports `region` for
+the sticky CTA bar, which renders outside any landmark. Wrapping it in a
+labelled `<aside>` is the fix, and it needs a new `a11y` string in both
+dictionaries.
