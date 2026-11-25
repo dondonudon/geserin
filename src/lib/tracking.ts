@@ -137,10 +137,13 @@ export function initAttribution(): void {
       next.ai_source = aiSource;
       // Fire once per session, not once per page view.
       if (!stored.ai_source) {
-        gtag('event', 'ai_referral', {
-          ai_source: aiSource,
-          page_path: window.location.pathname,
-        });
+        /*
+         * No `page_path` here: GA4 reserves that name and gtag drops it silently
+         * (verified on the wire — the collect request carries `ep.ai_source` and
+         * no page parameter). Every event already carries `page_location`, so the
+         * landing page is attributable without us sending it.
+         */
+        gtag('event', 'ai_referral', { ai_source: aiSource });
       }
     }
 
@@ -304,11 +307,13 @@ export function handleWhatsAppConversion({
   });
 
   // 2. GA4 lead event (used for reporting, not bidding).
+  //
+  // `event_label` carries the section (`hero_cta`, `footer_wa`, …) and GA4's
+  // automatic `page_location` carries the page, so CTAs can be ranked both ways
+  // without a custom `page_path` — a reserved name that gtag silently drops.
   gtag('event', 'generate_lead', {
     event_category: 'WhatsApp_Lead',
     event_label: sourceSection,
-    /** Lets you rank CTAs by page, not just by section name. */
-    page_path: window.location.pathname,
     ai_source: getAttribution().ai_source ?? '(none)',
     value: estimatedValue,
     currency: 'IDR',
