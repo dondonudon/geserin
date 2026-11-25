@@ -67,7 +67,7 @@ export function MiniMap({ dict }: { dict: Dictionary }) {
                 {copy.mapCta}
                 <ChevronRight aria-hidden="true" className="h-3.5 w-3.5" />
               </button>
-              <p className="text-[11px] text-slate-500">{copy.mapNote}</p>
+              <p className="text-[11px] text-slate-400">{copy.mapNote}</p>
             </div>
           </>
         )}
