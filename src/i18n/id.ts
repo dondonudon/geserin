@@ -153,7 +153,7 @@ export const id: Dictionary = {
           description: 'Ranjang & lemari dirakit kembali di posisi yang Anda inginkan.',
         },
       },
-      crewTitle: 'Tim Terlatih Geserin',
+      crewTitle: 'Kru Terlatih',
       crewCaption: 'Termasuk material packing',
     },
   },
@@ -195,6 +195,7 @@ export const id: Dictionary = {
       'Mulai dari pindahan kamar kos di area kampus Semarang hingga relokasi kantor antar-kota.',
     featuredBadge: 'Paling Favorit',
     footnote: 'Langsung terisi di simulasi biaya',
+    priceLink: 'Butuh angka lengkap menurut jenis properti dan zona jarak? Lihat daftar harga.',
     order: ['kos', 'rumah2', 'kantor'],
     items: {
       kos: {
@@ -202,7 +203,7 @@ export const id: Dictionary = {
         title: 'Geser Kos & Apartemen',
         description: 'Ideal untuk mahasiswa, profesional muda, atau hunian tipe Studio / 1BR.',
         priceLabel: 'Estimasi mulai dari',
-        price: 'Rp 450rb',
+        price: '{paketKos}',
         priceNote: '/ trip dalam kota',
         features: [
           'Armada Blind Van / Pick-up Box',
@@ -217,7 +218,7 @@ export const id: Dictionary = {
         title: 'Geser Rumah Keluarga',
         description: 'Solusi pindahan lengkap untuk rumah 2–4 kamar tidur beserta seluruh perabot.',
         priceLabel: 'Estimasi mulai dari',
-        price: 'Rp 1,45jt',
+        price: '{paketRumah2}',
         priceNote: '/ paket all-in',
         features: [
           'Armada Truk Engkel / CDD Box berkapasitas besar',
@@ -264,7 +265,7 @@ export const id: Dictionary = {
       },
       kos: {
         title: 'Jasa Pindah Kos Semarang',
-        description: 'Satu kamar atau studio, blind van dan dua kru, mulai Rp 450 ribu.',
+        description: 'Satu kamar atau studio, blind van dan dua kru, mulai {paketKos}.',
         ctaLabel: 'Lihat layanan kos',
       },
       apartemen: {

@@ -4,10 +4,11 @@ import { BrandLogo } from '@/components/BrandLogo';
 import { InstagramIcon } from '@/components/icons/InstagramIcon';
 import { WhatsAppButton } from '@/components/ui/WhatsAppButton';
 import { company } from '@/config/company';
-import { PRICE_PAGE_PATH } from '@/config/pages';
+import { EN_MOVERS_PATH, PRICE_PAGE_PATH } from '@/config/pages';
 import { ROUTE_ORDER, routePath } from '@/config/routes';
 import { servicePath } from '@/config/services';
 import { site } from '@/config/site';
+import { EN_MOVERS } from '@/content/en/movers';
 import type { Dictionary } from '@/i18n/types';
 import { mapsAddressLine } from '@/lib/maps';
 
@@ -29,6 +30,21 @@ export function Footer({ dict }: { dict: Dictionary }) {
   const year = new Date().getFullYear();
   const copy = dict.footer;
   const waAria = dict.a11y.waChatAria.replace('{number}', site.waDisplay);
+  /**
+   * English pages get an English directory. Every link in the Indonesian
+   * services column points at an Indonesian page, and a footer full of pages
+   * the visitor cannot read is the same dead-end problem the header had with
+   * dead anchors — so the English footer lists the English destinations only.
+   */
+  const isEnglish = dict.locale === 'en';
+
+  /** Sections of the English homepage, which is where `/en/...` pages root to. */
+  const enSections = [
+    { href: '/en#paket', label: dict.nav.packages },
+    { href: '/en#simulasi', label: dict.nav.estimator },
+    { href: '/en#cara-kerja', label: dict.nav.process },
+    { href: '/en#faq', label: dict.nav.faq },
+  ] as const;
 
   return (
     <footer className="border-t border-navy-800 bg-navy-900 pt-14 pb-28 text-slate-300 md:pb-10">
@@ -36,7 +52,7 @@ export function Footer({ dict }: { dict: Dictionary }) {
         <div className="grid grid-cols-1 gap-10 border-b border-navy-800 pb-10 sm:grid-cols-2 lg:grid-cols-12">
           <div className="space-y-4 lg:col-span-5">
             <Link
-              href="/"
+              href={isEnglish ? '/en' : '/'}
               className="inline-block rounded-lg"
               aria-label={`${site.name} — ${dict.a11y.backToTop}`}
             >
@@ -72,24 +88,49 @@ export function Footer({ dict }: { dict: Dictionary }) {
               {dict.services.footerHeading}
             </h2>
             <ul className="grid grid-cols-1 gap-2 text-sm sm:grid-cols-2 lg:grid-cols-1">
-              {dict.services.order.map((id) => (
-                <li key={id}>
-                  <Link
-                    href={servicePath(id)}
-                    className="rounded transition-colors hover:text-emerald-400"
-                  >
-                    {dict.services.items[id].title}
-                  </Link>
-                </li>
-              ))}
-              <li>
-                <Link
-                  href={PRICE_PAGE_PATH}
-                  className="rounded font-semibold text-emerald-400 transition-colors hover:text-emerald-300"
-                >
-                  {dict.services.priceLabel}
-                </Link>
-              </li>
+              {isEnglish ? (
+                <>
+                  <li>
+                    <Link
+                      href={EN_MOVERS_PATH}
+                      className="rounded font-semibold text-emerald-400 transition-colors hover:text-emerald-300"
+                    >
+                      {EN_MOVERS.entry.linkLabel}
+                    </Link>
+                  </li>
+                  {enSections.map((item) => (
+                    <li key={item.href}>
+                      <Link
+                        href={item.href}
+                        className="rounded transition-colors hover:text-emerald-400"
+                      >
+                        {item.label}
+                      </Link>
+                    </li>
+                  ))}
+                </>
+              ) : (
+                <>
+                  {dict.services.order.map((id) => (
+                    <li key={id}>
+                      <Link
+                        href={servicePath(id)}
+                        className="rounded transition-colors hover:text-emerald-400"
+                      >
+                        {dict.services.items[id].title}
+                      </Link>
+                    </li>
+                  ))}
+                  <li>
+                    <Link
+                      href={PRICE_PAGE_PATH}
+                      className="rounded font-semibold text-emerald-400 transition-colors hover:text-emerald-300"
+                    >
+                      {dict.services.priceLabel}
+                    </Link>
+                  </li>
+                </>
+              )}
             </ul>
           </nav>
 
@@ -131,40 +172,51 @@ export function Footer({ dict }: { dict: Dictionary }) {
           The corridors as one line rather than a six-item list. They stay
           crawlable and reachable from every page, without turning the footer
           into a second sitemap.
+
+          Suppressed on English pages: the corridor pages are written in
+          Indonesian, so offering six of them to a visitor who arrived for an
+          English page would hand them six dead ends.
         */}
-        <nav
-          aria-label={dict.routes.footerHeading}
-          className="flex flex-col gap-2 border-b border-navy-800 py-5 text-sm sm:flex-row sm:items-center sm:gap-3"
-        >
-          <h2 className="shrink-0 text-xs font-extrabold uppercase tracking-wider text-slate-500">
-            {dict.routes.footerHeading}
-          </h2>
-          <ul className="flex flex-wrap items-center gap-x-2 gap-y-1 text-slate-400">
-            {ROUTE_ORDER.map((id, index) => (
-              <li key={id} className="flex items-center gap-2">
-                {index > 0 ? (
-                  <span aria-hidden="true" className="text-navy-600">
-                    ·
-                  </span>
-                ) : null}
-                <Link
-                  href={routePath(id)}
-                  className="rounded transition-colors hover:text-emerald-400"
-                >
-                  {dict.routes.items[id].title.replace('Jasa Pindah ', '')}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </nav>
+        {isEnglish ? null : (
+          <nav
+            aria-label={dict.routes.footerHeading}
+            className="flex flex-col gap-2 border-b border-navy-800 py-5 text-sm sm:flex-row sm:items-center sm:gap-3"
+          >
+            <h2 className="shrink-0 text-xs font-extrabold uppercase tracking-wider text-slate-500">
+              {dict.routes.footerHeading}
+            </h2>
+            <ul className="flex flex-wrap items-center gap-x-2 gap-y-1 text-slate-400">
+              {ROUTE_ORDER.map((id, index) => (
+                <li key={id} className="flex items-center gap-2">
+                  {index > 0 ? (
+                    <span aria-hidden="true" className="text-navy-600">
+                      ·
+                    </span>
+                  ) : null}
+                  <Link
+                    href={routePath(id)}
+                    className="rounded transition-colors hover:text-emerald-400"
+                  >
+                    {dict.routes.items[id].title.replace('Jasa Pindah ', '')}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        )}
 
         <div className="flex flex-col items-center justify-between gap-3 pt-6 text-xs text-slate-500 sm:flex-row">
           <p className="flex flex-wrap items-center gap-x-2 gap-y-1">
             <span>{copy.copyright.replace('{year}', String(year))}</span>
-            <span aria-hidden="true" className="text-navy-600">·</span>
-            <Link href={company.path} className="transition-colors hover:text-slate-300">
-              {copy.aboutLabel}
-            </Link>
+            {/* The About page is Indonesian-only, so it is not offered here. */}
+            {isEnglish ? null : (
+              <>
+                <span aria-hidden="true" className="text-navy-600">·</span>
+                <Link href={company.path} className="transition-colors hover:text-slate-300">
+                  {copy.aboutLabel}
+                </Link>
+              </>
+            )}
           </p>
           <p className="text-center sm:text-right">{copy.bottomLine}</p>
         </div>

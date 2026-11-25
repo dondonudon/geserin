@@ -1,6 +1,6 @@
 import type { MetadataRoute } from 'next';
 import { company } from '@/config/company';
-import { PRICE_PAGE_PATH } from '@/config/pages';
+import { EN_MOVERS_PATH, PRICE_PAGE_PATH } from '@/config/pages';
 import { ROUTE_ORDER, routePath } from '@/config/routes';
 import { SERVICE_SLUG } from '@/config/services';
 import { site } from '@/config/site';
@@ -42,6 +42,17 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: 'monthly',
       priority: 0.9,
       alternates: { languages },
+    },
+    /**
+     * The English intent page. No `alternates`: it answers an English query and
+     * has no Indonesian counterpart — the Indonesian equivalent of this intent
+     * is split across six `/jasa-pindah-*` pages, none of which is a translation.
+     */
+    {
+      url: `${site.url}${EN_MOVERS_PATH}`,
+      lastModified,
+      changeFrequency: 'monthly',
+      priority: 0.8,
     },
   ];
 

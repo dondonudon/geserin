@@ -3,10 +3,11 @@ import { routePath } from '@/config/routes';
 import { site } from '@/config/site';
 import { servicePath } from '@/config/services';
 import { company } from '@/config/company';
-import { PRICE_PAGE_PATH } from '@/config/pages';
+import { EN_MOVERS_PATH, PRICE_PAGE_PATH } from '@/config/pages';
 import type { RouteContent } from '@/content/routes';
 import type { AboutPageContent } from '@/content/about-page';
 import type { PricePageContent } from '@/content/pricing-page';
+import type { EnMoversContent } from '@/content/en/movers';
 import { fillPriceTokens } from '@/lib/price-tokens';
 import type { ServiceContent } from '@/content/services';
 
@@ -27,7 +28,15 @@ interface IntentMeta {
  * these routes. Pointing `en` at `/en` would tell Google that an unrelated
  * homepage is the translation of this page.
  */
-function buildIntentMetadata({ meta, path }: { meta: IntentMeta; path: string }): Metadata {
+function buildIntentMetadata({
+  meta,
+  path,
+  locale = 'id_ID',
+}: {
+  meta: IntentMeta;
+  path: string;
+  locale?: string;
+}): Metadata {
   return {
     metadataBase: new URL(site.url),
     title: { absolute: meta.title },
@@ -36,7 +45,7 @@ function buildIntentMetadata({ meta, path }: { meta: IntentMeta; path: string })
     alternates: { canonical: path },
     openGraph: {
       type: 'website',
-      locale: 'id_ID',
+      locale,
       url: path,
       siteName: site.name,
       title: meta.title,
@@ -96,4 +105,24 @@ export function buildPriceMetadata(content: PricePageContent): Metadata {
 
 export function buildAboutMetadata(content: AboutPageContent): Metadata {
   return buildIntentMetadata({ meta: content.meta, path: company.path });
+}
+
+/**
+ * English expat page metadata.
+ *
+ * `locale: 'en_US'` is the only difference from the Indonesian intent pages —
+ * and it is not cosmetic: without it the Open Graph block would announce
+ * `id_ID` on an English page.
+ *
+ * No `alternates.languages`: this page answers an English query with no
+ * Indonesian translation. Pointing `id-ID` at the Indonesian homepage would
+ * claim `/` is a translation of an expat page that does not exist in Indonesian.
+ * The English homepage keeps its own `/` ↔ `/en` pair in `buildMetadata`.
+ */
+export function buildEnMoversMetadata(page: EnMoversContent): Metadata {
+  return buildIntentMetadata({
+    meta: page.meta,
+    path: EN_MOVERS_PATH,
+    locale: 'en_US',
+  });
 }

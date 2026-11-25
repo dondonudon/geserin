@@ -135,6 +135,8 @@ export interface Dictionary {
     description: string;
     featuredBadge: string;
     footnote: string;
+    /** Link line under the package grid, pointing at the price reference page. */
+    priceLink: string;
     order: readonly PackageId[];
     items: Record<
       PackageId,

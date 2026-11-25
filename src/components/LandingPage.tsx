@@ -2,6 +2,7 @@ import { CostEstimatorSection } from '@/components/estimator/CostEstimatorSectio
 import { EstimatorProvider } from '@/components/estimator/EstimatorProvider';
 import { CoverageSection } from '@/components/CoverageSection';
 import { DifferentiatorsSection } from '@/components/DifferentiatorsSection';
+import { EnExpatBand } from '@/components/EnExpatBand';
 import { FaqSection } from '@/components/FaqSection';
 import { Footer } from '@/components/Footer';
 import { HeroSection } from '@/components/HeroSection';
@@ -37,6 +38,8 @@ export function LandingPage({ dict }: { dict: Dictionary }) {
         <main id="konten">
           <HeroSection dict={dict} />
           <SummaryBlock dict={dict} text={summary} />
+          {/* Only the English homepage needs a route to the expat page. */}
+          {dict.locale === 'en' ? <EnExpatBand /> : null}
           <ServiceLinks
             dict={dict}
             ids={dict.services.order}

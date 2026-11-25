@@ -154,7 +154,7 @@ export const en: Dictionary = {
           description: 'Beds and wardrobes are rebuilt exactly where you want them.',
         },
       },
-      crewTitle: 'Trained Geserin Crew',
+      crewTitle: 'Trained Crew',
       crewCaption: 'Packing materials included',
     },
   },
@@ -196,6 +196,7 @@ export const en: Dictionary = {
       'From a single room in the Semarang campus districts to an inter-city office relocation.',
     featuredBadge: 'Most Popular',
     footnote: 'Fills in the estimate below',
+    priceLink: 'Need the full matrix by property type and distance zone? See the price list.',
     order: ['kos', 'rumah2', 'kantor'],
     items: {
       kos: {
@@ -203,7 +204,7 @@ export const en: Dictionary = {
         title: 'Room & Apartment Move',
         description: 'Ideal for students, young professionals, or studio and 1-bedroom units.',
         priceLabel: 'Starting from',
-        price: 'Rp 450k',
+        price: '{paketKos}',
         priceNote: '/ in-city trip',
         features: [
           'Blind van or box pick-up',
@@ -218,7 +219,7 @@ export const en: Dictionary = {
         title: 'Family Home Move',
         description: 'A complete moving solution for a 2–4 bedroom home and everything in it.',
         priceLabel: 'Starting from',
-        price: 'Rp 1.45m',
+        price: '{paketRumah2}',
         priceNote: '/ all-in package',
         features: [
           'Large-capacity Engkel or CDD box truck',
@@ -251,7 +252,7 @@ export const en: Dictionary = {
     eyebrow: 'Geserin Services',
     title: 'Moving in Semarang, Whatever the Scale',
     description:
-      'From a single rented room to an office relocation or an inter-city delivery — pick the page that matches what you need to move.',
+      'From a single rented room to an office relocation or an inter-city delivery. The detail pages are written in Indonesian — the English page above covers all six in one place.',
     order: ['rumah', 'kantor', 'kos', 'apartemen', 'murah', 'antar-kota'],
     items: {
       rumah: {
@@ -266,7 +267,7 @@ export const en: Dictionary = {
       },
       kos: {
         title: 'Room & Studio Moving in Semarang',
-        description: 'One room or studio, blind van and two crew, from Rp 450k.',
+        description: 'One room or studio, blind van and two crew, from {paketKos}.',
         ctaLabel: 'See room moving',
       },
       apartemen: {

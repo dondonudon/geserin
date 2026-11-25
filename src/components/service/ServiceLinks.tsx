@@ -1,5 +1,6 @@
 import { LinkGrid, type LinkCard } from '@/components/service/LinkGrid';
 import { servicePath } from '@/config/services';
+import { fillPriceTokens } from '@/lib/price-tokens';
 import type { Dictionary, ServiceId } from '@/i18n/types';
 
 interface ServiceLinksProps {
@@ -27,10 +28,20 @@ export function ServiceLinks({
   description,
   tone = 'white',
 }: ServiceLinksProps) {
-  const cards: LinkCard[] = ids.map((id) => ({
-    href: servicePath(id),
-    ...dict.services.items[id],
-  }));
+  const cards: LinkCard[] = ids.map((id) => {
+    const item = dict.services.items[id];
+
+    return {
+      href: servicePath(id),
+      ...item,
+      /**
+       * Card descriptions may quote a price (`from {paketKos}`), so the token
+       * is filled here — the dictionary is not allowed to hold a rupiah figure
+       * that `pricing.ts` could contradict.
+       */
+      description: fillPriceTokens(item.description, dict.locale),
+    };
+  });
 
   return (
     <LinkGrid

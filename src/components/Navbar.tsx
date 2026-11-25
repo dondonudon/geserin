@@ -23,9 +23,17 @@ export function Navbar({ dict }: { dict: Dictionary }) {
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
 
+  /**
+   * `/en` and its children are a separate section tree: their anchors live on
+   * the English homepage, not the Indonesian one. Rooting an anchored nav item
+   * at `/` from an English page would drop the visitor into Indonesian copy
+   * mid-session.
+   */
+  const isEnglish = pathname === '/en' || pathname.startsWith('/en/');
   /** Pages that render every section the nav points at. */
   const hasSections = pathname === '/' || pathname === '/en';
-  const navHref = (href: string) => (hasSections ? href : `/${href}`);
+  const localeRoot = isEnglish ? '/en' : '/';
+  const navHref = (href: string) => (hasSections ? href : `${localeRoot}${href}`);
 
   useEffect(() => {
     if (!open) return;
@@ -42,7 +50,7 @@ export function Navbar({ dict }: { dict: Dictionary }) {
     <header className="sticky top-0 z-50 border-b border-slate-200/80 bg-white/90 backdrop-blur-md">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex h-20 items-center justify-between gap-3">
-          <a href={hasSections ? '#atas' : '/'} className="shrink-0 rounded-lg">
+          <a href={hasSections ? '#atas' : localeRoot} className="shrink-0 rounded-lg">
             <BrandLogo priority />
           </a>
 
