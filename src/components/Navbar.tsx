@@ -2,14 +2,30 @@
 
 import { useEffect, useState } from 'react';
 import { Menu, MessageCircle, X } from 'lucide-react';
+import { usePathname } from 'next/navigation';
 import { BrandLogo } from '@/components/BrandLogo';
 import { LanguageSwitcher } from '@/components/LanguageSwitcher';
 import { WhatsAppButton } from '@/components/ui/WhatsAppButton';
 import { NAV_ITEMS } from '@/config/site';
 import type { Dictionary } from '@/i18n/types';
 
+/**
+ * Navbar with a fixed header and a mobile sheet.
+ *
+ * The nav items are *section* anchors (`#paket`, `#simulasi`, …) which only
+ * exist on pages that render those sections — the homepage, the service pages
+ * and the inter-city hub. On `/tentang`, `/harga` and the route pages, a bare
+ * `#paket` changes the URL hash and scrolls nowhere, which reads as a broken
+ * link. So off those pages the hrefs are rooted (`/#paket`): the visitor lands
+ * on the homepage section that does exist.
+ */
 export function Navbar({ dict }: { dict: Dictionary }) {
   const [open, setOpen] = useState(false);
+  const pathname = usePathname();
+
+  /** Pages that render every section the nav points at. */
+  const hasSections = pathname === '/' || pathname === '/en';
+  const navHref = (href: string) => (hasSections ? href : `/${href}`);
 
   useEffect(() => {
     if (!open) return;
@@ -26,7 +42,7 @@ export function Navbar({ dict }: { dict: Dictionary }) {
     <header className="sticky top-0 z-50 border-b border-slate-200/80 bg-white/90 backdrop-blur-md">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex h-20 items-center justify-between gap-3">
-          <a href="#atas" className="shrink-0 rounded-lg">
+          <a href={hasSections ? '#atas' : '/'} className="shrink-0 rounded-lg">
             <BrandLogo priority />
           </a>
 
@@ -37,7 +53,7 @@ export function Navbar({ dict }: { dict: Dictionary }) {
             {NAV_ITEMS.map((item) => (
               <a
                 key={item.href}
-                href={item.href}
+                href={navHref(item.href)}
                 className="rounded-md py-2 transition-colors hover:text-emerald-700"
               >
                 {dict.nav[item.key]}
@@ -96,7 +112,7 @@ export function Navbar({ dict }: { dict: Dictionary }) {
             {NAV_ITEMS.map((item) => (
               <li key={item.href}>
                 <a
-                  href={item.href}
+                  href={navHref(item.href)}
                   onClick={() => setOpen(false)}
                   className="block rounded-lg px-3 py-3 text-base font-semibold text-navy-900 transition-colors hover:bg-slate-50"
                 >

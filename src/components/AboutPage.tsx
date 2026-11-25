@@ -43,6 +43,7 @@ export function AboutPage({ dict }: { dict: Dictionary }) {
     { label: page.facts.labels.hours, value: dict.footer.hours },
     { label: page.facts.labels.languages, value: 'Indonesia, English' },
     { label: page.facts.labels.services, value: page.facts.servicesValue },
+    { label: page.facts.labels.model, value: page.facts.modelValue },
     { label: page.facts.labels.contact, value: site.waDisplay },
   ];
 
@@ -194,7 +195,7 @@ export function AboutPage({ dict }: { dict: Dictionary }) {
       </main>
 
       <Footer dict={dict} />
-      <MobileStickyCtaBar dict={dict} />
+      <MobileStickyCtaBar dict={dict} primaryHref={PRICE_PAGE_PATH} />
     </>
   );
 }

@@ -36,7 +36,6 @@ export const id: Dictionary = {
     skipToContent: 'Lewati ke konten utama',
     primaryNav: 'Navigasi utama',
     mobileNav: 'Navigasi seluler',
-    footerNav: 'Navigasi footer',
     openMenu: 'Buka menu',
     closeMenu: 'Tutup menu',
     backToTop: 'kembali ke atas',
@@ -112,7 +111,7 @@ export const id: Dictionary = {
     },
     intro: [
       {
-        text: 'Tinggalkan cara pindahan lama yang bikin capek dan khawatir barang lecet. Tim terlatih ',
+        text: 'Tinggalkan cara pindahan lama yang bikin capek dan khawatir barang lecet. Kru berpengalaman yang bekerja dengan ',
       },
       { text: 'Geserin', strong: true },
       { text: ' menangani ' },
@@ -475,7 +474,7 @@ export const id: Dictionary = {
     eyebrow: 'Jangkauan Operasional',
     title: 'Berbasis di Semarang, Melayani Dalam Kota & Antar-Provinsi',
     description:
-      'Armada dan kru Geserin berangkat dari Semarang. Dalam kota, antar kabupaten, atau lintas provinsi—rutenya kami hitung terbuka sejak awal.',
+      'Kru dan armada yang mengerjakan setiap pindahan berangkat dari Semarang. Dalam kota, antar kabupaten, atau lintas provinsi—rutenya kami hitung terbuka sejak awal.',
     order: ['semarang', 'jateng', 'antar'],
     areas: {
       semarang: { title: 'Dalam Kota Semarang', subtitle: 'Same-day & jadwal harian' },
@@ -563,7 +562,6 @@ export const id: Dictionary = {
     tagline:
       'Partner pindahan rumah, kos, apartemen, dan kantor berbasis di Semarang. Mengutamakan keamanan barang, ketepatan waktu, dan harga yang jujur sejak awal.',
     serviceLine: 'Jasa Pindahan & Packing Profesional Semarang',
-    navHeading: 'Navigasi',
     contactHeading: 'Operasional & Kontak',
     mapsLabel: 'Lihat profil Google Maps',
     hours: 'Buka 24 Jam Setiap Hari',

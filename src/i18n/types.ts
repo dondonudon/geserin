@@ -66,7 +66,6 @@ export interface Dictionary {
     skipToContent: string;
     primaryNav: string;
     mobileNav: string;
-    footerNav: string;
     openMenu: string;
     closeMenu: string;
     backToTop: string;
@@ -317,7 +316,6 @@ export interface Dictionary {
     /** Link to the About page, which is a page rather than an anchor. */
     aboutLabel: string;
     serviceLine: string;
-    navHeading: string;
     contactHeading: string;
     mapsLabel: string;
     hours: string;

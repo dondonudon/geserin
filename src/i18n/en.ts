@@ -37,7 +37,6 @@ export const en: Dictionary = {
     skipToContent: 'Skip to main content',
     primaryNav: 'Main navigation',
     mobileNav: 'Mobile navigation',
-    footerNav: 'Footer navigation',
     openMenu: 'Open menu',
     closeMenu: 'Close menu',
     backToTop: 'back to top',
@@ -113,10 +112,10 @@ export const en: Dictionary = {
     },
     intro: [
       {
-        text: 'Leave behind exhausting moves and the constant worry about scratched furniture. The trained ',
+        text: 'Leave behind exhausting moves and the constant worry about scratched furniture. Experienced crews working with ',
       },
       { text: 'Geserin', strong: true },
-      { text: ' team handles ' },
+      { text: ' handle ' },
       { text: 'packing', em: true },
       {
         text: ' with heavy-duty materials, takes apart and rebuilds your furniture, and sets up your new place — all at a price agreed upfront.',
@@ -476,7 +475,7 @@ export const en: Dictionary = {
     eyebrow: 'Operational Coverage',
     title: 'Based in Semarang, Serving the City & Inter-Province',
     description:
-      'Geserin trucks and crews start from Semarang. In-city, between regencies or across provinces — the route is quoted openly from the start.',
+      'The crews and trucks on every move start from Semarang. In-city, between regencies or across provinces — the route is quoted openly from the start.',
     order: ['semarang', 'jateng', 'antar'],
     areas: {
       semarang: { title: 'Semarang City', subtitle: 'Same-day & daily slots' },
@@ -564,7 +563,6 @@ export const en: Dictionary = {
     tagline:
       'A moving partner for homes, rooms, apartments and offices based in Semarang — focused on keeping your belongings safe, arriving on time and quoting honestly from the start.',
     serviceLine: 'Professional Moving & Packing in Semarang',
-    navHeading: 'Navigation',
     contactHeading: 'Operations & Contact',
     mapsLabel: 'View on Google Maps',
     hours: 'Open 24 hours, every day',
