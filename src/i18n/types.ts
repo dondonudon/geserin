@@ -37,6 +37,8 @@ export type DifferentiatorId = 'packing' | 'price' | 'assembly' | 'inventory';
 export type PackageId = 'kos' | 'rumah2' | 'kantor';
 /** Intent pages under `/jasa-pindah-*`. Routes live in `src/config/services.ts`. */
 export type ServiceId = 'rumah' | 'kantor' | 'kos' | 'apartemen' | 'murah' | 'antar-kota';
+/** Inter-city pages under `/jasa-pindah-semarang-*`. Routes in `src/config/routes.ts`. */
+export type CorridorId = 'jakarta' | 'surabaya' | 'bandung' | 'solo' | 'jogja' | 'malang';
 export type StepId = 'consult' | 'lock' | 'load' | 'deliver';
 export type CoverageId = 'semarang' | 'jateng' | 'antar';
 export type NavKey = 'why' | 'packages' | 'estimator' | 'process' | 'coverage' | 'faq';
@@ -168,6 +170,24 @@ export interface Dictionary {
     relatedDescription: string;
     breadcrumbHome: string;
     breadcrumbLabel: string;
+  };
+
+  /**
+   * Copy for the inter-city route pages and the grids that link them.
+   * Long-form route bodies live in `src/content/routes.ts`.
+   */
+  routes: {
+    eyebrow: string;
+    title: string;
+    description: string;
+    /** Screen-reader heading for the route summary strip. */
+    factsHeading: string;
+    items: Record<
+      CorridorId,
+      { title: string; description: string; ctaLabel: string }
+    >;
+    relatedHeading: string;
+    relatedDescription: string;
   };
 
   estimator: {

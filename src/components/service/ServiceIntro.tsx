@@ -1,13 +1,16 @@
 import { CheckCircle2 } from 'lucide-react';
-import type { ServiceContent } from '@/content/services';
+import type { IntroBlock } from '@/content/types';
 
 /**
  * Two-column orientation block: prose on the left (what this service is and
  * who it fits), four scannable proof points on the right. The prose carries
  * the long-tail wording — neighbourhoods, room counts, price bands — so the
  * page has substance a crawler can read, not just a hero and a form.
+ *
+ * Takes the block itself rather than a whole page object, so service pages and
+ * route pages render the identical layout from their own copy.
  */
-export function ServiceIntro({ service }: { service: ServiceContent }) {
+export function ServiceIntro({ intro }: { intro: IntroBlock }) {
   return (
     <section aria-labelledby="service-intro-title" className="bg-white py-20 lg:py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -17,17 +20,17 @@ export function ServiceIntro({ service }: { service: ServiceContent }) {
               id="service-intro-title"
               className="text-3xl font-extrabold tracking-tight text-navy-900 sm:text-4xl"
             >
-              {service.intro.title}
+              {intro.title}
             </h2>
             <div className="mt-5 space-y-4 text-base leading-relaxed text-slate-600">
-              {service.intro.paragraphs.map((paragraph) => (
+              {intro.paragraphs.map((paragraph) => (
                 <p key={paragraph.slice(0, 32)}>{paragraph}</p>
               ))}
             </div>
           </div>
 
           <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:col-span-6">
-            {service.intro.highlights.map((highlight) => (
+            {intro.highlights.map((highlight) => (
               <li
                 key={highlight.title}
                 className="rounded-2xl border border-slate-200/80 bg-slate-50 p-6 transition hover:border-emerald-500/60 hover:bg-white hover:shadow-lg hover:shadow-slate-900/5"

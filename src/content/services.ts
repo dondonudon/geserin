@@ -1,4 +1,6 @@
-import type { ServiceId } from '@/i18n/types';
+import { ROUTE_ORDER } from '@/config/routes';
+import type { CorridorId, ServiceId } from '@/i18n/types';
+import type { CopyBlock, FaqEntry, HeroBlock, IncludedBlock, IntroBlock } from './types';
 
 /**
  * Long-form content for the Indonesian service pages.
@@ -19,17 +21,6 @@ import type { ServiceId } from '@/i18n/types';
  *   boilerplate.
  */
 
-export interface ServiceCopyBlock {
-  title: string;
-  body: string;
-}
-
-export interface ServiceFaqEntry {
-  id: string;
-  question: string;
-  answer: string;
-}
-
 export interface ServiceContent {
   id: ServiceId;
   meta: {
@@ -49,24 +40,17 @@ export interface ServiceContent {
     label: string;
     note: string;
   };
-  hero: {
-    eyebrow: string;
-    h1: string;
-    lead: string;
-    bullets: readonly ServiceCopyBlock[];
-  };
-  intro: {
-    title: string;
-    paragraphs: readonly string[];
-    highlights: readonly ServiceCopyBlock[];
-  };
-  included: {
-    title: string;
-    description: string;
-    items: readonly ServiceCopyBlock[];
-  };
-  faq: readonly ServiceFaqEntry[];
+  hero: HeroBlock;
+  intro: IntroBlock;
+  included: IncludedBlock;
+  faq: readonly FaqEntry[];
   related: readonly ServiceId[];
+  /**
+   * Set only on the inter-city hub, so it links out to every route page.
+   * Route pages are spokes; without this grid nothing points at them except
+   * the sitemap.
+   */
+  routeLinks?: readonly CorridorId[];
 }
 
 export const SERVICE_CONTENT: Record<ServiceId, ServiceContent> = {
@@ -854,5 +838,10 @@ export const SERVICE_CONTENT: Record<ServiceId, ServiceContent> = {
       },
     ],
     related: ['rumah', 'kantor', 'murah'],
+    /**
+     * The hub is the only page that lists the corridors, so nothing else on the
+     * site would reach them — they would exist only in the sitemap.
+     */
+    routeLinks: ROUTE_ORDER,
   },
 };

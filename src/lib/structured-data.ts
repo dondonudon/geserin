@@ -1,4 +1,6 @@
+import { routeEstimate, routePath } from '@/config/routes';
 import { serviceEstimate, servicePath } from '@/config/services';
+import type { RouteContent } from '@/content/routes';
 import type { ServiceContent } from '@/content/services';
 import { site } from '@/config/site';
 import type { Dictionary } from '@/i18n/types';
@@ -50,7 +52,13 @@ function organisationNode(dict: Dictionary) {
       longitude: site.maps.longitude,
     },
     hasMap: mapsCanonicalUrl(),
-    sameAs: [mapsCanonicalUrl()],
+    /**
+     * `sameAs` is the entity-consolidation signal: the Maps listing and the
+     * Instagram profile describe the same business, so both are listed. The
+     * Instagram URL is also on the Business Profile itself, which lets Google
+     * match the two independently of this page.
+     */
+    sameAs: [mapsCanonicalUrl(), site.social.instagram],
     areaServed: site.serviceAreas.map((name) => ({
       '@type': 'AdministrativeArea',
       name,
@@ -121,30 +129,41 @@ export function buildHomeStructuredData(dict: Dictionary): unknown[] {
 }
 
 /**
- * Intent-page graph: organization + the page's own `Service` + breadcrumb +
- * FAQ. The `Service` node carries the same price range the page renders, so the
- * estimate and the markup cannot drift apart.
+ * The page's own `Service` node. Shared by the intent pages and the inter-city
+ * route pages: both sell one service at one price band, and the markup has to
+ * carry the same numbers the page renders.
  */
-export function buildServiceStructuredData(
-  dict: Dictionary,
-  service: ServiceContent,
-): unknown[] {
-  const url = `${site.url}${servicePath(service.id)}`;
-  const estimate = serviceEstimate(service.id);
-
-  const serviceNode = {
+function serviceNode({
+  dict,
+  url,
+  name,
+  serviceType,
+  description,
+  estimate,
+  areaServed,
+}: {
+  dict: Dictionary;
+  url: string;
+  name: string;
+  serviceType: string;
+  description: string;
+  estimate: { min: number; max: number };
+  /** Cities served beyond the Semarang base list, e.g. a route destination. */
+  areaServed?: readonly string[];
+}) {
+  return {
     '@context': 'https://schema.org',
     '@type': 'Service',
     '@id': `${url}/#service`,
-    name: service.hero.h1,
-    serviceType: service.serviceType,
-    description: service.meta.description,
+    name,
+    serviceType,
+    description,
     url,
     inLanguage: dict.ogLocale.replace('_', '-'),
     provider: { '@id': organisationId() },
-    areaServed: site.serviceAreas.map((name) => ({
+    areaServed: [...site.serviceAreas, ...(areaServed ?? [])].map((city) => ({
       '@type': 'AdministrativeArea',
-      name,
+      name: city,
     })),
     availableChannel: {
       '@type': 'ServiceChannel',
@@ -164,31 +183,27 @@ export function buildServiceStructuredData(
       },
     },
   };
+}
 
-  const breadcrumb = {
+function breadcrumbNode(trail: readonly { name: string; item?: string }[]) {
+  return {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
-    itemListElement: [
-      {
-        '@type': 'ListItem',
-        position: 1,
-        name: dict.services.breadcrumbHome,
-        item: site.url,
-      },
-      {
-        '@type': 'ListItem',
-        position: 2,
-        name: dict.services.items[service.id].title,
-        item: url,
-      },
-    ],
+    itemListElement: trail.map((entry, index) => ({
+      '@type': 'ListItem',
+      position: index + 1,
+      name: entry.name,
+      ...(entry.item ? { item: entry.item } : {}),
+    })),
   };
+}
 
-  const faqPage = {
+function faqNode(dict: Dictionary, entries: readonly { question: string; answer: string }[]) {
+  return {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
     inLanguage: dict.ogLocale.replace('_', '-'),
-    mainEntity: service.faq.map((entry) => ({
+    mainEntity: entries.map((entry) => ({
       '@type': 'Question',
       name: entry.question,
       acceptedAnswer: {
@@ -197,8 +212,65 @@ export function buildServiceStructuredData(
       },
     })),
   };
+}
 
-  return [organisationNode(dict), serviceNode, breadcrumb, faqPage];
+/**
+ * Intent-page graph: organization + the page's own `Service` + breadcrumb +
+ * FAQ. The `Service` node carries the same price range the page renders, so the
+ * estimate and the markup cannot drift apart.
+ */
+export function buildServiceStructuredData(
+  dict: Dictionary,
+  service: ServiceContent,
+): unknown[] {
+  const url = `${site.url}${servicePath(service.id)}`;
+
+  return [
+    organisationNode(dict),
+    serviceNode({
+      dict,
+      url,
+      name: service.hero.h1,
+      serviceType: service.serviceType,
+      description: service.meta.description,
+      estimate: serviceEstimate(service.id),
+    }),
+    breadcrumbNode([
+      { name: dict.services.breadcrumbHome, item: site.url },
+      { name: dict.services.items[service.id].title, item: url },
+    ]),
+    faqNode(dict, service.faq),
+  ];
+}
+
+/**
+ * Inter-city route graph. Same shape as a service page, but the breadcrumb has
+ * three levels (home → hub → corridor) and the destination city is added to
+ * `areaServed`, because a Semarang–Jakarta page that only claims Semarang is
+ * describing the wrong service.
+ */
+export function buildRouteStructuredData(dict: Dictionary, route: RouteContent): unknown[] {
+  const url = `${site.url}${routePath(route.id)}`;
+  const hubUrl = `${site.url}${servicePath('antar-kota')}`;
+
+  return [
+    organisationNode(dict),
+    serviceNode({
+      dict,
+      url,
+      name: route.hero.h1,
+      serviceType: route.serviceType,
+      description: route.meta.description,
+      estimate: routeEstimate(route.id),
+      areaServed: [route.destination],
+    }),
+    breadcrumbNode([
+      { name: dict.services.breadcrumbHome, item: site.url },
+      { name: dict.services.items['antar-kota'].title, item: hubUrl },
+      { name: dict.routes.items[route.id].title, item: url },
+    ]),
+    faqNode(dict, route.faq),
+  ];
 }
 
 /** Escape `<` so a stray tag in content can never break out of the script tag. */

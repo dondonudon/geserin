@@ -1,24 +1,56 @@
 import { ArrowRight, Calculator, CheckCircle2, MessageCircle, Wallet } from 'lucide-react';
 import Link from 'next/link';
 import { WhatsAppButton } from '@/components/ui/WhatsAppButton';
-import { serviceEstimate } from '@/config/services';
-import type { ServiceContent } from '@/content/services';
+import type { HeroBlock } from '@/content/types';
 import type { Dictionary } from '@/i18n/types';
 import { formatIDRRangeDisplay } from '@/lib/formatters';
 
 /**
- * Intent-page hero.
+ * Hero for the programmatic landing pages (`/jasa-pindah-*` and
+ * `/jasa-pindah-semarang-*`).
  *
  * Kept separate from `HeroSection` because the two have different jobs: the
- * homepage sells the brand, this page has to prove it answers *this* query.
+ * homepage sells the brand, these pages have to prove they answer *this* query.
  * Hence the exact-match `<h1>`, the on-page breadcrumb, and a price range in
- * the first screen — the three things a visitor searching "jasa pindah rumah
- * semarang" is looking for before they scroll.
+ * the first screen — the three things someone searching "jasa pindah …" wants
+ * before they scroll.
+ *
+ * The page-specific parts (crumb trail, copy, price band, WhatsApp message) are
+ * props so a service page and a route page share one layout and cannot drift.
  */
-export function ServiceHero({ dict, service }: { dict: Dictionary; service: ServiceContent }) {
-  const waMessage = `Halo *Geserin*, saya ingin konsultasi ${service.serviceType.toLowerCase()} di Semarang.`;
-  const estimate = serviceEstimate(service.id);
+export interface HeroCrumb {
+  label: string;
+  /** Omitted on the last crumb — that is the current page. */
+  href?: string;
+}
 
+interface IntentHeroProps {
+  dict: Dictionary;
+  /** Ancestors plus the current page. The last entry has no `href`. */
+  crumbs: readonly HeroCrumb[];
+  hero: HeroBlock;
+  /** Small label above the proof list — the page's own title. */
+  cardLabel: string;
+  estimate: {
+    min: number;
+    max: number;
+    label: string;
+    note: string;
+  };
+  waMessage: string;
+  /** Analytics source, e.g. `service_hero_rumah` or `route_hero_jakarta`. */
+  sourceSection: string;
+}
+
+export function IntentHero({
+  dict,
+  crumbs,
+  hero,
+  cardLabel,
+  estimate,
+  waMessage,
+  sourceSection,
+}: IntentHeroProps) {
   return (
     <section
       id="atas"
@@ -37,17 +69,24 @@ export function ServiceHero({ dict, service }: { dict: Dictionary; service: Serv
       <div className="relative mx-auto max-w-7xl px-4 pb-16 pt-8 sm:px-6 sm:pt-10 lg:px-8 lg:pb-20 lg:pt-12">
         <nav aria-label={dict.services.breadcrumbLabel} className="mb-7">
           <ol className="flex flex-wrap items-center gap-1.5 text-xs font-medium text-slate-500">
-            <li>
-              <Link href="/" className="rounded transition-colors hover:text-emerald-700">
-                {dict.services.breadcrumbHome}
-              </Link>
-            </li>
-            <li aria-hidden="true" className="text-slate-400">
-              /
-            </li>
-            <li aria-current="page" className="font-semibold text-navy-900">
-              {dict.services.items[service.id].title}
-            </li>
+            {crumbs.map((crumb, index) => (
+              <li key={crumb.label} className="flex items-center gap-1.5">
+                {index > 0 ? (
+                  <span aria-hidden="true" className="text-slate-400">
+                    /
+                  </span>
+                ) : null}
+                {crumb.href ? (
+                  <Link href={crumb.href} className="rounded transition-colors hover:text-emerald-700">
+                    {crumb.label}
+                  </Link>
+                ) : (
+                  <span aria-current="page" className="font-semibold text-navy-900">
+                    {crumb.label}
+                  </span>
+                )}
+              </li>
+            ))}
           </ol>
         </nav>
 
@@ -55,18 +94,18 @@ export function ServiceHero({ dict, service }: { dict: Dictionary; service: Serv
           <div className="space-y-6 lg:col-span-7">
             <div className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-3.5 py-1.5 text-xs font-semibold text-navy-900 shadow-xs sm:text-sm">
               <span className="h-2 w-2 rounded-full bg-emerald-500 motion-safe:animate-pulse" />
-              <span>{service.hero.eyebrow}</span>
+              <span>{hero.eyebrow}</span>
             </div>
 
             <h1
               id="service-hero-title"
               className="text-[2.15rem] font-extrabold leading-[1.15] tracking-tight text-navy-900 [hyphens:auto] [word-spacing:0.04em] sm:text-[2.6rem] lg:text-[2.55rem] xl:text-[2.8rem]"
             >
-              {service.hero.h1}
+              {hero.h1}
             </h1>
 
             <p className="max-w-2xl text-base leading-relaxed text-slate-600 sm:text-lg">
-              {service.hero.lead}
+              {hero.lead}
             </p>
 
             <div className="flex flex-col gap-3.5 pt-1 sm:flex-row">
@@ -79,7 +118,7 @@ export function ServiceHero({ dict, service }: { dict: Dictionary; service: Serv
               </a>
 
               <WhatsAppButton
-                sourceSection={`service_hero_${service.id}`}
+                sourceSection={sourceSection}
                 message={waMessage}
                 className="inline-flex items-center justify-center gap-2.5 rounded-xl bg-emerald-700 px-7 py-4 text-base font-bold text-white shadow-lg shadow-emerald-500/20 transition-colors hover:bg-emerald-800"
               >
@@ -92,14 +131,12 @@ export function ServiceHero({ dict, service }: { dict: Dictionary; service: Serv
               <Wallet aria-hidden="true" className="mt-0.5 h-5 w-5 shrink-0 text-emerald-700" />
               <div>
                 <p className="text-xs font-bold uppercase tracking-wider text-emerald-700">
-                  {service.estimate.label}
+                  {estimate.label}
                 </p>
                 <p className="mt-0.5 text-lg font-extrabold text-navy-900">
                   {formatIDRRangeDisplay(estimate.min, estimate.max)}
                 </p>
-                <p className="mt-1 text-xs leading-relaxed text-slate-600">
-                  {service.estimate.note}
-                </p>
+                <p className="mt-1 text-xs leading-relaxed text-slate-600">{estimate.note}</p>
               </div>
             </div>
           </div>
@@ -112,11 +149,11 @@ export function ServiceHero({ dict, service }: { dict: Dictionary; service: Serv
               />
 
               <p className="text-xs font-bold uppercase tracking-wider text-emerald-700">
-                {dict.services.items[service.id].title}
+                {cardLabel}
               </p>
 
               <ul className="mt-4 space-y-3.5">
-                {service.hero.bullets.map((bullet) => (
+                {hero.bullets.map((bullet) => (
                   <li
                     key={bullet.title}
                     className="flex items-start gap-3 rounded-xl border border-slate-200/80 bg-slate-50 p-3.5"
