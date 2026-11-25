@@ -1,18 +1,27 @@
 import type { MetadataRoute } from 'next';
+import { PRICE_PAGE_PATH } from '@/config/pages';
 import { ROUTE_ORDER, routePath } from '@/config/routes';
 import { SERVICE_SLUG } from '@/config/services';
 import { site } from '@/config/site';
 
 /**
- * Sitemap for both locales plus the Indonesian intent pages.
+ * Sitemap for both locales, the Indonesian intent pages, the price page and the
+ * inter-city corridors.
  *
  * The two locale URLs are cross-linked as `alternates.languages`, so Google
  * treats `/` and `/en` as translations of one page instead of duplicates. The
- * intent pages declare no alternates on purpose: there is no English version
- * yet, and pointing `en` at `/en` would misdescribe them.
+ * others declare no alternates on purpose: there is no English version, and
+ * pointing `en` at `/en` would misdescribe them.
+ *
+ * `lastModified` is a fixed content revision date, not `new Date()`. A sitemap
+ * that claims every page changed seconds ago, on every request, is a signal
+ * Google learns to ignore — and it is simply untrue. Bump this constant when
+ * page copy actually changes.
  */
+const CONTENT_UPDATED_AT = '2026-11-25';
+
 export default function sitemap(): MetadataRoute.Sitemap {
-  const lastModified = new Date();
+  const lastModified = CONTENT_UPDATED_AT;
   const languages = {
     'id-ID': site.url,
     en: `${site.url}/en`,
@@ -42,6 +51,15 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.8,
   }));
 
+  const pricePage: MetadataRoute.Sitemap = [
+    {
+      url: `${site.url}${PRICE_PAGE_PATH}`,
+      lastModified,
+      changeFrequency: 'monthly',
+      priority: 0.8,
+    },
+  ];
+
   /**
    * Route pages sit one level below the inter-city hub, so they get a slightly
    * lower priority than the service pages that link to them.
@@ -53,5 +71,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.7,
   }));
 
-  return [...home, ...services, ...routes];
+  return [...home, ...services, ...pricePage, ...routes];
 }

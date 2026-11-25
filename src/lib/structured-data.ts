@@ -1,3 +1,5 @@
+import { PRICE_PAGE_PATH } from '@/config/pages';
+import { PROPERTY_PRICING, PROPERTY_ORDER } from '@/config/pricing';
 import { routeEstimate, routePath } from '@/config/routes';
 import { serviceEstimate, servicePath } from '@/config/services';
 import type { RouteContent } from '@/content/routes';
@@ -32,6 +34,36 @@ function organisationNode(dict: Dictionary) {
     description: dict.meta.description,
     telephone: `+${site.waNumber}`,
     email: site.email,
+    /**
+     * Machine-readable contact facts. `availableLanguage` is the part answer
+     * engines use when deciding whether to surface us for an English query, and
+     * `hoursAvailable` matches the 24-hour profile the page states.
+     */
+    contactPoint: {
+      '@type': 'ContactPoint',
+      telephone: `+${site.waNumber}`,
+      email: site.email,
+      contactType: 'customer service',
+      availableLanguage: ['id', 'en'],
+      areaServed: 'ID',
+      hoursAvailable: {
+        '@type': 'OpeningHoursSpecification',
+        dayOfWeek: [
+          'Monday',
+          'Tuesday',
+          'Wednesday',
+          'Thursday',
+          'Friday',
+          'Saturday',
+          'Sunday',
+        ],
+        opens: '00:00',
+        closes: '23:59',
+      },
+    },
+    knowsLanguage: ['id', 'en'],
+    /** Registered in 2026 — stated plainly rather than left for a guess. */
+    foundingDate: '2026',
     priceRange: '$$',
     currenciesAccepted: 'IDR',
     /**
@@ -159,6 +191,7 @@ function serviceNode({
     serviceType,
     description,
     url,
+    image: `${site.url}/og-image.png`,
     inLanguage: dict.ogLocale.replace('_', '-'),
     provider: { '@id': organisationId() },
     areaServed: [...site.serviceAreas, ...(areaServed ?? [])].map((city) => ({
@@ -270,6 +303,67 @@ export function buildRouteStructuredData(dict: Dictionary, route: RouteContent):
       { name: dict.routes.items[route.id].title, item: url },
     ]),
     faqNode(dict, route.faq),
+  ];
+}
+
+/**
+ * Price reference page graph.
+ *
+ * A price page has no single estimate, so instead of one `Offer` it publishes an
+ * `OfferCatalog`: four property types, each with the in-city band the table
+ * shows. That is the shape an answer engine reads a price matrix from, and it
+ * carries the same numbers the page renders.
+ */
+export function buildPriceStructuredData(
+  dict: Dictionary,
+  faq: readonly { question: string; answer: string }[],
+): unknown[] {
+  const url = `${site.url}${PRICE_PAGE_PATH}`;
+
+  const priceList = {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    '@id': `${url}/#price-list`,
+    name: 'Daftar Harga Jasa Pindah Semarang',
+    serviceType: 'Jasa Pindah',
+    url,
+    inLanguage: dict.ogLocale.replace('_', '-'),
+    provider: { '@id': organisationId() },
+    areaServed: site.serviceAreas.map((name) => ({
+      '@type': 'AdministrativeArea',
+      name,
+    })),
+    hasOfferCatalog: {
+      '@type': 'OfferCatalog',
+      name: 'Kisaran harga menurut jenis properti, dalam kota Semarang',
+      itemListElement: PROPERTY_ORDER.map((property) => {
+        const [minPrice, maxPrice] = PROPERTY_PRICING[property].baseRanges.dalam_kota;
+
+        return {
+          '@type': 'Offer',
+          itemOffered: {
+            '@type': 'Service',
+            name: dict.estimator.properties[property].label,
+          },
+          priceSpecification: {
+            '@type': 'PriceSpecification',
+            minPrice,
+            maxPrice,
+            priceCurrency: 'IDR',
+          },
+        };
+      }),
+    },
+  };
+
+  return [
+    organisationNode(dict),
+    priceList,
+    breadcrumbNode([
+      { name: dict.services.breadcrumbHome, item: site.url },
+      { name: 'Harga', item: url },
+    ]),
+    faqNode(dict, faq),
   ];
 }
 
