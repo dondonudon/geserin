@@ -100,7 +100,7 @@ export function CoverageSection({ dict }: { dict: Dictionary }) {
             <WhatsAppButton
               sourceSection="coverage_cta"
               message={dict.wa.coverage}
-              className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-emerald-500 px-5 py-3.5 text-sm font-bold text-white transition-colors hover:bg-emerald-600"
+              className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-emerald-700 px-5 py-3.5 text-sm font-bold text-white transition-colors hover:bg-emerald-800"
             >
               <MessageCircle aria-hidden="true" className="h-4 w-4" />
               <span>{dict.cta.askRoute}</span>

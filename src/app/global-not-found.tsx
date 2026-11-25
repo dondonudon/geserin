@@ -32,7 +32,7 @@ export default function GlobalNotFound() {
           <BrandLogo priority />
         </Link>
 
-        <span className="mt-10 text-xs font-extrabold uppercase tracking-widest text-emerald-600">
+        <span className="mt-10 text-xs font-extrabold uppercase tracking-widest text-emerald-700">
           Error 404
         </span>
         <h1 className="mt-2 text-3xl font-extrabold tracking-tight text-navy-900 sm:text-4xl">
@@ -54,7 +54,7 @@ export default function GlobalNotFound() {
           <WhatsAppButton
             sourceSection="not_found_cta"
             message={dict.wa.notFound}
-            className="inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-500 px-6 py-3.5 text-sm font-bold text-white transition-colors hover:bg-emerald-600"
+            className="inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-700 px-6 py-3.5 text-sm font-bold text-white transition-colors hover:bg-emerald-800"
           >
             <MessageCircle aria-hidden="true" className="h-4 w-4" />
             <span>{dict.cta.chat}</span>

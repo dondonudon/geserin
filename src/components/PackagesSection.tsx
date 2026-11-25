@@ -53,7 +53,7 @@ export function PackagesSection({ dict }: { dict: Dictionary }) {
                 )}
               >
                 {featured ? (
-                  <span className="absolute -top-3.5 right-6 rounded-full bg-emerald-500 px-3.5 py-1 text-xs font-extrabold uppercase tracking-wider text-white shadow-sm">
+                  <span className="absolute -top-3.5 right-6 rounded-full bg-emerald-700 px-3.5 py-1 text-xs font-extrabold uppercase tracking-wider text-white shadow-sm">
                     {copy.featuredBadge}
                   </span>
                 ) : null}
@@ -67,7 +67,7 @@ export function PackagesSection({ dict }: { dict: Dictionary }) {
                   >
                     <Icon
                       aria-hidden="true"
-                      className={cn('h-3.5 w-3.5', featured ? '' : 'text-emerald-600')}
+                      className={cn('h-3.5 w-3.5', featured ? '' : 'text-emerald-700')}
                     />
                     <span>{item.eyebrow}</span>
                   </div>
@@ -143,7 +143,7 @@ export function PackagesSection({ dict }: { dict: Dictionary }) {
                     className={cn(
                       'w-full cursor-pointer rounded-xl px-5 py-3.5 text-sm font-bold transition-colors',
                       featured
-                        ? 'bg-emerald-500 text-white shadow-lg shadow-emerald-500/25 hover:bg-emerald-600'
+                        ? 'bg-emerald-700 text-white shadow-lg shadow-emerald-500/25 hover:bg-emerald-800'
                         : 'border-2 border-navy-900 text-navy-900 hover:bg-navy-900 hover:text-white',
                     )}
                   >

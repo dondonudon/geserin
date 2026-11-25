@@ -71,7 +71,9 @@ export function HeroSection({ dict }: { dict: Dictionary }) {
               {headline.map((part, index) => (
                 <span key={index}>
                   {part.break ? <br className="hidden xl:inline" /> : null}
-                  <span className={part.accent ? 'text-emerald-500' : undefined}>{part.text}</span>
+                  {/* Large display text clears AA at 3:1, so the accent word can
+                      stay one step lighter than body-size emerald text. */}
+                  <span className={part.accent ? 'text-emerald-600' : undefined}>{part.text}</span>
                 </span>
               ))}
             </h1>
@@ -105,7 +107,7 @@ export function HeroSection({ dict }: { dict: Dictionary }) {
                 <WhatsAppButton
                   sourceSection="hero_cta"
                   message={dict.wa.hero}
-                  className="inline-flex items-center justify-center gap-2.5 rounded-xl bg-emerald-500 px-7 py-4 text-base font-bold text-white shadow-lg shadow-emerald-500/20 transition-colors hover:bg-emerald-600"
+                  className="inline-flex items-center justify-center gap-2.5 rounded-xl bg-emerald-700 px-7 py-4 text-base font-bold text-white shadow-lg shadow-emerald-500/20 transition-colors hover:bg-emerald-800"
                 >
                   <MessageCircle aria-hidden="true" className="h-5 w-5" />
                   <span>{dict.cta.survey}</span>
@@ -113,7 +115,7 @@ export function HeroSection({ dict }: { dict: Dictionary }) {
               </div>
 
               <p className="flex items-start gap-1.5 text-xs font-medium text-slate-500">
-                <Zap aria-hidden="true" className="mt-0.5 h-3.5 w-3.5 shrink-0 text-emerald-600" />
+                <Zap aria-hidden="true" className="mt-0.5 h-3.5 w-3.5 shrink-0 text-emerald-700" />
                 <span>{dict.hero.microcopy}</span>
               </p>
             </div>
@@ -145,14 +147,14 @@ export function HeroSection({ dict }: { dict: Dictionary }) {
 
               <div className="flex items-start justify-between gap-3 border-b border-slate-100 pb-4">
                 <div>
-                  <span className="text-xs font-bold uppercase tracking-wider text-emerald-600">
+                  <span className="text-xs font-bold uppercase tracking-wider text-emerald-700">
                     {dict.hero.card.eyebrow}
                   </span>
                   <h2 className="mt-0.5 text-lg font-extrabold text-navy-900">
                     {dict.hero.card.title}
                   </h2>
                 </div>
-                <span className="shrink-0 rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 text-xs font-bold text-emerald-600">
+                <span className="shrink-0 rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 text-xs font-bold text-emerald-700">
                   {dict.hero.card.badge}
                 </span>
               </div>
@@ -188,7 +190,7 @@ export function HeroSection({ dict }: { dict: Dictionary }) {
                       <span
                         className={
                           state === 'done'
-                            ? 'mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-emerald-500 text-white'
+                            ? 'mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-emerald-700 text-white'
                             : state === 'active'
                               ? 'mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-navy-900 text-white'
                               : 'mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-slate-200 text-xs font-bold text-slate-600'
@@ -231,7 +233,7 @@ export function HeroSection({ dict }: { dict: Dictionary }) {
                 </div>
                 <a
                   href="#simulasi"
-                  className="inline-flex shrink-0 items-center gap-1 text-xs font-bold text-emerald-600 transition-colors hover:text-emerald-700"
+                  className="inline-flex shrink-0 items-center gap-1 text-xs font-bold text-emerald-700 transition-colors hover:text-emerald-800"
                 >
                   {dict.cta.checkPrice}
                   <ChevronRight aria-hidden="true" className="h-4 w-4" />

@@ -42,7 +42,7 @@ function Stars({
           className={cn(
             'h-4 w-4',
             index < Math.round(rating)
-              ? 'fill-emerald-500 text-emerald-500'
+              ? 'fill-emerald-600 text-emerald-600'
               : 'fill-slate-200 text-slate-200',
           )}
         />
@@ -61,6 +61,20 @@ export async function ReviewsSection({ dict }: { dict: Dictionary }) {
 
   const copy = dict.reviews;
   const starsLabel = copy.starsAria.replace('{rating}', formatRating(summary.rating, dict.locale));
+
+  /**
+   * A real listing often has fewer text reviews than the three-column grid
+   * assumes — rating-only reviews are filtered out upstream. Laying one card
+   * into a three-column track leaves it stranded in the left third, so the
+   * track count follows the number of cards we actually have.
+   */
+  const visible = summary.reviews.slice(0, 3);
+  const columns =
+    visible.length === 1
+      ? 'max-w-2xl'
+      : visible.length === 2
+        ? 'max-w-4xl md:grid-cols-2'
+        : 'md:grid-cols-3';
 
   return (
     <section
@@ -102,8 +116,8 @@ export async function ReviewsSection({ dict }: { dict: Dictionary }) {
           </a>
         </div>
 
-        <ul className="grid grid-cols-1 gap-5 md:grid-cols-3">
-          {summary.reviews.slice(0, 3).map((review) => (
+        <ul className={cn('mx-auto grid grid-cols-1 gap-5', columns)}>
+          {visible.map((review) => (
             <li
               key={review.id}
               className="flex h-full flex-col rounded-2xl border border-slate-200 bg-white p-6"

@@ -38,7 +38,7 @@ export function ServiceHero({ dict, service }: { dict: Dictionary; service: Serv
         <nav aria-label={dict.services.breadcrumbLabel} className="mb-7">
           <ol className="flex flex-wrap items-center gap-1.5 text-xs font-medium text-slate-500">
             <li>
-              <Link href="/" className="rounded transition-colors hover:text-emerald-600">
+              <Link href="/" className="rounded transition-colors hover:text-emerald-700">
                 {dict.services.breadcrumbHome}
               </Link>
             </li>
@@ -81,7 +81,7 @@ export function ServiceHero({ dict, service }: { dict: Dictionary; service: Serv
               <WhatsAppButton
                 sourceSection={`service_hero_${service.id}`}
                 message={waMessage}
-                className="inline-flex items-center justify-center gap-2.5 rounded-xl bg-emerald-500 px-7 py-4 text-base font-bold text-white shadow-lg shadow-emerald-500/20 transition-colors hover:bg-emerald-600"
+                className="inline-flex items-center justify-center gap-2.5 rounded-xl bg-emerald-700 px-7 py-4 text-base font-bold text-white shadow-lg shadow-emerald-500/20 transition-colors hover:bg-emerald-800"
               >
                 <MessageCircle aria-hidden="true" className="h-5 w-5" />
                 <span>{dict.cta.survey}</span>
@@ -89,7 +89,7 @@ export function ServiceHero({ dict, service }: { dict: Dictionary; service: Serv
             </div>
 
             <div className="flex items-start gap-2.5 rounded-xl border border-emerald-200/70 bg-emerald-50/60 p-4">
-              <Wallet aria-hidden="true" className="mt-0.5 h-5 w-5 shrink-0 text-emerald-600" />
+              <Wallet aria-hidden="true" className="mt-0.5 h-5 w-5 shrink-0 text-emerald-700" />
               <div>
                 <p className="text-xs font-bold uppercase tracking-wider text-emerald-700">
                   {service.estimate.label}
@@ -111,7 +111,7 @@ export function ServiceHero({ dict, service }: { dict: Dictionary; service: Serv
                 className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-emerald-500 via-emerald-400 to-navy-900"
               />
 
-              <p className="text-xs font-bold uppercase tracking-wider text-emerald-600">
+              <p className="text-xs font-bold uppercase tracking-wider text-emerald-700">
                 {dict.services.items[service.id].title}
               </p>
 
@@ -135,7 +135,7 @@ export function ServiceHero({ dict, service }: { dict: Dictionary; service: Serv
 
               <a
                 href="#area-layanan"
-                className="mt-5 inline-flex items-center gap-1 text-xs font-bold text-emerald-600 transition-colors hover:text-emerald-700"
+                className="mt-5 inline-flex items-center gap-1 text-xs font-bold text-emerald-700 transition-colors hover:text-emerald-800"
               >
                 {dict.nav.coverage}
                 <ArrowRight aria-hidden="true" className="h-4 w-4" />

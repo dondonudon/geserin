@@ -33,7 +33,7 @@ export function HowItWorksSection({ dict }: { dict: Dictionary }) {
                     'mb-4 flex h-12 w-12 items-center justify-center rounded-xl text-base font-extrabold',
                     index === copy.order.length - 1
                       ? 'bg-navy-900 text-emerald-400'
-                      : 'bg-emerald-500 text-white',
+                      : 'bg-emerald-700 text-white',
                   )}
                 >
                   {index + 1}

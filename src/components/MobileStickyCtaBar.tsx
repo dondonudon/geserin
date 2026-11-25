@@ -26,7 +26,7 @@ export function MobileStickyCtaBar({ dict }: { dict: Dictionary }) {
         <WhatsAppButton
           sourceSection="mobile_sticky_bar"
           message={dict.wa.stickyBar}
-          className="flex items-center justify-center gap-1.5 rounded-xl bg-emerald-500 px-3 py-3 text-xs font-bold text-white transition-colors active:bg-emerald-600"
+          className="flex items-center justify-center gap-1.5 rounded-xl bg-emerald-700 px-3 py-3 text-xs font-bold text-white transition-colors active:bg-emerald-800"
         >
           <MessageCircle aria-hidden="true" className="h-4 w-4" />
           <span>{dict.cta.chat}</span>

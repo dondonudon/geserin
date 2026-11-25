@@ -45,7 +45,7 @@ export function ServiceLinks({
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="max-w-3xl">
           {eyebrow ? (
-            <span className="text-xs font-extrabold uppercase tracking-widest text-emerald-600">
+            <span className="text-xs font-extrabold uppercase tracking-widest text-emerald-700">
               {eyebrow}
             </span>
           ) : null}
@@ -78,7 +78,7 @@ export function ServiceLinks({
                       {item.description}
                     </p>
                   </div>
-                  <span className="mt-5 inline-flex items-center gap-1 text-xs font-bold text-emerald-600">
+                  <span className="mt-5 inline-flex items-center gap-1 text-xs font-bold text-emerald-700">
                     {item.ctaLabel}
                     <ArrowRight
                       aria-hidden="true"

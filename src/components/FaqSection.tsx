@@ -30,7 +30,7 @@ export function FaqSection({
     <section id="faq" aria-labelledby="faq-title" className="scroll-mt-24 bg-white py-20 lg:py-24">
       <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
         <div className="mb-12 text-center">
-          <span className="text-xs font-extrabold uppercase tracking-widest text-emerald-600">
+          <span className="text-xs font-extrabold uppercase tracking-widest text-emerald-700">
             {eyebrow ?? copy.eyebrow}
           </span>
           <h2 id="faq-title" className="mt-2 text-3xl font-extrabold tracking-tight text-navy-900">
@@ -67,7 +67,7 @@ export function FaqSection({
                     <ChevronDown
                       aria-hidden="true"
                       className={cn(
-                        'h-5 w-5 shrink-0 text-emerald-600 transition-transform duration-200',
+                        'h-5 w-5 shrink-0 text-emerald-700 transition-transform duration-200',
                         isOpen && 'rotate-180',
                       )}
                     />

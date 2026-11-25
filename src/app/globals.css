@@ -41,13 +41,15 @@
     text-rendering: optimizeLegibility;
   }
 
+  /* Selected text and the focus ring are read against white, so they use the
+     darker ramp steps: emerald-500 does not clear 3:1 there (see README). */
   ::selection {
-    background-color: var(--color-emerald-500);
+    background-color: var(--color-emerald-700);
     color: #ffffff;
   }
 
   :focus-visible {
-    outline: 2px solid var(--color-emerald-500);
+    outline: 2px solid var(--color-emerald-600);
     outline-offset: 2px;
   }
 

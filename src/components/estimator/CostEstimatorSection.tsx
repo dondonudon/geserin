@@ -108,7 +108,7 @@ export function CostEstimatorSection({ dict }: { dict: Dictionary }) {
             >
               <fieldset>
                 <legend className="flex items-center gap-2 text-sm font-extrabold text-navy-900">
-                  <span className="flex h-5 w-5 items-center justify-center rounded-full bg-emerald-500 text-[11px] font-extrabold text-white">
+                  <span className="flex h-5 w-5 items-center justify-center rounded-full bg-emerald-700 text-[11px] font-extrabold text-white">
                     1
                   </span>
                   {copy.propertyLegend}
@@ -125,7 +125,7 @@ export function CostEstimatorSection({ dict }: { dict: Dictionary }) {
                         onChange={() => setProperty(id, { track: true })}
                         className="peer sr-only"
                       />
-                      <span className="block h-full rounded-xl border-2 border-slate-200 bg-white p-3.5 pr-8 transition peer-checked:border-emerald-500 peer-checked:bg-emerald-50/50 peer-focus-visible:ring-2 peer-focus-visible:ring-emerald-500 peer-focus-visible:ring-offset-2 hover:border-emerald-500">
+                      <span className="block h-full rounded-xl border-2 border-slate-200 bg-white p-3.5 pr-8 transition peer-checked:border-emerald-500 peer-checked:bg-emerald-50/50 peer-focus-visible:ring-2 peer-focus-visible:ring-emerald-600 peer-focus-visible:ring-offset-2 hover:border-emerald-500">
                         <span className="block text-sm font-bold text-navy-900">
                           {copy.properties[id].label}
                         </span>
@@ -135,7 +135,7 @@ export function CostEstimatorSection({ dict }: { dict: Dictionary }) {
                       </span>
                       <span
                         aria-hidden="true"
-                        className="pointer-events-none absolute right-3 top-3 flex h-5 w-5 items-center justify-center rounded-full bg-emerald-500 text-white opacity-0 transition-opacity peer-checked:opacity-100"
+                        className="pointer-events-none absolute right-3 top-3 flex h-5 w-5 items-center justify-center rounded-full bg-emerald-700 text-white opacity-0 transition-opacity peer-checked:opacity-100"
                       >
                         <Check className="h-3 w-3 stroke-[3]" />
                       </span>
@@ -146,7 +146,7 @@ export function CostEstimatorSection({ dict }: { dict: Dictionary }) {
 
               <fieldset>
                 <legend className="flex items-center gap-2 text-sm font-extrabold text-navy-900">
-                  <span className="flex h-5 w-5 items-center justify-center rounded-full bg-emerald-500 text-[11px] font-extrabold text-white">
+                  <span className="flex h-5 w-5 items-center justify-center rounded-full bg-emerald-700 text-[11px] font-extrabold text-white">
                     2
                   </span>
                   {copy.routeLegend}
@@ -163,7 +163,7 @@ export function CostEstimatorSection({ dict }: { dict: Dictionary }) {
                         onChange={() => setRoute(id)}
                         className="peer sr-only"
                       />
-                      <span className="flex h-full min-h-12 items-center justify-center rounded-xl border-2 border-slate-200 bg-white px-1.5 py-2.5 text-center text-[11px] font-bold leading-tight text-navy-900 transition peer-checked:border-emerald-500 peer-checked:bg-emerald-50/50 peer-focus-visible:ring-2 peer-focus-visible:ring-emerald-500 peer-focus-visible:ring-offset-2 hover:border-emerald-500 sm:px-2 sm:text-sm">
+                      <span className="flex h-full min-h-12 items-center justify-center rounded-xl border-2 border-slate-200 bg-white px-1.5 py-2.5 text-center text-[11px] font-bold leading-tight text-navy-900 transition peer-checked:border-emerald-500 peer-checked:bg-emerald-50/50 peer-focus-visible:ring-2 peer-focus-visible:ring-emerald-600 peer-focus-visible:ring-offset-2 hover:border-emerald-500 sm:px-2 sm:text-sm">
                         {copy.routes[id].segmentLabel}
                       </span>
                     </label>
@@ -177,7 +177,7 @@ export function CostEstimatorSection({ dict }: { dict: Dictionary }) {
                     htmlFor="destination"
                     className="flex items-center gap-1.5 text-xs font-bold text-navy-900"
                   >
-                    <MapPin aria-hidden="true" className="h-3.5 w-3.5 text-emerald-600" />
+                    <MapPin aria-hidden="true" className="h-3.5 w-3.5 text-emerald-700" />
                     <span>
                       {copy.destinationLabel}{' '}
                       <span className="font-medium text-slate-500">{copy.destinationOptional}</span>
@@ -197,7 +197,7 @@ export function CostEstimatorSection({ dict }: { dict: Dictionary }) {
                       maxLength={80}
                       autoComplete="off"
                       placeholder={copy.destinationPlaceholder}
-                      className="w-full rounded-xl border border-slate-300 bg-white py-3 pl-10 pr-3.5 text-sm font-semibold text-navy-900 outline-none transition placeholder:font-normal placeholder:text-slate-400 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500"
+                      className="w-full rounded-xl border border-slate-300 bg-white py-3 pl-10 pr-3.5 text-sm font-semibold text-navy-900 outline-none transition placeholder:font-normal placeholder:text-slate-400 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600"
                     />
                   </div>
                   <datalist id="destination-cities">
@@ -213,7 +213,7 @@ export function CostEstimatorSection({ dict }: { dict: Dictionary }) {
 
               <fieldset>
                 <legend className="flex items-center gap-2 text-sm font-extrabold text-navy-900">
-                  <span className="flex h-5 w-5 items-center justify-center rounded-full bg-emerald-500 text-[11px] font-extrabold text-white">
+                  <span className="flex h-5 w-5 items-center justify-center rounded-full bg-emerald-700 text-[11px] font-extrabold text-white">
                     3
                   </span>
                   {copy.addonsLegend}
@@ -227,7 +227,7 @@ export function CostEstimatorSection({ dict }: { dict: Dictionary }) {
                         type="checkbox"
                         checked={addonPacking}
                         onChange={(event) => setAddonPacking(event.target.checked)}
-                        className="mt-0.5 h-4 w-4 shrink-0 rounded accent-emerald-500"
+                        className="mt-0.5 h-4 w-4 shrink-0 rounded accent-emerald-700"
                       />
                       <span>
                         <span className="block text-sm font-bold text-navy-900">
@@ -238,7 +238,7 @@ export function CostEstimatorSection({ dict }: { dict: Dictionary }) {
                         </span>
                       </span>
                     </span>
-                    <span className="shrink-0 text-xs font-bold text-emerald-600">
+                    <span className="shrink-0 text-xs font-bold text-emerald-700">
                       {copy.addons.packing.feeLabel}
                     </span>
                   </label>
@@ -250,7 +250,7 @@ export function CostEstimatorSection({ dict }: { dict: Dictionary }) {
                         type="checkbox"
                         checked={addonFurniture}
                         onChange={(event) => setAddonFurniture(event.target.checked)}
-                        className="mt-0.5 h-4 w-4 shrink-0 rounded accent-emerald-500"
+                        className="mt-0.5 h-4 w-4 shrink-0 rounded accent-emerald-700"
                       />
                       <span>
                         <span className="block text-sm font-bold text-navy-900">
@@ -273,7 +273,7 @@ export function CostEstimatorSection({ dict }: { dict: Dictionary }) {
                   htmlFor="move-date"
                   className="flex items-center gap-2 text-sm font-extrabold text-navy-900"
                 >
-                  <span className="flex h-5 w-5 items-center justify-center rounded-full bg-emerald-500 text-[11px] font-extrabold text-white">
+                  <span className="flex h-5 w-5 items-center justify-center rounded-full bg-emerald-700 text-[11px] font-extrabold text-white">
                     4
                   </span>
                   {copy.dateLabel}
@@ -284,14 +284,14 @@ export function CostEstimatorSection({ dict }: { dict: Dictionary }) {
                   value={moveDate}
                   min={minDate || undefined}
                   onChange={(event) => setMoveDate(event.target.value)}
-                  className="mt-2 w-full rounded-xl border border-slate-300 bg-white p-3 text-sm font-semibold text-navy-900 outline-none transition focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500 sm:w-64"
+                  className="mt-2 w-full rounded-xl border border-slate-300 bg-white p-3 text-sm font-semibold text-navy-900 outline-none transition focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600 sm:w-64"
                 />
                 <p className="mt-2 text-xs text-slate-500">{copy.dateNote}</p>
               </div>
 
               <fieldset>
                 <legend className="flex items-center gap-2 text-sm font-extrabold text-navy-900">
-                  <span className="flex h-5 w-5 items-center justify-center rounded-full bg-emerald-500 text-[11px] font-extrabold text-white">
+                  <span className="flex h-5 w-5 items-center justify-center rounded-full bg-emerald-700 text-[11px] font-extrabold text-white">
                     5
                   </span>
                   {copy.contactLegend}{' '}
@@ -313,7 +313,7 @@ export function CostEstimatorSection({ dict }: { dict: Dictionary }) {
                       maxLength={80}
                       autoComplete="name"
                       placeholder={copy.namePlaceholder}
-                      className="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-3 text-sm font-semibold text-navy-900 outline-none transition placeholder:font-normal placeholder:text-slate-400 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500"
+                      className="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-3 text-sm font-semibold text-navy-900 outline-none transition placeholder:font-normal placeholder:text-slate-400 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600"
                     />
                   </div>
                   <div>
@@ -329,7 +329,7 @@ export function CostEstimatorSection({ dict }: { dict: Dictionary }) {
                       maxLength={20}
                       autoComplete="tel"
                       placeholder={copy.phonePlaceholder}
-                      className="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-3 text-sm font-semibold text-navy-900 outline-none transition placeholder:font-normal placeholder:text-slate-400 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500"
+                      className="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-3 text-sm font-semibold text-navy-900 outline-none transition placeholder:font-normal placeholder:text-slate-400 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600"
                     />
                   </div>
                 </div>
@@ -414,7 +414,7 @@ export function CostEstimatorSection({ dict }: { dict: Dictionary }) {
                     estimateMax: estimate.max,
                   }}
                   locale={dict.locale}
-                  className="flex w-full items-center justify-center gap-2 rounded-xl bg-emerald-500 px-5 py-4 text-sm font-bold text-white shadow-lg shadow-emerald-500/20 transition-colors hover:bg-emerald-600"
+                  className="flex w-full items-center justify-center gap-2 rounded-xl bg-emerald-700 px-5 py-4 text-sm font-bold text-white shadow-lg shadow-emerald-500/20 transition-colors hover:bg-emerald-800"
                 >
                   <Send aria-hidden="true" className="h-4 w-4" />
                   <span>{copy.cta}</span>

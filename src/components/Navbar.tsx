@@ -38,7 +38,7 @@ export function Navbar({ dict }: { dict: Dictionary }) {
               <a
                 key={item.href}
                 href={item.href}
-                className="rounded-md py-2 transition-colors hover:text-emerald-600"
+                className="rounded-md py-2 transition-colors hover:text-emerald-700"
               >
                 {dict.nav[item.key]}
               </a>
@@ -53,7 +53,7 @@ export function Navbar({ dict }: { dict: Dictionary }) {
             <WhatsAppButton
               sourceSection="navbar_cta"
               message={dict.wa.navbar}
-              className="hidden items-center gap-2 rounded-xl bg-emerald-500 px-5 py-2.5 text-sm font-bold text-white shadow-sm shadow-emerald-500/25 transition-colors hover:bg-emerald-600 sm:inline-flex"
+              className="hidden items-center gap-2 rounded-xl bg-emerald-700 px-5 py-2.5 text-sm font-bold text-white shadow-sm shadow-emerald-500/25 transition-colors hover:bg-emerald-800 sm:inline-flex"
             >
               <MessageCircle aria-hidden="true" className="h-4 w-4" />
               <span>{dict.cta.consult}</span>
@@ -109,7 +109,7 @@ export function Navbar({ dict }: { dict: Dictionary }) {
           <WhatsAppButton
             sourceSection="mobile_menu_cta"
             message={dict.wa.mobileMenu}
-            className="mt-3 flex w-full items-center justify-center gap-2 rounded-xl bg-emerald-500 px-5 py-3.5 text-sm font-bold text-white transition-colors hover:bg-emerald-600"
+            className="mt-3 flex w-full items-center justify-center gap-2 rounded-xl bg-emerald-700 px-5 py-3.5 text-sm font-bold text-white transition-colors hover:bg-emerald-800"
           >
             <MessageCircle aria-hidden="true" className="h-4 w-4" />
             <span>{dict.cta.consultLong}</span>

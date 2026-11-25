@@ -30,7 +30,7 @@ export function SectionHeading({
       <span
         className={cn(
           'text-xs font-extrabold uppercase tracking-widest',
-          tone === 'dark' ? 'text-emerald-400' : 'text-emerald-600',
+          tone === 'dark' ? 'text-emerald-400' : 'text-emerald-700',
         )}
       >
         {eyebrow}
