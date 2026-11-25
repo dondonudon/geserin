@@ -14,21 +14,22 @@ export const id: Dictionary = {
   alternatePath: '/en',
 
   meta: {
-    title: 'Geserin — Jasa Pindahan Rumah, Kos & Kantor Profesional Semarang',
+    title: 'Jasa Pindah Semarang — Rumah, Kos, Kantor & Antar-Kota | Geserin',
     description:
-      'Layanan jasa pindahan terima beres di Semarang, Jawa Tengah & antar-kota. Full packing, bongkar pasang furnitur, armada pindahan, dan harga transparan di awal.',
+      'Jasa pindah Semarang untuk rumah, kos, apartemen & kantor: full packing, bongkar pasang furnitur, dan harga pasti di awal. Survei gratis area Semarang.',
     keywords: [
-      'jasa pindahan semarang',
-      'jasa pindahan rumah semarang',
-      'jasa pindahan kos semarang',
-      'jasa pindahan kantor semarang',
-      'jasa packing pindahan jawa tengah',
+      'jasa pindah semarang',
+      'jasa pindah rumah semarang',
+      'jasa pindah kantor semarang',
+      'jasa pindah kos semarang',
+      'jasa pindah apartemen semarang',
+      'jasa pindah murah semarang',
       'jasa pindahan antar kota',
       'sewa truk pindahan semarang',
       'pindahan terima beres',
     ],
-    ogImageAlt: 'Geserin — Jasa Pindahan Terima Beres Semarang, Jawa Tengah & Antar-Kota',
-    shortDescription: 'Jasa pindahan terima beres di Semarang, Jawa Tengah & antar-kota.',
+    ogImageAlt: 'Geserin — Jasa Pindah Semarang, Rumah, Kos, Kantor & Antar-Kota',
+    shortDescription: 'Jasa pindah Semarang: rumah, kos, apartemen, kantor & antar-kota.',
   },
 
   a11y: {
@@ -78,18 +79,17 @@ export const id: Dictionary = {
 
   hero: {
     badges: {
-      default: 'Jasa Pindahan Profesional Semarang, Jateng & Antar-Kota',
+      default: 'Jasa Pindah Semarang — Rumah, Kos, Kantor & Antar-Kota',
       kantor: 'Jasa Pindahan Kantor, Ruko & Komersial Semarang',
       kos: 'Jasa Pindahan Kos & Apartemen Semarang',
       rumah: 'Jasa Pindahan Rumah Keluarga Semarang & Luar Kota',
     },
     headlines: {
       default: [
-        { text: 'Pindahan Beres Tanpa Stres, ' },
-        { text: 'Dari', break: true },
-        { text: ' Kemas', accent: true },
-        { text: ' Hingga ' },
-        { text: 'Tata Ulang.', accent: true },
+        { text: 'Jasa Pindah Semarang, ' },
+        { text: 'Beres', accent: true },
+        { text: ' Tanpa ' },
+        { text: 'Stres.', accent: true },
       ],
       kantor: [
         { text: 'Relokasi Kantor Rapi ' },
@@ -244,6 +244,52 @@ export const id: Dictionary = {
         cta: 'Jadwalkan Survei Kantor',
       },
     },
+  },
+
+  services: {
+    eyebrow: 'Layanan Geserin',
+    title: 'Jasa Pindah Semarang untuk Setiap Skala',
+    description:
+      'Dari satu kamar kos sampai relokasi kantor dan pengiriman antar kota—pilih halaman yang paling sesuai dengan kebutuhan Anda.',
+    order: ['rumah', 'kantor', 'kos', 'apartemen', 'murah', 'antar-kota'],
+    items: {
+      rumah: {
+        title: 'Jasa Pindah Rumah Semarang',
+        description: 'Isi rumah penuh, full packing, dan bongkar pasang furnitur.',
+        ctaLabel: 'Lihat layanan rumah',
+      },
+      kantor: {
+        title: 'Jasa Pindah Kantor Semarang',
+        description: 'Relokasi ruko, kantor, klinik, dan gudang tanpa stop operasional.',
+        ctaLabel: 'Lihat layanan kantor',
+      },
+      kos: {
+        title: 'Jasa Pindah Kos Semarang',
+        description: 'Satu kamar atau studio, blind van dan dua kru, mulai Rp 450 ribu.',
+        ctaLabel: 'Lihat layanan kos',
+      },
+      apartemen: {
+        title: 'Jasa Pindah Apartemen Semarang',
+        description: 'Handling lift, loading dock, dan proteksi koridor gedung.',
+        ctaLabel: 'Lihat layanan apartemen',
+      },
+      murah: {
+        title: 'Jasa Pindah Murah Semarang',
+        description: 'Angkut standar tanpa packing, atau terima beres—harga jelas di awal.',
+        ctaLabel: 'Lihat opsi hemat',
+      },
+      'antar-kota': {
+        title: 'Jasa Pindah Antar Kota',
+        description: 'Rute Jawa Tengah–DIY, Jabodetabek, Bandung, Surabaya, dan Malang.',
+        ctaLabel: 'Lihat rute antar kota',
+      },
+    },
+    footerHeading: 'Layanan',
+    relatedHeading: 'Layanan lain yang sering dibutuhkan',
+    relatedDescription:
+      'Satu tim yang sama bisa menangani kombinasi layanan dalam satu jadwal—misalnya pindah rumah sekaligus menggeser kantor usaha.',
+    breadcrumbHome: 'Beranda',
+    breadcrumbLabel: 'Remah roti',
   },
 
   estimator: {

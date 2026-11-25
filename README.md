@@ -57,6 +57,7 @@ public/assets/logo-mark-* mark-only exports (source for the app icon)
 public/og-image.png       WhatsApp / social link preview
 public/apple-touch-icon.png
 src/app/(id)/             root layout + page for /        (html lang="id")
+src/app/(id)/jasa-pindah-*/  six Indonesian intent pages (rumah, kantor, kos, apartemen, murah, antar-kota)
 src/app/(en)/             root layout + page for /en      (html lang="en")
 src/app/global-not-found.tsx  document-level 404 for both locales
 src/i18n/id.ts            Indonesian copy (canonical dictionary)
@@ -68,6 +69,10 @@ src/components/estimator/ shared estimator state (URL intent, presets)
 src/config/site.ts        env-backed contact + analytics config + nav anchors
 src/config/pricing.ts     zone pricing matrix (single source of truth)
 src/config/hero-intents.ts  ?layanan= intent → estimator tier mapping
+src/config/services.ts    intent-page slug registry (one route per ServiceId)
+src/content/services.ts   long-form Indonesian copy for the six intent pages
+src/components/ServicePage.tsx  intent-page composition
+src/components/service/   ServiceHero / ServiceIntro / ServiceIncludes / ServiceLinks
 src/lib/tracking.ts       attribution + zero-drop WhatsApp dispatcher
 src/lib/structured-data.ts  MovingCompany / WebSite / FAQPage JSON-LD
 src/lib/metadata.ts       per-locale metadata + hreflang alternates
@@ -87,6 +92,10 @@ src/lib/formatters.ts     IDR + locale-aware date formatting
 - **Any user-facing copy** → `src/i18n/id.ts` first, then mirror it in
   `src/i18n/en.ts`. TypeScript fails the build if the two dictionaries drift.
   The FAQ, hero headlines, navigation labels and metadata all come from there.
+- **Intent page copy** (`/jasa-pindah-*`) → long-form bodies live in
+  `src/content/services.ts`, keyed by `ServiceId`. The card labels, footer
+  column and breadcrumb label come from `dict.services`, because those render on
+  both locales. Routes are registered in `src/config/services.ts`.
 - **Google Maps profile / address** → `site.maps` in `src/config/site.ts` (place
   CID, coordinates, postal address). The footer link, the click-to-load embed in
   the coverage section and the `MovingCompany` JSON-LD all derive from it, so the
@@ -136,11 +145,45 @@ toggle, and it carries `?layanan=` across so Search Ads message-match survives.
 
 ## SEO
 
-- Static prerender, canonical URL per locale, `hreflang` alternates (`id-ID`,
-  `en`, `x-default`), `sitemap.xml` listing both languages, `robots.txt`.
-- `MovingCompany`, `WebSite`, and `FAQPage` JSON-LD are generated from the same
-  dictionary the UI renders, including `inLanguage`, so structured data and
-  visible content cannot diverge.
+Eight indexable URLs: `/`, `/en`, and six Indonesian intent pages.
+
+- Static prerender; canonical URL per page; `hreflang` alternates (`id-ID`, `en`,
+  `x-default`) on the two locale homepages; `sitemap.xml` and `robots.txt`.
+- Every page emits `MovingCompany` with the same `@id`, so Google merges the
+  routes into one organisation entity instead of six businesses.
+- Homepage: `WebSite` + `FAQPage` generated from the same dictionary the UI
+  renders, so structured data cannot advertise copy the visitor does not see.
+- Intent pages: `Service` (carrying the same IDR range the hero shows),
+  `BreadcrumbList`, and a page-specific `FAQPage` whose questions are exactly the
+  ones rendered in the accordion.
+- Internal links: the homepage `#layanan` grid and the footer service column link
+  all six pages with keyword-bearing anchor text; every intent page links three
+  siblings, so none is a dead end.
+
+### Intent pages are Indonesian-only (for now)
+
+`/jasa-pindah-*` exist only under the `(id)` route group. There is no `/en`
+counterpart, so those pages declare a canonical but **no** `alternates.languages`
+— pointing `en` at `/en` would tell Google an unrelated homepage is their
+translation. Adding English versions means adding an EN slug to
+`src/config/services.ts` and mirroring the copy; until then the language switcher
+sends an English reader to `/en`.
+
+### Target keyword per page
+
+| Route | Target query |
+| --- | --- |
+| `/` | jasa pindah semarang |
+| `/jasa-pindah-rumah-semarang` | jasa pindah rumah semarang |
+| `/jasa-pindah-kantor-semarang` | jasa pindah kantor semarang |
+| `/jasa-pindah-kos-semarang` | jasa pindah kos semarang |
+| `/jasa-pindah-apartemen-semarang` | jasa pindah apartemen semarang |
+| `/jasa-pindah-murah-semarang` | jasa pindah murah semarang |
+| `/jasa-pindah-antar-kota` | jasa pindah antar kota semarang |
+
+The phrase is "jasa **pindah**", not "jasa pindahan": it is the form people
+actually type, and it appears in the URL, title, H1 and anchor text of each
+page. Prose can still say "pindahan" where it reads better.
 
 ## Deploy
 

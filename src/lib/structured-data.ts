@@ -1,24 +1,28 @@
+import { servicePath } from '@/config/services';
+import type { ServiceContent } from '@/content/services';
 import { site } from '@/config/site';
 import type { Dictionary } from '@/i18n/types';
 import { mapsCanonicalUrl } from '@/lib/maps';
 
 /**
- * JSON-LD for the landing page:
- * - MovingCompany → local pack / knowledge panel eligibility
- * - FAQPage      → rich results, mirrors the visible accordion
- * - WebSite      → sitelinks + language signal
+ * JSON-LD builders.
  *
- * Built from the same dictionary as the visible page, so the structured data
- * can never advertise copy (or a language) the visitor does not see.
+ * Everything is generated from the same objects the page renders, so the
+ * structured data can never advertise copy, a language, or a price the visitor
+ * does not see. Every page emits one `MovingCompany` node with the same `@id`,
+ * which is what lets Google merge the pages into a single organisation entity
+ * instead of treating each route as a separate business.
  */
-export function buildHomeStructuredData(dict: Dictionary): unknown[] {
-  const organisationId = `${site.url}/#organization`;
-  const websiteId = `${site.url}/#website`;
 
-  const movingCompany = {
+function organisationId(): string {
+  return `${site.url}/#organization`;
+}
+
+function organisationNode(dict: Dictionary) {
+  return {
     '@context': 'https://schema.org',
     '@type': 'MovingCompany',
-    '@id': organisationId,
+    '@id': organisationId(),
     name: site.name,
     url: site.url,
     logo: `${site.url}/assets/logo-geserin-light.svg`,
@@ -77,6 +81,10 @@ export function buildHomeStructuredData(dict: Dictionary): unknown[] {
       })),
     },
   };
+}
+
+export function buildHomeStructuredData(dict: Dictionary): unknown[] {
+  const websiteId = `${site.url}/#website`;
 
   const faqPage = {
     '@context': 'https://schema.org',
@@ -106,10 +114,90 @@ export function buildHomeStructuredData(dict: Dictionary): unknown[] {
     name: site.name,
     description: dict.meta.shortDescription,
     inLanguage: ['id-ID', 'en-US'],
-    publisher: { '@id': organisationId },
+    publisher: { '@id': organisationId() },
   };
 
-  return [movingCompany, website, faqPage];
+  return [organisationNode(dict), website, faqPage];
+}
+
+/**
+ * Intent-page graph: organization + the page's own `Service` + breadcrumb +
+ * FAQ. The `Service` node carries the same price range the page renders, so the
+ * estimate and the markup cannot drift apart.
+ */
+export function buildServiceStructuredData(
+  dict: Dictionary,
+  service: ServiceContent,
+): unknown[] {
+  const url = `${site.url}${servicePath(service.id)}`;
+
+  const serviceNode = {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    '@id': `${url}/#service`,
+    name: service.hero.h1,
+    serviceType: service.serviceType,
+    description: service.meta.description,
+    url,
+    inLanguage: dict.ogLocale.replace('_', '-'),
+    provider: { '@id': organisationId() },
+    areaServed: site.serviceAreas.map((name) => ({
+      '@type': 'AdministrativeArea',
+      name,
+    })),
+    availableChannel: {
+      '@type': 'ServiceChannel',
+      serviceUrl: url,
+      servicePhone: `+${site.waNumber}`,
+    },
+    offers: {
+      '@type': 'Offer',
+      priceCurrency: 'IDR',
+      availability: 'https://schema.org/InStock',
+      url,
+      priceSpecification: {
+        '@type': 'PriceSpecification',
+        minPrice: service.estimate.min,
+        maxPrice: service.estimate.max,
+        priceCurrency: 'IDR',
+      },
+    },
+  };
+
+  const breadcrumb = {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      {
+        '@type': 'ListItem',
+        position: 1,
+        name: dict.services.breadcrumbHome,
+        item: site.url,
+      },
+      {
+        '@type': 'ListItem',
+        position: 2,
+        name: dict.services.items[service.id].title,
+        item: url,
+      },
+    ],
+  };
+
+  const faqPage = {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    inLanguage: dict.ogLocale.replace('_', '-'),
+    mainEntity: service.faq.map((entry) => ({
+      '@type': 'Question',
+      name: entry.question,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: entry.answer,
+      },
+    })),
+  };
+
+  return [organisationNode(dict), serviceNode, breadcrumb, faqPage];
 }
 
 /** Escape `<` so a stray tag in content can never break out of the script tag. */

@@ -6,24 +6,40 @@ import { WhatsAppButton } from '@/components/ui/WhatsAppButton';
 import type { Dictionary } from '@/i18n/types';
 import { cn } from '@/lib/cn';
 
-export function FaqSection({ dict }: { dict: Dictionary }) {
+export function FaqSection({
+  dict,
+  items,
+  eyebrow,
+  title,
+}: {
+  dict: Dictionary;
+  /**
+   * Page-specific Q&A. When omitted the homepage list is used. Whatever is
+   * passed here MUST be the same array the page feeds to `buildServiceStructuredData`,
+   * otherwise the FAQ rich result advertises questions the visitor cannot see.
+   */
+  items?: readonly { id: string; question: string; answer: string }[];
+  eyebrow?: string;
+  title?: string;
+}) {
   const copy = dict.faq;
-  const [openId, setOpenId] = useState<string | null>(copy.items[0]?.id ?? null);
+  const entries = items ?? copy.items;
+  const [openId, setOpenId] = useState<string | null>(entries[0]?.id ?? null);
 
   return (
     <section id="faq" aria-labelledby="faq-title" className="scroll-mt-24 bg-white py-20 lg:py-24">
       <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
         <div className="mb-12 text-center">
           <span className="text-xs font-extrabold uppercase tracking-widest text-emerald-600">
-            {copy.eyebrow}
+            {eyebrow ?? copy.eyebrow}
           </span>
           <h2 id="faq-title" className="mt-2 text-3xl font-extrabold tracking-tight text-navy-900">
-            {copy.title}
+            {title ?? copy.title}
           </h2>
         </div>
 
         <div className="space-y-3.5">
-          {copy.items.map((entry) => {
+          {entries.map((entry) => {
             const isOpen = openId === entry.id;
             const buttonId = `faq-button-${entry.id}`;
             const panelId = `faq-panel-${entry.id}`;

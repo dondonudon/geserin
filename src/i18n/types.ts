@@ -35,6 +35,8 @@ export type TrustId = 'safe' | 'fleet' | 'price';
 export type ChecklistId = 'furniture' | 'boxing' | 'loading' | 'unload';
 export type DifferentiatorId = 'packing' | 'price' | 'assembly' | 'inventory';
 export type PackageId = 'kos' | 'rumah2' | 'kantor';
+/** Intent pages under `/jasa-pindah-*`. Routes live in `src/config/services.ts`. */
+export type ServiceId = 'rumah' | 'kantor' | 'kos' | 'apartemen' | 'murah' | 'antar-kota';
 export type StepId = 'consult' | 'lock' | 'load' | 'deliver';
 export type CoverageId = 'semarang' | 'jateng' | 'antar';
 export type NavKey = 'why' | 'packages' | 'estimator' | 'process' | 'coverage' | 'faq';
@@ -146,6 +148,26 @@ export interface Dictionary {
         cta: string;
       }
     >;
+  };
+
+  /**
+   * Copy for the intent-page grid (homepage + service pages) and the footer
+   * service column. Long-form page bodies live in `src/content/services.ts`.
+   */
+  services: {
+    eyebrow: string;
+    title: string;
+    description: string;
+    order: readonly ServiceId[];
+    items: Record<
+      ServiceId,
+      { title: string; description: string; ctaLabel: string }
+    >;
+    footerHeading: string;
+    relatedHeading: string;
+    relatedDescription: string;
+    breadcrumbHome: string;
+    breadcrumbLabel: string;
   };
 
   estimator: {

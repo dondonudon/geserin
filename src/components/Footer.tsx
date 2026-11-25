@@ -1,6 +1,8 @@
 import { Clock, Mail, MapPin, MapPinned, MessageCircle } from 'lucide-react';
+import Link from 'next/link';
 import { BrandLogo } from '@/components/BrandLogo';
 import { WhatsAppButton } from '@/components/ui/WhatsAppButton';
+import { servicePath } from '@/config/services';
 import { NAV_ITEMS, site } from '@/config/site';
 import type { Dictionary } from '@/i18n/types';
 import { mapsAddressLine } from '@/lib/maps';
@@ -14,7 +16,7 @@ export function Footer({ dict }: { dict: Dictionary }) {
     <footer className="border-t border-navy-800 bg-navy-900 pt-16 pb-28 text-slate-300 md:pb-10">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 gap-10 border-b border-navy-800 pb-12 md:grid-cols-12">
-          <div className="space-y-4 md:col-span-5">
+          <div className="space-y-4 md:col-span-4">
             <a
               href="#atas"
               className="inline-block rounded-lg"
@@ -26,7 +28,7 @@ export function Footer({ dict }: { dict: Dictionary }) {
             <p className="text-sm font-semibold text-slate-300">{copy.serviceLine}</p>
           </div>
 
-          <nav aria-label={dict.a11y.footerNav} className="space-y-3 md:col-span-3">
+          <nav aria-label={dict.a11y.footerNav} className="space-y-3 md:col-span-2">
             <h2 className="text-sm font-extrabold uppercase tracking-wider text-white">
               {copy.navHeading}
             </h2>
@@ -41,7 +43,25 @@ export function Footer({ dict }: { dict: Dictionary }) {
             </ul>
           </nav>
 
-          <div className="space-y-3 md:col-span-4">
+          <nav aria-label={dict.services.footerHeading} className="space-y-3 md:col-span-3">
+            <h2 className="text-sm font-extrabold uppercase tracking-wider text-white">
+              {dict.services.footerHeading}
+            </h2>
+            <ul className="space-y-2.5 text-sm">
+              {dict.services.order.map((id) => (
+                <li key={id}>
+                  <Link
+                    href={servicePath(id)}
+                    className="rounded transition-colors hover:text-emerald-400"
+                  >
+                    {dict.services.items[id].title}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+
+          <div className="space-y-3 md:col-span-3">
             <h2 className="text-sm font-extrabold uppercase tracking-wider text-white">
               {copy.contactHeading}
             </h2>

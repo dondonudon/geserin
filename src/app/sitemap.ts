@@ -1,9 +1,14 @@
 import type { MetadataRoute } from 'next';
+import { SERVICE_SLUG } from '@/config/services';
 import { site } from '@/config/site';
 
 /**
- * Both locales are listed with cross-linked `alternates.languages`, so Google
- * treats `/` and `/en` as translations of one page instead of duplicates.
+ * Sitemap for both locales plus the Indonesian intent pages.
+ *
+ * The two locale URLs are cross-linked as `alternates.languages`, so Google
+ * treats `/` and `/en` as translations of one page instead of duplicates. The
+ * intent pages declare no alternates on purpose: there is no English version
+ * yet, and pointing `en` at `/en` would misdescribe them.
  */
 export default function sitemap(): MetadataRoute.Sitemap {
   const lastModified = new Date();
@@ -12,7 +17,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     en: `${site.url}/en`,
   };
 
-  return [
+  const home: MetadataRoute.Sitemap = [
     {
       url: site.url,
       lastModified,
@@ -28,4 +33,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
       alternates: { languages },
     },
   ];
+
+  const services: MetadataRoute.Sitemap = Object.values(SERVICE_SLUG).map((slug) => ({
+    url: `${site.url}/${slug}`,
+    lastModified,
+    changeFrequency: 'monthly',
+    priority: 0.8,
+  }));
+
+  return [...home, ...services];
 }

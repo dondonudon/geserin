@@ -9,6 +9,7 @@ import { HowItWorksSection } from '@/components/HowItWorksSection';
 import { MobileStickyCtaBar } from '@/components/MobileStickyCtaBar';
 import { Navbar } from '@/components/Navbar';
 import { PackagesSection } from '@/components/PackagesSection';
+import { ServiceLinks } from '@/components/service/ServiceLinks';
 import type { Dictionary } from '@/i18n/types';
 import { buildHomeStructuredData, serializeJsonLd } from '@/lib/structured-data';
 
@@ -31,6 +32,15 @@ export function LandingPage({ dict }: { dict: Dictionary }) {
 
         <main id="konten">
           <HeroSection dict={dict} />
+          <ServiceLinks
+            dict={dict}
+            ids={dict.services.order}
+            headingId="layanan"
+            eyebrow={dict.services.eyebrow}
+            title={dict.services.title}
+            description={dict.services.description}
+            tone="slate"
+          />
           <DifferentiatorsSection dict={dict} />
           <PackagesSection dict={dict} />
           <CostEstimatorSection dict={dict} />

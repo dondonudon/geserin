@@ -16,21 +16,21 @@ export const en: Dictionary = {
   alternatePath: '/',
 
   meta: {
-    title: 'Geserin — Home, Room & Office Movers in Semarang',
+    title: 'Moving Services in Semarang — Home, Room, Office & Inter-City | Geserin',
     description:
-      'Full-service moving in Semarang, Central Java and inter-city. Full packing, furniture disassembly and reassembly, our own moving fleet, and prices agreed upfront.',
+      'Full-service moving in Semarang for homes, rooms, apartments and offices: packing, furniture assembly, and a fixed price agreed upfront.',
     keywords: [
       'moving company semarang',
       'home moving semarang',
+      'office moving semarang',
       'apartment moving semarang',
-      'office relocation semarang',
+      'room moving semarang',
       'packing service central java',
       'intercity moving indonesia',
       'moving truck semarang',
-      'full service movers semarang',
     ],
-    ogImageAlt: 'Geserin — full-service moving in Semarang, Central Java and inter-city',
-    shortDescription: 'Full-service moving in Semarang, Central Java and inter-city.',
+    ogImageAlt: 'Geserin — moving services in Semarang: home, room, office and inter-city',
+    shortDescription: 'Moving services in Semarang: home, room, apartment, office & inter-city.',
   },
 
   a11y: {
@@ -80,18 +80,17 @@ export const en: Dictionary = {
 
   hero: {
     badges: {
-      default: 'Professional Moving in Semarang, Central Java & Inter-City',
+      default: 'Moving Services in Semarang — Home, Room, Office & Inter-City',
       kantor: 'Office, Retail & Commercial Moving in Semarang',
       kos: 'Room & Apartment Moving in Semarang',
       rumah: 'Family Home Moving in Semarang & Beyond',
     },
     headlines: {
       default: [
-        { text: 'A Move Without the Stress, ' },
-        { text: 'From', break: true },
-        { text: ' Packing', accent: true },
-        { text: ' to ' },
-        { text: 'Final Setup.', accent: true },
+        { text: 'Moving Services in Semarang, ' },
+        { text: 'Handled', accent: true },
+        { text: ' ' },
+        { text: 'End to End.', accent: true },
       ],
       kantor: [
         { text: 'Office Relocation That Never ' },
@@ -247,6 +246,52 @@ export const en: Dictionary = {
         cta: 'Book an Office Survey',
       },
     },
+  },
+
+  services: {
+    eyebrow: 'Geserin Services',
+    title: 'Moving in Semarang, Whatever the Scale',
+    description:
+      'From a single rented room to an office relocation or an inter-city delivery — pick the page that matches what you need to move.',
+    order: ['rumah', 'kantor', 'kos', 'apartemen', 'murah', 'antar-kota'],
+    items: {
+      rumah: {
+        title: 'Home Moving in Semarang',
+        description: 'A full house, full packing, and furniture assembly included.',
+        ctaLabel: 'See home moving',
+      },
+      kantor: {
+        title: 'Office Moving in Semarang',
+        description: 'Relocating shops, offices, clinics and warehouses without downtime.',
+        ctaLabel: 'See office moving',
+      },
+      kos: {
+        title: 'Room & Studio Moving in Semarang',
+        description: 'One room or studio, blind van and two crew, from Rp 450k.',
+        ctaLabel: 'See room moving',
+      },
+      apartemen: {
+        title: 'Apartment Moving in Semarang',
+        description: 'Lift booking, loading dock and corridor protection handled.',
+        ctaLabel: 'See apartment moving',
+      },
+      murah: {
+        title: 'Budget Moving in Semarang',
+        description: 'Transport-only or fully handled — a clear price either way.',
+        ctaLabel: 'See budget options',
+      },
+      'antar-kota': {
+        title: 'Inter-City Moving',
+        description: 'Routes across Central Java, DIY, Greater Jakarta, Bandung and Surabaya.',
+        ctaLabel: 'See inter-city routes',
+      },
+    },
+    footerHeading: 'Services',
+    relatedHeading: 'Other services often booked together',
+    relatedDescription:
+      'The same crew can combine services on one schedule — for example a home move and an office move in the same week.',
+    breadcrumbHome: 'Home',
+    breadcrumbLabel: 'Breadcrumb',
   },
 
   estimator: {
