@@ -2,7 +2,10 @@ import type { Metadata } from 'next';
 import { routePath } from '@/config/routes';
 import { site } from '@/config/site';
 import { servicePath } from '@/config/services';
+import { PRICE_PAGE_PATH } from '@/config/pages';
 import type { RouteContent } from '@/content/routes';
+import type { PricePageContent } from '@/content/pricing-page';
+import { fillPriceTokens } from '@/lib/price-tokens';
 import type { ServiceContent } from '@/content/services';
 
 interface IntentMeta {
@@ -71,4 +74,20 @@ export function buildServiceMetadata(service: ServiceContent): Metadata {
 
 export function buildRouteMetadata(route: RouteContent): Metadata {
   return buildIntentMetadata({ meta: route.meta, path: routePath(route.id) });
+}
+
+/**
+ * Price page metadata. The description in the content file carries `{kos}`-style
+ * tokens, so it is filled here — a `{rumah1}` leaking into a search snippet is
+ * the exact failure this indirection is meant to prevent.
+ */
+export function buildPriceMetadata(content: PricePageContent): Metadata {
+  return buildIntentMetadata({
+    meta: {
+      ...content.meta,
+      title: fillPriceTokens(content.meta.title),
+      description: fillPriceTokens(content.meta.description),
+    },
+    path: PRICE_PAGE_PATH,
+  });
 }

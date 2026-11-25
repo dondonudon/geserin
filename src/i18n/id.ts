@@ -285,6 +285,7 @@ export const id: Dictionary = {
       },
     },
     footerHeading: 'Layanan',
+    priceLabel: 'Daftar Harga',
     relatedHeading: 'Layanan lain yang sering dibutuhkan',
     relatedDescription:
       'Satu tim yang sama bisa menangani kombinasi layanan dalam satu jadwal—misalnya pindah rumah sekaligus menggeser kantor usaha.',
@@ -331,6 +332,7 @@ export const id: Dictionary = {
       },
     },
     relatedHeading: 'Rute lain dari Semarang',
+    footerHeading: 'Rute Antar Kota',
     relatedDescription:
       'Satu armada yang sama bisa melayani rute berbeda pada minggu yang sama.',
   },
@@ -543,6 +545,17 @@ export const id: Dictionary = {
     sourceLabel: 'Ulasan dari Google',
     viewAllLabel: 'Lihat semua ulasan',
     starsAria: '{rating} dari 5 bintang',
+  },
+
+  summary: {
+    label: 'Ringkasan',
+    homeLead:
+      'Geserin adalah jasa pindah rumah, kos, apartemen, dan kantor di Semarang dengan full packing, bongkar pasang furnitur, dan harga tetap di awal.',
+    localPrices:
+      'Pindahan kos mulai {kos}, rumah 1–2 kamar {rumah1}, dan rumah 3 kamar ke atas {rumah2}.',
+    routePrices:
+      'Untuk rute ini, pindahan kos mulai {min} dan rumah keluarga penuh sampai {max}.',
+    coverage: 'Melayani {areas}. Buka 24 jam, konsultasi dan survei gratis.',
   },
 
   footer: {

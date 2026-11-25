@@ -11,7 +11,9 @@ import { Navbar } from '@/components/Navbar';
 import { PackagesSection } from '@/components/PackagesSection';
 import { ReviewsSection } from '@/components/ReviewsSection';
 import { ServiceLinks } from '@/components/service/ServiceLinks';
+import { SummaryBlock } from '@/components/ui/SummaryBlock';
 import type { Dictionary } from '@/i18n/types';
+import { localSummary } from '@/lib/page-summary';
 import { buildHomeStructuredData, serializeJsonLd } from '@/lib/structured-data';
 
 /**
@@ -20,6 +22,7 @@ import { buildHomeStructuredData, serializeJsonLd } from '@/lib/structured-data'
  */
 export function LandingPage({ dict }: { dict: Dictionary }) {
   const structuredData = buildHomeStructuredData(dict);
+  const summary = localSummary(dict, dict.summary.homeLead);
 
   return (
     <>
@@ -33,6 +36,7 @@ export function LandingPage({ dict }: { dict: Dictionary }) {
 
         <main id="konten">
           <HeroSection dict={dict} />
+          <SummaryBlock dict={dict} text={summary} />
           <ServiceLinks
             dict={dict}
             ids={dict.services.order}

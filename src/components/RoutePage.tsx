@@ -12,10 +12,12 @@ import { RouteFacts } from '@/components/service/RouteFacts';
 import { RouteLinks } from '@/components/service/RouteLinks';
 import { ServiceIncludes } from '@/components/service/ServiceIncludes';
 import { ServiceIntro } from '@/components/service/ServiceIntro';
+import { SummaryBlock } from '@/components/ui/SummaryBlock';
 import { routeEstimate } from '@/config/routes';
 import { servicePath } from '@/config/services';
 import type { RouteContent } from '@/content/routes';
 import type { Dictionary } from '@/i18n/types';
+import { routeSummary } from '@/lib/page-summary';
 import { buildRouteStructuredData, serializeJsonLd } from '@/lib/structured-data';
 
 /**
@@ -38,6 +40,7 @@ import { buildRouteStructuredData, serializeJsonLd } from '@/lib/structured-data
 export function RoutePage({ dict, route }: { dict: Dictionary; route: RouteContent }) {
   const structuredData = buildRouteStructuredData(dict, route);
   const title = dict.routes.items[route.id].title;
+  const summary = routeSummary(dict, route.summaryLead, routeEstimate(route.id));
 
   return (
     <>
@@ -64,6 +67,7 @@ export function RoutePage({ dict, route }: { dict: Dictionary; route: RouteConte
             sourceSection={`route_hero_${route.id}`}
           />
 
+          <SummaryBlock dict={dict} text={summary} />
           <RouteFacts dict={dict} facts={route.facts} />
           <ServiceIntro intro={route.intro} />
           <ServiceIncludes included={route.included} />

@@ -166,6 +166,8 @@ export interface Dictionary {
       { title: string; description: string; ctaLabel: string }
     >;
     footerHeading: string;
+    /** Footer link to the price reference page. */
+    priceLabel: string;
     relatedHeading: string;
     relatedDescription: string;
     breadcrumbHome: string;
@@ -188,6 +190,8 @@ export interface Dictionary {
     >;
     relatedHeading: string;
     relatedDescription: string;
+    /** Footer list heading; the route pages are otherwise unreachable sitewide. */
+    footerHeading: string;
   };
 
   estimator: {
@@ -287,6 +291,25 @@ export interface Dictionary {
     viewAllLabel: string;
     /** `{rating}` is replaced with the numeric rating. */
     starsAria: string;
+  };
+
+  /**
+   * Answer-first summary rendered under the hero of every commercial page.
+   *
+   * Prices are placeholders (`{kos}`, `{rumah1}`, …) filled from `pricing.ts` by
+   * `fillPriceTokens()`, so a summary can never quote a number the estimator
+   * does not produce. This block exists because answer engines lift one
+   * self-contained paragraph with numbers, and a hero slogan is not liftable.
+   */
+  summary: {
+    label: string;
+    homeLead: string;
+    /** `{kos}` `{rumah1}` `{rumah2}` — in-city bands. */
+    localPrices: string;
+    /** `{min}` `{max}` — this corridor's bands. */
+    routePrices: string;
+    /** `{areas}` — joined from `site.serviceAreas` in the page language. */
+    coverage: string;
   };
 
   footer: {

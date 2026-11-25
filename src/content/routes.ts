@@ -25,6 +25,11 @@ export interface RouteContent {
   serviceType: string;
   /** Destination city as written in prose, e.g. "Jakarta" or "Yogyakarta". */
   destination: string;
+  /**
+   * Qualitative opening sentence of the answer-first summary. The price band is
+   * added by `routeSummary()` from this corridor's pricing zone.
+   */
+  summaryLead: string;
   /** H2 above the page-specific FAQ accordion. */
   faqTitle: string;
   estimate: {
@@ -62,6 +67,7 @@ export const ROUTE_CONTENT: Record<CorridorId, RouteContent> = {
     },
     serviceType: 'Jasa Pindah Semarang–Jakarta',
     destination: 'Jakarta',
+    summaryLead: 'Pindah dari Semarang ke Jakarta ±450 km lewat tol Trans Jawa dalam armada box tertutup, dengan kru yang sama memuat dan menurunkan barang.',
     faqTitle: 'Pertanyaan seputar pindah Semarang–Jakarta',
     estimate: {
       label: 'Estimasi rute Semarang–Jakarta',
@@ -200,6 +206,7 @@ export const ROUTE_CONTENT: Record<CorridorId, RouteContent> = {
     },
     serviceType: 'Jasa Pindah Semarang–Surabaya',
     destination: 'Surabaya',
+    summaryLead: 'Pindah dari Semarang ke Surabaya ±300 km dan sering selesai dalam satu hari kerja bila armada berangkat pagi.',
     faqTitle: 'Pertanyaan seputar pindah Semarang–Surabaya',
     estimate: {
       label: 'Estimasi rute Semarang–Surabaya',
@@ -338,6 +345,7 @@ export const ROUTE_CONTENT: Record<CorridorId, RouteContent> = {
     },
     serviceType: 'Jasa Pindah Semarang–Bandung',
     destination: 'Bandung',
+    summaryLead: 'Pindah dari Semarang ke Bandung ±430 km lewat tol Trans Jawa dan Cipularang, dengan muatan yang diikat untuk tanjakan panjang.',
     faqTitle: 'Pertanyaan seputar pindah Semarang–Bandung',
     estimate: {
       label: 'Estimasi rute Semarang–Bandung',
@@ -476,6 +484,7 @@ export const ROUTE_CONTENT: Record<CorridorId, RouteContent> = {
     },
     serviceType: 'Jasa Pindah Semarang–Solo',
     destination: 'Solo',
+    summaryLead: 'Pindah dari Semarang ke Solo ±100 km yang hampir selalu selesai dalam sehari, tanpa biaya penginapan kru.',
     faqTitle: 'Pertanyaan seputar pindah Semarang–Solo',
     estimate: {
       label: 'Estimasi rute Semarang–Solo',
@@ -614,6 +623,7 @@ export const ROUTE_CONTENT: Record<CorridorId, RouteContent> = {
     },
     serviceType: 'Jasa Pindah Semarang–Yogyakarta',
     destination: 'Yogyakarta',
+    summaryLead: 'Pindah dari Semarang ke Yogyakarta ±130 km, rute harian kami, dengan bongkar pasang furnitur dan jam tiba yang diatur.',
     faqTitle: 'Pertanyaan seputar pindah Semarang–Yogyakarta',
     estimate: {
       label: 'Estimasi rute Semarang–Yogyakarta',
@@ -752,6 +762,7 @@ export const ROUTE_CONTENT: Record<CorridorId, RouteContent> = {
     },
     serviceType: 'Jasa Pindah Semarang–Malang',
     destination: 'Malang',
+    summaryLead: 'Pindah dari Semarang ke Malang ±380 km lewat Surabaya, dengan muatan diikat untuk jalan mendaki setelah Pandaan.',
     faqTitle: 'Pertanyaan seputar pindah Semarang–Malang',
     estimate: {
       label: 'Estimasi rute Semarang–Malang',

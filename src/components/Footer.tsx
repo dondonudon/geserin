@@ -3,6 +3,8 @@ import Link from 'next/link';
 import { BrandLogo } from '@/components/BrandLogo';
 import { InstagramIcon } from '@/components/icons/InstagramIcon';
 import { WhatsAppButton } from '@/components/ui/WhatsAppButton';
+import { PRICE_PAGE_PATH } from '@/config/pages';
+import { ROUTE_ORDER, routePath } from '@/config/routes';
 import { servicePath } from '@/config/services';
 import { NAV_ITEMS, site } from '@/config/site';
 import type { Dictionary } from '@/i18n/types';
@@ -44,23 +46,56 @@ export function Footer({ dict }: { dict: Dictionary }) {
             </ul>
           </nav>
 
-          <nav aria-label={dict.services.footerHeading} className="space-y-3 md:col-span-3">
-            <h2 className="text-sm font-extrabold uppercase tracking-wider text-white">
-              {dict.services.footerHeading}
-            </h2>
-            <ul className="space-y-2.5 text-sm">
-              {dict.services.order.map((id) => (
-                <li key={id}>
+          <div className="space-y-6 md:col-span-3">
+            <nav aria-label={dict.services.footerHeading} className="space-y-3">
+              <h2 className="text-sm font-extrabold uppercase tracking-wider text-white">
+                {dict.services.footerHeading}
+              </h2>
+              <ul className="space-y-2.5 text-sm">
+                {dict.services.order.map((id) => (
+                  <li key={id}>
+                    <Link
+                      href={servicePath(id)}
+                      className="rounded transition-colors hover:text-emerald-400"
+                    >
+                      {dict.services.items[id].title}
+                    </Link>
+                  </li>
+                ))}
+                <li>
                   <Link
-                    href={servicePath(id)}
-                    className="rounded transition-colors hover:text-emerald-400"
+                    href={PRICE_PAGE_PATH}
+                    className="rounded font-semibold text-emerald-400 transition-colors hover:text-emerald-300"
                   >
-                    {dict.services.items[id].title}
+                    {dict.services.priceLabel}
                   </Link>
                 </li>
-              ))}
-            </ul>
-          </nav>
+              </ul>
+            </nav>
+
+            {/*
+              The corridor pages are otherwise reachable only from the
+              inter-city hub, so every page in the site links to them here.
+              Sitewide anchor text is what gives them crawl depth.
+            */}
+            <nav aria-label={dict.routes.footerHeading} className="space-y-3">
+              <h2 className="text-sm font-extrabold uppercase tracking-wider text-white">
+                {dict.routes.footerHeading}
+              </h2>
+              <ul className="space-y-2.5 text-sm">
+                {ROUTE_ORDER.map((id) => (
+                  <li key={id}>
+                    <Link
+                      href={routePath(id)}
+                      className="rounded transition-colors hover:text-emerald-400"
+                    >
+                      {dict.routes.items[id].title}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          </div>
 
           <div className="space-y-3 md:col-span-3">
             <h2 className="text-sm font-extrabold uppercase tracking-wider text-white">

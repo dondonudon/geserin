@@ -14,9 +14,11 @@ import { RouteLinks } from '@/components/service/RouteLinks';
 import { ServiceIncludes } from '@/components/service/ServiceIncludes';
 import { ServiceIntro } from '@/components/service/ServiceIntro';
 import { ServiceLinks } from '@/components/service/ServiceLinks';
+import { SummaryBlock } from '@/components/ui/SummaryBlock';
 import { serviceEstimate } from '@/config/services';
 import type { ServiceContent } from '@/content/services';
 import type { Dictionary } from '@/i18n/types';
+import { localSummary } from '@/lib/page-summary';
 import { buildServiceStructuredData, serializeJsonLd } from '@/lib/structured-data';
 
 /**
@@ -41,6 +43,7 @@ import { buildServiceStructuredData, serializeJsonLd } from '@/lib/structured-da
 export function ServicePage({ dict, service }: { dict: Dictionary; service: ServiceContent }) {
   const structuredData = buildServiceStructuredData(dict, service);
   const title = dict.services.items[service.id].title;
+  const summary = localSummary(dict, service.summaryLead);
 
   return (
     <>
@@ -62,6 +65,7 @@ export function ServicePage({ dict, service }: { dict: Dictionary; service: Serv
             waMessage={`Halo *Geserin*, saya ingin konsultasi ${service.serviceType.toLowerCase()} di Semarang.`}
             sourceSection={`service_hero_${service.id}`}
           />
+          <SummaryBlock dict={dict} text={summary} />
           <ServiceIntro intro={service.intro} />
           <ServiceIncludes included={service.included} />
           <PackagesSection dict={dict} />

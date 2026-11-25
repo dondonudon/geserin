@@ -287,6 +287,7 @@ export const en: Dictionary = {
       },
     },
     footerHeading: 'Services',
+    priceLabel: 'Price list',
     relatedHeading: 'Other services often booked together',
     relatedDescription:
       'The same crew can combine services on one schedule — for example a home move and an office move in the same week.',
@@ -333,6 +334,7 @@ export const en: Dictionary = {
       },
     },
     relatedHeading: 'Other routes from Semarang',
+    footerHeading: 'Inter-City Routes',
     relatedDescription: 'The same fleet can cover different routes in the same week.',
   },
 
@@ -544,6 +546,17 @@ export const en: Dictionary = {
     sourceLabel: 'Reviews from Google',
     viewAllLabel: 'See all reviews',
     starsAria: '{rating} out of 5 stars',
+  },
+
+  summary: {
+    label: 'Summary',
+    homeLead:
+      'Geserin is a house, kos, apartment and office moving service in Semarang with full packing, furniture disassembly and reassembly, and a fixed price agreed before the move.',
+    localPrices:
+      'A room move starts at {kos}, a one-to-two bedroom home at {rumah1}, and a three-bedroom home at {rumah2}.',
+    routePrices:
+      'On this route a room move starts at {min} and a full family home reaches {max}.',
+    coverage: 'Serving {areas}. Open 24 hours, free consultation and survey.',
   },
 
   footer: {

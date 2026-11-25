@@ -30,6 +30,11 @@ export interface ServiceContent {
   };
   /** schema.org `Service.serviceType`. */
   serviceType: string;
+  /**
+   * Qualitative opening sentence of the answer-first summary. Numbers are added
+   * by `localSummary()` from `pricing.ts` — never type a price here.
+   */
+  summaryLead: string;
   /** H2 above the page-specific FAQ accordion. */
   faqTitle: string;
   /**
@@ -69,6 +74,7 @@ export const SERVICE_CONTENT: Record<ServiceId, ServiceContent> = {
       ],
     },
     serviceType: 'Jasa Pindah Rumah',
+    summaryLead: 'Jasa pindah rumah di Semarang dengan full packing dan bongkar pasang furnitur, dikerjakan kru yang sama dari pemuatan sampai penataan.',
     faqTitle: 'Pertanyaan seputar jasa pindah rumah',
     estimate: {
       label: 'Estimasi dalam kota Semarang',
@@ -200,6 +206,7 @@ export const SERVICE_CONTENT: Record<ServiceId, ServiceContent> = {
       ],
     },
     serviceType: 'Jasa Pindah Kantor',
+    summaryLead: 'Jasa pindah kantor dan ruko di Semarang yang bisa dijadwalkan di luar jam kerja agar operasional tidak berhenti.',
     faqTitle: 'Pertanyaan seputar relokasi kantor',
     estimate: {
       label: 'Estimasi dalam kota Semarang',
@@ -331,6 +338,7 @@ export const SERVICE_CONTENT: Record<ServiceId, ServiceContent> = {
       ],
     },
     serviceType: 'Jasa Pindah Kos',
+    summaryLead: 'Jasa pindah kos dan kamar sewa di Semarang, termasuk angkut turun dari lantai atas dan blind van untuk gang sempit.',
     faqTitle: 'Pertanyaan seputar pindah kos & studio',
     estimate: {
       label: 'Estimasi dalam kota Semarang',
@@ -462,6 +470,7 @@ export const SERVICE_CONTENT: Record<ServiceId, ServiceContent> = {
       ],
     },
     serviceType: 'Jasa Pindah Apartemen',
+    summaryLead: 'Jasa pindah apartemen di Semarang, termasuk pengurusan izin angkut ke pengelola gedung dan proteksi lift serta koridor.',
     faqTitle: 'Pertanyaan seputar pindah apartemen',
     estimate: {
       label: 'Estimasi dalam kota Semarang',
@@ -593,6 +602,7 @@ export const SERVICE_CONTENT: Record<ServiceId, ServiceContent> = {
       ],
     },
     serviceType: 'Jasa Pindah Hemat',
+    summaryLead: 'Opsi pindah paling hemat di Semarang: transportasi dan tenaga angkat tanpa paket packing penuh, untuk barang yang sudah dikemas sendiri.',
     faqTitle: 'Pertanyaan seputar pindah murah',
     estimate: {
       label: 'Estimasi dalam kota Semarang',
@@ -724,6 +734,7 @@ export const SERVICE_CONTENT: Record<ServiceId, ServiceContent> = {
       ],
     },
     serviceType: 'Jasa Pindah Antar Kota',
+    summaryLead: 'Jasa pindah antar kota dari Semarang dengan armada box tertutup, muatan diikat ke rangka, dan jadwal tiba yang disepakati di awal.',
     faqTitle: 'Pertanyaan seputar pindah antar kota',
     estimate: {
       label: 'Estimasi berdasarkan rute & volume',
