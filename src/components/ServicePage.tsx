@@ -8,6 +8,7 @@ import { HowItWorksSection } from '@/components/HowItWorksSection';
 import { MobileStickyCtaBar } from '@/components/MobileStickyCtaBar';
 import { Navbar } from '@/components/Navbar';
 import { PackagesSection } from '@/components/PackagesSection';
+import { ReviewsSection } from '@/components/ReviewsSection';
 import { ServiceHero } from '@/components/service/ServiceHero';
 import { ServiceIncludes } from '@/components/service/ServiceIncludes';
 import { ServiceIntro } from '@/components/service/ServiceIntro';
@@ -54,6 +55,7 @@ export function ServicePage({ dict, service }: { dict: Dictionary; service: Serv
           <CostEstimatorSection dict={dict} />
           <DifferentiatorsSection dict={dict} />
           <HowItWorksSection dict={dict} />
+          <ReviewsSection dict={dict} />
           <FaqSection dict={dict} items={service.faq} title={service.faqTitle} />
           <ServiceLinks
             dict={dict}

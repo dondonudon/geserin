@@ -253,6 +253,22 @@ export interface Dictionary {
     helpDescription: string;
   };
 
+  /**
+   * Copy for the Google reviews section. Rendered only when the Places API
+   * returns at least one review, so there is no empty state string.
+   */
+  reviews: {
+    eyebrow: string;
+    title: string;
+    description: string;
+    ratingOutOfFive: string;
+    countSuffix: string;
+    sourceLabel: string;
+    viewAllLabel: string;
+    /** `{rating}` is replaced with the numeric rating. */
+    starsAria: string;
+  };
+
   footer: {
     tagline: string;
     serviceLine: string;

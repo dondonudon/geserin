@@ -9,6 +9,7 @@ import { HowItWorksSection } from '@/components/HowItWorksSection';
 import { MobileStickyCtaBar } from '@/components/MobileStickyCtaBar';
 import { Navbar } from '@/components/Navbar';
 import { PackagesSection } from '@/components/PackagesSection';
+import { ReviewsSection } from '@/components/ReviewsSection';
 import { ServiceLinks } from '@/components/service/ServiceLinks';
 import type { Dictionary } from '@/i18n/types';
 import { buildHomeStructuredData, serializeJsonLd } from '@/lib/structured-data';
@@ -45,6 +46,7 @@ export function LandingPage({ dict }: { dict: Dictionary }) {
           <PackagesSection dict={dict} />
           <CostEstimatorSection dict={dict} />
           <HowItWorksSection dict={dict} />
+          <ReviewsSection dict={dict} />
           <CoverageSection dict={dict} />
           <FaqSection dict={dict} />
         </main>

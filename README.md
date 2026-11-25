@@ -44,10 +44,15 @@ calls become no-ops.
 | `NEXT_PUBLIC_GA_MEASUREMENT_ID` | GA4 `G-…` |
 | `NEXT_PUBLIC_GOOGLE_ADS_SEND_TO` | Google Ads `AW-…/label` |
 | `NEXT_PUBLIC_META_PIXEL_ID` | Meta Pixel ID |
+| `GOOGLE_PLACES_KEY` | **Server-only.** Places API (New) key for the reviews section |
 
 > Load **either** GTM **or** the direct GA4 tag, not both, otherwise page views
 > are counted twice. Google Ads conversion calls always go through `gtag()`, so
 > the Ads ID must be present even when GTM is the container.
+
+> `GOOGLE_PLACES_KEY` must not carry the `NEXT_PUBLIC_` prefix — that would ship
+> it to the browser. If it is unset, the reviews section does not render and the
+> build still passes.
 
 ## Project structure
 
@@ -205,6 +210,28 @@ handover cards today, WhatsApp messages later — so repointing them is one edit
 Deliberately **not** done: no `aggregateRating` in the JSON-LD. Self-serving
 review markup on your own business is against Google's structured-data policy;
 the reviews are for humans to read, not for stars in the snippet.
+
+### Reviews on the page
+
+`ReviewsSection` renders the real Google reviews on the homepage and on every
+intent page. Data comes from the Places API (New) in `src/lib/places-reviews.ts`,
+fetched server-side with a **7-day revalidate**.
+
+Two constraints shaped that design:
+
+- **The key is server-only.** `GOOGLE_PLACES_KEY` has no `NEXT_PUBLIC_` prefix,
+  so it never reaches the bundle.
+- **Google caps Places storage at 30 days.** Baking reviews into a build and
+  never rebuilding would quietly break that cap as soon as deploys stop. A
+  weekly revalidate stays inside it and costs roughly one Place Details call a
+  month.
+
+The section returns `null` on any failure — missing key, expired key, Google
+down, or a listing with no text reviews yet — so a review outage can never take
+the page down. Rating-only reviews are skipped because there is nothing to show.
+
+Review text and relative timestamps are requested in the page locale, so `/en`
+does not print "5 hari lalu" under an English heading.
 
 ## Deploy
 

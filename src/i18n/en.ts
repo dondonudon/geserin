@@ -492,6 +492,18 @@ export const en: Dictionary = {
     helpDescription: 'Our team can help you pick the right package and schedule.',
   },
 
+  reviews: {
+    eyebrow: 'Customer Reviews',
+    title: 'What Geserin customers say',
+    description:
+      'Real reviews from customers who moved with us in Semarang, taken straight from Google.',
+    ratingOutOfFive: 'out of 5',
+    countSuffix: 'reviews on Google',
+    sourceLabel: 'Reviews from Google',
+    viewAllLabel: 'See all reviews',
+    starsAria: '{rating} out of 5 stars',
+  },
+
   footer: {
     tagline:
       'A moving partner for homes, rooms, apartments and offices based in Semarang — focused on keeping your belongings safe, arriving on time and quoting honestly from the start.',

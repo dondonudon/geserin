@@ -490,6 +490,18 @@ export const id: Dictionary = {
     helpDescription: 'Admin kami siap bantu memilih paket dan jadwal yang paling pas.',
   },
 
+  reviews: {
+    eyebrow: 'Ulasan Pelanggan',
+    title: 'Apa kata pelanggan Geserin',
+    description:
+      'Ulasan asli dari pelanggan yang pindah bersama kami di Semarang, diambil langsung dari Google.',
+    ratingOutOfFive: 'dari 5',
+    countSuffix: 'ulasan di Google',
+    sourceLabel: 'Ulasan dari Google',
+    viewAllLabel: 'Lihat semua ulasan',
+    starsAria: '{rating} dari 5 bintang',
+  },
+
   footer: {
     tagline:
       'Partner pindahan rumah, kos, apartemen, dan kantor berbasis di Semarang. Mengutamakan keamanan barang, ketepatan waktu, dan harga yang jujur sejak awal.',
