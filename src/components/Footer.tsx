@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { BrandLogo } from '@/components/BrandLogo';
 import { InstagramIcon } from '@/components/icons/InstagramIcon';
 import { WhatsAppButton } from '@/components/ui/WhatsAppButton';
+import { company } from '@/config/company';
 import { PRICE_PAGE_PATH } from '@/config/pages';
 import { ROUTE_ORDER, routePath } from '@/config/routes';
 import { servicePath } from '@/config/services';
@@ -43,6 +44,14 @@ export function Footer({ dict }: { dict: Dictionary }) {
                   </a>
                 </li>
               ))}
+              <li>
+                <Link
+                  href={company.path}
+                  className="rounded transition-colors hover:text-emerald-400"
+                >
+                  {copy.aboutLabel}
+                </Link>
+              </li>
             </ul>
           </nav>
 

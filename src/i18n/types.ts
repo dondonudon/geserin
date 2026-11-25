@@ -314,6 +314,8 @@ export interface Dictionary {
 
   footer: {
     tagline: string;
+    /** Link to the About page, which is a page rather than an anchor. */
+    aboutLabel: string;
     serviceLine: string;
     navHeading: string;
     contactHeading: string;

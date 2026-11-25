@@ -1,3 +1,4 @@
+import { company } from '@/config/company';
 import { PRICE_PAGE_PATH } from '@/config/pages';
 import { PROPERTY_PRICING, PROPERTY_ORDER } from '@/config/pricing';
 import { routeEstimate, routePath } from '@/config/routes';
@@ -28,6 +29,8 @@ function organisationNode(dict: Dictionary) {
     '@type': 'MovingCompany',
     '@id': organisationId(),
     name: site.name,
+    /** Trading name and legal entity, so Google can merge the two. */
+    legalName: company.legalName,
     url: site.url,
     logo: `${site.url}/assets/logo-geserin-light.svg`,
     image: `${site.url}/og-image.png`,
@@ -63,7 +66,7 @@ function organisationNode(dict: Dictionary) {
     },
     knowsLanguage: ['id', 'en'],
     /** Registered in 2026 — stated plainly rather than left for a guess. */
-    foundingDate: '2026',
+    foundingDate: String(company.foundedYear),
     priceRange: '$$',
     currenciesAccepted: 'IDR',
     /**
@@ -370,4 +373,36 @@ export function buildPriceStructuredData(
 /** Escape `<` so a stray tag in content can never break out of the script tag. */
 export function serializeJsonLd(data: unknown): string {
   return JSON.stringify(data).replace(/</g, '\\u003c');
+}
+
+/**
+ * About page graph: organisation + an `AboutPage` that points at it + breadcrumb
+ * + FAQ. `AboutPage.mainEntity` is what tells a parser that this page is *the*
+ * description of the business, rather than another service page.
+ */
+export function buildAboutStructuredData(
+  dict: Dictionary,
+  faq: readonly { question: string; answer: string }[],
+): unknown[] {
+  const url = `${site.url}${company.path}`;
+
+  const aboutPage = {
+    '@context': 'https://schema.org',
+    '@type': 'AboutPage',
+    '@id': `${url}/#about`,
+    url,
+    name: `Tentang ${company.brand}`,
+    inLanguage: dict.ogLocale.replace('_', '-'),
+    mainEntity: { '@id': organisationId() },
+  };
+
+  return [
+    organisationNode(dict),
+    aboutPage,
+    breadcrumbNode([
+      { name: dict.services.breadcrumbHome, item: site.url },
+      { name: 'Tentang', item: url },
+    ]),
+    faqNode(dict, faq),
+  ];
 }

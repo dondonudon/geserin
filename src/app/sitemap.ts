@@ -1,4 +1,5 @@
 import type { MetadataRoute } from 'next';
+import { company } from '@/config/company';
 import { PRICE_PAGE_PATH } from '@/config/pages';
 import { ROUTE_ORDER, routePath } from '@/config/routes';
 import { SERVICE_SLUG } from '@/config/services';
@@ -57,6 +58,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified,
       changeFrequency: 'monthly',
       priority: 0.8,
+    },
+    {
+      url: `${site.url}${company.path}`,
+      lastModified,
+      changeFrequency: 'yearly',
+      priority: 0.6,
     },
   ];
 

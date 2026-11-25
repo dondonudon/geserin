@@ -31,7 +31,12 @@ interface IntentHeroProps {
   hero: HeroBlock;
   /** Small label above the proof list — the page's own title. */
   cardLabel: string;
-  estimate: {
+  /**
+   * Price band shown under the CTAs. Optional: a page about the company itself
+   * has no single band to quote, and inventing one to fill the slot would be
+   * worse than showing nothing.
+   */
+  estimate?: {
     min: number;
     max: number;
     label: string;
@@ -40,6 +45,12 @@ interface IntentHeroProps {
   waMessage: string;
   /** Analytics source, e.g. `service_hero_rumah` or `route_hero_jakarta`. */
   sourceSection: string;
+  /**
+   * Overrides the primary CTA. The default jumps to `#simulasi`, which only
+   * exists on pages that render the estimator — a page without one must not
+   * link to a dead anchor.
+   */
+  primaryAction?: { href: string; label: string };
 }
 
 export function IntentHero({
@@ -50,7 +61,10 @@ export function IntentHero({
   estimate,
   waMessage,
   sourceSection,
+  primaryAction,
 }: IntentHeroProps) {
+  const primary = primaryAction ?? { href: '#simulasi', label: dict.cta.calculate };
+
   return (
     <section
       id="atas"
@@ -110,11 +124,11 @@ export function IntentHero({
 
             <div className="flex flex-col gap-3.5 pt-1 sm:flex-row">
               <a
-                href="#simulasi"
+                href={primary.href}
                 className="inline-flex items-center justify-center gap-2.5 rounded-xl bg-navy-900 px-7 py-4 text-base font-bold text-white shadow-lg shadow-navy-900/15 transition-colors hover:bg-navy-800"
               >
                 <Calculator aria-hidden="true" className="h-5 w-5 text-emerald-400" />
-                <span>{dict.cta.calculate}</span>
+                <span>{primary.label}</span>
               </a>
 
               <WhatsAppButton
@@ -127,18 +141,20 @@ export function IntentHero({
               </WhatsAppButton>
             </div>
 
-            <div className="flex items-start gap-2.5 rounded-xl border border-emerald-200/70 bg-emerald-50/60 p-4">
-              <Wallet aria-hidden="true" className="mt-0.5 h-5 w-5 shrink-0 text-emerald-700" />
-              <div>
-                <p className="text-xs font-bold uppercase tracking-wider text-emerald-700">
-                  {estimate.label}
-                </p>
-                <p className="mt-0.5 text-lg font-extrabold text-navy-900">
-                  {formatIDRRangeDisplay(estimate.min, estimate.max)}
-                </p>
-                <p className="mt-1 text-xs leading-relaxed text-slate-600">{estimate.note}</p>
+            {estimate ? (
+              <div className="flex items-start gap-2.5 rounded-xl border border-emerald-200/70 bg-emerald-50/60 p-4">
+                <Wallet aria-hidden="true" className="mt-0.5 h-5 w-5 shrink-0 text-emerald-700" />
+                <div>
+                  <p className="text-xs font-bold uppercase tracking-wider text-emerald-700">
+                    {estimate.label}
+                  </p>
+                  <p className="mt-0.5 text-lg font-extrabold text-navy-900">
+                    {formatIDRRangeDisplay(estimate.min, estimate.max)}
+                  </p>
+                  <p className="mt-1 text-xs leading-relaxed text-slate-600">{estimate.note}</p>
+                </div>
               </div>
-            </div>
+            ) : null}
           </div>
 
           <div className="lg:col-span-5">

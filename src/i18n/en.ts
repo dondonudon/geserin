@@ -560,6 +560,7 @@ export const en: Dictionary = {
   },
 
   footer: {
+    aboutLabel: 'About us',
     tagline:
       'A moving partner for homes, rooms, apartments and offices based in Semarang — focused on keeping your belongings safe, arriving on time and quoting honestly from the start.',
     serviceLine: 'Professional Moving & Packing in Semarang',
