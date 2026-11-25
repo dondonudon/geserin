@@ -79,9 +79,14 @@ export const site = {
     placeId: 'ChIJh-iAu1-NcC4Ro7DNmAux2RE',
     latitude: -7.0040098,
     longitude: 110.4823256,
-    /** Postal address exactly as published on the Business Profile. */
+    /**
+     * Postal address exactly as published on the Business Profile — the GBP is
+     * the record, the site copies it. `D9` is the cluster code, not "Dewi 9";
+     * an NAP mismatch between site and profile is one of the few defects that
+     * actively costs local-pack relevance.
+     */
     address: {
-      street: 'Perum Royal Dewi 9, Jl. Aryamukti Bar. V, Pedurungan Lor',
+      street: 'Perum Royal D9, Jl. Aryamukti Bar. V, Pedurungan Lor',
       locality: 'Semarang',
       region: 'Jawa Tengah',
       postalCode: '50192',

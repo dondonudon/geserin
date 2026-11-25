@@ -2,8 +2,10 @@ import type { Metadata } from 'next';
 import { routePath } from '@/config/routes';
 import { site } from '@/config/site';
 import { servicePath } from '@/config/services';
+import { company } from '@/config/company';
 import { PRICE_PAGE_PATH } from '@/config/pages';
 import type { RouteContent } from '@/content/routes';
+import type { AboutPageContent } from '@/content/about-page';
 import type { PricePageContent } from '@/content/pricing-page';
 import { fillPriceTokens } from '@/lib/price-tokens';
 import type { ServiceContent } from '@/content/services';
@@ -90,4 +92,8 @@ export function buildPriceMetadata(content: PricePageContent): Metadata {
     },
     path: PRICE_PAGE_PATH,
   });
+}
+
+export function buildAboutMetadata(content: AboutPageContent): Metadata {
+  return buildIntentMetadata({ meta: content.meta, path: company.path });
 }

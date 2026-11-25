@@ -559,6 +559,7 @@ export const id: Dictionary = {
   },
 
   footer: {
+    aboutLabel: 'Tentang Kami',
     tagline:
       'Partner pindahan rumah, kos, apartemen, dan kantor berbasis di Semarang. Mengutamakan keamanan barang, ketepatan waktu, dan harga yang jujur sejak awal.',
     serviceLine: 'Jasa Pindahan & Packing Profesional Semarang',
