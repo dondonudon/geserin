@@ -26,6 +26,17 @@ export function mapsEmbedUrl(locale: Locale): string {
 }
 
 /**
+ * Google's "write a review" form, not the profile page.
+ *
+ * This is what `/review` redirects to and what the QR card encodes. Landing on
+ * the review form directly removes one tap compared with the profile page,
+ * and that one tap is the difference between a review and an abandoned scan.
+ */
+export function mapsReviewUrl(): string {
+  return `https://search.google.com/local/writereview?placeid=${site.maps.placeId}`;
+}
+
+/**
  * Visible NAP line — "street, city postal code". Rendered in the footer and on
  * the map poster so the page text matches the JSON-LD and the Google listing.
  */

@@ -185,6 +185,27 @@ The phrase is "jasa **pindah**", not "jasa pindahan": it is the form people
 actually type, and it appears in the URL, title, H1 and anchor text of each
 page. Prose can still say "pindahan" where it reads better.
 
+### Review capture (`/review`)
+
+`/review` answers with a 302 to Google's *write a review* form for the listing in
+`site.maps.placeId`. It is the single short link every review ask points at —
+handover cards today, WhatsApp messages later — so repointing them is one edit in
+`src/lib/maps.ts`.
+
+- `noindex` + `no-store`: it is a redirect, not a page. A cached Google target
+  would outlive any future change.
+- The destination needs the **place ID**, not the CID. Both identify the same
+  listing; they are not interchangeable in this URL.
+- Print assets live in `public/print/`: `kartu-ulasan.pdf` (A4, four 74 × 105 mm
+  cards), `kartu-ulasan.html` (the source, printable from any browser), and
+  `qr-ulasan.svg` / `.png` (the QR on its own, for WhatsApp or social).
+- If the card copy changes, re-render `kartu-ulasan.pdf` from the HTML so the two
+  do not drift.
+
+Deliberately **not** done: no `aggregateRating` in the JSON-LD. Self-serving
+review markup on your own business is against Google's structured-data policy;
+the reviews are for humans to read, not for stars in the snippet.
+
 ## Deploy
 
 1. Import the repo into Vercel (framework preset: Next.js, no extra config).

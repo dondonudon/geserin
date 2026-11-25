@@ -57,6 +57,11 @@ export const site = {
     profile: 'https://maps.app.goo.gl/KGa1eoHZhVTCEmMNA',
     /** Place CID — the stable identifier behind the profile and the embed. */
     cid: '1286253831957360803',
+    /**
+     * Place ID — the identifier Google's review form takes as a query param.
+     * Distinct from the CID; both address the same listing.
+     */
+    placeId: 'ChIJh-iAu1-NcC4Ro7DNmAux2RE',
     latitude: -7.0040098,
     longitude: 110.4823256,
     /** Postal address exactly as published on the Business Profile. */

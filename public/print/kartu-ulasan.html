@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Kartu Ulasan — Geserin</title>
+<style>
+  /*
+    Kartu ulasan 4-up untuk dicetak di A4.
+    Ukuran kartu: 74 x 105 mm (A7). Cetak: A4, margin "None"/10mm,
+    aktifkan "Background graphics". Potong di antara kartu.
+
+    Yang dicetak hanya kartu; panel "Cara mencetak" di atas hilang saat print.
+
+    kartu-ulasan.pdf di folder ini adalah hasil render file ini. Kalau teks
+    kartu diubah, render ulang PDF-nya: buka halaman ini di browser ->
+    Print -> Save as PDF (A4, background graphics ON).
+  */
+
+  :root {
+    --navy: #0f172a;
+    --navy-soft: #1e293b;
+    --emerald: #10b981;
+    --emerald-deep: #047857;
+    --slate: #475569;
+    --slate-light: #94a3b8;
+    --line: #cbd5e1;
+  }
+
+  * { box-sizing: border-box; }
+
+  html, body { margin: 0; padding: 0; }
+
+  body {
+    font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI",
+      Roboto, "Helvetica Neue", Arial, sans-serif;
+    color: var(--navy);
+    background: #e2e8f0;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  /* ---------- screen-only instructions ---------- */
+  .guide {
+    max-width: 190mm;
+    margin: 10mm auto 0;
+    padding: 5mm 6mm;
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 3mm;
+    font-size: 10pt;
+    line-height: 1.55;
+    color: var(--slate);
+  }
+  .guide strong { color: var(--navy); }
+  .guide ol { margin: 2mm 0 0; padding-left: 5mm; }
+
+  /* ---------- sheet ---------- */
+  .sheet {
+    width: 190mm;
+    min-height: 277mm;
+    margin: 10mm auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: 74mm 74mm;
+    gap: 8mm 10mm;
+    justify-content: center;
+  }
+
+  /* ---------- card ---------- */
+  .card {
+    position: relative;
+    width: 74mm;
+    height: 105mm;
+    display: flex;
+    flex-direction: column;
+    background: #fff;
+    border: 0.25mm solid var(--line);
+    border-radius: 3mm;
+    overflow: hidden;
+    break-inside: avoid;
+  }
+
+  .card__bar {
+    height: 2.2mm;
+    background: linear-gradient(90deg, var(--emerald) 0%, var(--emerald) 55%, var(--navy) 100%);
+  }
+
+  .card__head {
+    padding: 5mm 6mm 0;
+  }
+
+  .logo {
+    width: 30mm;
+    height: auto;
+    display: block;
+  }
+
+  .card__body {
+    flex: 1;
+    padding: 4mm 6mm 0;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .kicker {
+    margin: 0 0 2mm;
+    font-size: 2.5mm;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--emerald-deep);
+  }
+
+  .card h1 {
+    margin: 0;
+    font-size: 4.3mm;
+    line-height: 1.24;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    color: var(--navy);
+  }
+
+  .lede {
+    margin: 2.2mm 0 0;
+    font-size: 2.8mm;
+    line-height: 1.45;
+    color: var(--slate);
+  }
+
+  .qr {
+    margin: 3.5mm auto 0;
+    width: 30mm;
+    height: 30mm;
+    padding: 1.2mm;
+    border: 0.25mm solid var(--line);
+    border-radius: 2mm;
+    background: #fff;
+  }
+  .qr img { width: 100%; height: 100%; display: block; }
+
+  .scan {
+    margin: 2mm 0 0;
+    text-align: center;
+    font-size: 2.7mm;
+    font-weight: 700;
+    color: var(--navy);
+  }
+
+  .url {
+    margin: 0.6mm 0 0;
+    text-align: center;
+    font-size: 2.9mm;
+    font-weight: 800;
+    letter-spacing: 0.01em;
+    color: var(--emerald-deep);
+  }
+
+  .card__foot {
+    margin-top: auto;
+    padding: 3mm 6mm 4mm;
+    border-top: 0.25mm solid #e2e8f0;
+    font-size: 2.4mm;
+    font-weight: 600;
+    color: var(--slate-light);
+    text-align: center;
+  }
+
+  /* ---------- print ---------- */
+  @page {
+    size: A4;
+    margin: 10mm;
+  }
+
+  @media print {
+    body { background: #fff; }
+    .guide { display: none; }
+    .sheet { margin: 0 auto; min-height: 277mm; }
+    .card { box-shadow: none; }
+  }
+
+  @media screen {
+    .card { box-shadow: 0 1mm 3mm rgba(15, 23, 42, 0.12); }
+  }
+</style>
+</head>
+<body>
+
+<div class="guide">
+  <strong>Cara mencetak.</strong>
+  <ol>
+    <li>Cetak halaman ini di kertas A4 (disarankan 160–260 gsm).</li>
+    <li>Di dialog cetak: <strong>Margins = Default/None</strong>, dan aktifkan
+      <strong>Background graphics</strong> agar warna tidak hilang.</li>
+    <li>Potong di tengah celah antar kartu — satu lembar menghasilkan 4 kartu (74 × 105 mm).</li>
+  </ol>
+  <p style="margin:2mm 0 0">
+    QR mengarah ke <strong>geserin.com/review</strong>, yang langsung membuka formulir ulasan
+    Google. Panel ini tidak ikut tercetak.
+  </p>
+</div>
+
+<div class="sheet">
+  <div class="grid">
+
+    <article class="card">
+      <div class="card__bar"></div>
+      <div class="card__head">
+        <img class="logo" src="../assets/logo-geserin-light.svg" alt="Geserin">
+      </div>
+      <div class="card__body">
+        <p class="kicker">Ulasan Anda</p>
+        <h1>Terima kasih sudah pindah bersama kami.</h1>
+        <p class="lede">Ulasan singkat Anda membantu warga Semarang menemukan jasa pindah yang bisa dipercaya.</p>
+        <div class="qr"><img src="qr-ulasan.svg" alt="QR untuk menulis ulasan Google Geserin"></div>
+        <p class="scan">Scan untuk menulis ulasan</p>
+        <p class="url">geserin.com/review</p>
+      </div>
+      <div class="card__foot">0851-5600-9251 · Jasa Pindah Semarang</div>
+    </article>
+
+    <article class="card">
+      <div class="card__bar"></div>
+      <div class="card__head">
+        <img class="logo" src="../assets/logo-geserin-light.svg" alt="Geserin">
+      </div>
+      <div class="card__body">
+        <p class="kicker">Ulasan Anda</p>
+        <h1>Terima kasih sudah pindah bersama kami.</h1>
+        <p class="lede">Ulasan singkat Anda membantu warga Semarang menemukan jasa pindah yang bisa dipercaya.</p>
+        <div class="qr"><img src="qr-ulasan.svg" alt="QR untuk menulis ulasan Google Geserin"></div>
+        <p class="scan">Scan untuk menulis ulasan</p>
+        <p class="url">geserin.com/review</p>
+      </div>
+      <div class="card__foot">0851-5600-9251 · Jasa Pindah Semarang</div>
+    </article>
+
+    <article class="card">
+      <div class="card__bar"></div>
+      <div class="card__head">
+        <img class="logo" src="../assets/logo-geserin-light.svg" alt="Geserin">
+      </div>
+      <div class="card__body">
+        <p class="kicker">Ulasan Anda</p>
+        <h1>Terima kasih sudah pindah bersama kami.</h1>
+        <p class="lede">Ulasan singkat Anda membantu warga Semarang menemukan jasa pindah yang bisa dipercaya.</p>
+        <div class="qr"><img src="qr-ulasan.svg" alt="QR untuk menulis ulasan Google Geserin"></div>
+        <p class="scan">Scan untuk menulis ulasan</p>
+        <p class="url">geserin.com/review</p>
+      </div>
+      <div class="card__foot">0851-5600-9251 · Jasa Pindah Semarang</div>
+    </article>
+
+    <article class="card">
+      <div class="card__bar"></div>
+      <div class="card__head">
+        <img class="logo" src="../assets/logo-geserin-light.svg" alt="Geserin">
+      </div>
+      <div class="card__body">
+        <p class="kicker">Ulasan Anda</p>
+        <h1>Terima kasih sudah pindah bersama kami.</h1>
+        <p class="lede">Ulasan singkat Anda membantu warga Semarang menemukan jasa pindah yang bisa dipercaya.</p>
+        <div class="qr"><img src="qr-ulasan.svg" alt="QR untuk menulis ulasan Google Geserin"></div>
+        <p class="scan">Scan untuk menulis ulasan</p>
+        <p class="url">geserin.com/review</p>
+      </div>
+      <div class="card__foot">0851-5600-9251 · Jasa Pindah Semarang</div>
+    </article>
+
+  </div>
+</div>
+
+</body>
+</html>
