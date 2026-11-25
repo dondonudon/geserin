@@ -219,6 +219,63 @@ function fbq(...args: unknown[]): void {
   window.fbq(...args);
 }
 
+/**
+ * GA4 client id, from `_ga=GA1.2.1234567890.1699999999` → `1234567890.1699999999`.
+ *
+ * Sent with the server-side lead event so it is attributed to the same visitor
+ * whose page views gtag already delivered. Falls back to a stored random id when
+ * the cookie is missing (consent mode, blocked storage), which is still better
+ * than an event without an identity.
+ */
+function getGaClientId(): string {
+  const fromCookie = document.cookie.match(/_ga=GA\d\.\d\.(\d+\.\d+)/)?.[1];
+  if (fromCookie) return fromCookie;
+
+  const key = 'geserin_ga_client_id';
+  const generated = `${Math.floor(Math.random() * 1e10)}.${Math.floor(Date.now() / 1000)}`;
+  try {
+    const stored = window.localStorage.getItem(key);
+    if (stored) return stored;
+    window.localStorage.setItem(key, generated);
+  } catch {
+    // Storage can be blocked; the generated id still lets the event be counted.
+  }
+  return generated;
+}
+
+/**
+ * Records the lead server-side.
+ *
+ * `gtag('event', 'generate_lead', …)` never reaches Google on this site: gtag
+ * batches for seconds while the click navigates to WhatsApp in 300 ms, so the
+ * batch dies with the page (measured — after a real click, no collect request is
+ * ever issued). `/api/analytics/lead` forwards the event through the Measurement
+ * Protocol instead, which has no page to lose.
+ */
+function sendServerLeadEvent(sourceSection: string, estimatedValue: number): void {
+  if (!isBrowser()) return;
+
+  try {
+    void fetch('/api/analytics/lead', {
+      method: 'POST',
+      // Survives the hand-off; `text/plain` keeps it a simple request with no
+      // preflight eating into the ~300 ms the page has before the app switch.
+      keepalive: true,
+      headers: { 'content-type': 'text/plain;charset=UTF-8' },
+      body: JSON.stringify({
+        clientId: getGaClientId(),
+        eventLabel: sourceSection,
+        value: estimatedValue,
+        aiSource: getAttribution().ai_source ?? null,
+      }),
+    }).catch(() => {
+      // Analytics must never be the reason a lead fails.
+    });
+  } catch {
+    // JSON.stringify / fetch can throw on exotic browsers — ignore.
+  }
+}
+
 /** Micro-conversion, e.g. the first time someone changes the estimator. */
 export function trackMicroConversion(eventName: string, details: Record<string, unknown> = {}): void {
   fbq('trackCustom', eventName, details);
@@ -306,18 +363,12 @@ export function handleWhatsAppConversion({
     currency: 'IDR',
   });
 
-  // 2. GA4 lead event (used for reporting, not bidding).
+  // 2. GA4 lead event, sent by our own server.
   //
-  // `event_label` carries the section (`hero_cta`, `footer_wa`, …) and GA4's
-  // automatic `page_location` carries the page, so CTAs can be ranked both ways
-  // without a custom `page_path` — a reserved name that gtag silently drops.
-  gtag('event', 'generate_lead', {
-    event_category: 'WhatsApp_Lead',
-    event_label: sourceSection,
-    ai_source: getAttribution().ai_source ?? '(none)',
-    value: estimatedValue,
-    currency: 'IDR',
-  });
+  // Deliberately not `gtag(...)`: the browser loses it on every click (see
+  // `sendServerLeadEvent`). `event_label` carries the section and GA4's own
+  // `page_location` carries the page.
+  sendServerLeadEvent(sourceSection, estimatedValue);
 
   // 3. Google Ads conversion with callback-driven redirect.
   if (analytics.googleAdsSendTo) {
