@@ -575,4 +575,17 @@ export const id: Dictionary = {
     description:
       'Tautan yang Anda buka mungkin sudah dipindahkan. Kembali ke beranda, atau langsung tanyakan kebutuhan pindahan Anda ke admin kami.',
   },
+
+  review: {
+    metaTitle: 'Beri Ulasan Geserin di Google',
+    metaDescription:
+      'Terima kasih sudah mempercayakan pindahan Anda ke Geserin. Luangkan 30 detik untuk menulis ulasan di Google—ulasan Anda membantu warga Semarang lain menemukan jasa pindahan yang bisa dipercaya.',
+    ogImageAlt: 'Geserin — beri ulasan di Google',
+    eyebrow: 'Ulasan Pelanggan',
+    title: 'Terima kasih sudah pindah bersama Geserin',
+    description:
+      'Ulasan singkat Anda membantu warga Semarang lain menemukan jasa pindahan yang bisa dipercaya. Butuh waktu kurang dari satu menit.',
+    cta: 'Tulis Ulasan di Google',
+    note: 'Tombol ini membuka formulir ulasan Google Maps untuk Geserin.',
+  },
 };

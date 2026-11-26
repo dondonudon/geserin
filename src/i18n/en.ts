@@ -576,4 +576,17 @@ export const en: Dictionary = {
     description:
       'The link you followed may have moved. Head back to the homepage, or just ask our team about your move.',
   },
+
+  review: {
+    metaTitle: 'Review Geserin on Google',
+    metaDescription:
+      'Thank you for trusting Geserin with your move. Take 30 seconds to leave a Google review—yours helps other people in Semarang find a moving service they can trust.',
+    ogImageAlt: 'Geserin — leave a Google review',
+    eyebrow: 'Customer reviews',
+    title: 'Thank you for moving with Geserin',
+    description:
+      'A short review helps other people in Semarang find a moving service they can trust. It takes less than a minute.',
+    cta: 'Write a review on Google',
+    note: 'This opens the Google Maps review form for Geserin.',
+  },
 };

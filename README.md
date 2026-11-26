@@ -192,13 +192,26 @@ page. Prose can still say "pindahan" where it reads better.
 
 ### Review capture (`/review`)
 
-`/review` answers with a 302 to Google's *write a review* form for the listing in
-`site.maps.placeId`. It is the single short link every review ask points at —
-handover cards today, WhatsApp messages later — so repointing them is one edit in
-`src/lib/maps.ts`.
+`/review` is the single short link every review ask points at — handover cards
+today, WhatsApp messages later — so repointing them is one edit in
+`src/lib/maps.ts`. It serves two audiences that want opposite things:
 
-- `noindex` + `no-store`: it is a redirect, not a page. A cached Google target
-  would outlive any future change.
+- **People** are sent straight to Google's *write a review* form with a 302 by
+  `src/proxy.ts`. One tap is the point: they usually arrive from a QR code on a
+  card while standing in a hallway full of boxes.
+- **Link previews** (WhatsApp, Telegram, Slack, …) are let through to
+  `src/app/(id)/review/page.tsx`, which carries the Open Graph tags.
+
+The split is not cosmetic. A redirect has no body, so a preview crawler follows
+the 302 to Google and previews *Google* — which is why the link used to arrive
+in WhatsApp as a bare URL with no site name or description. Matching preview
+crawlers on the user agent is what every URL shortener does; the page is
+`noindex, nofollow` and carries a manual button, so nothing is being shown to a
+crawler that a person cannot reach.
+
+- `no-store` on the redirect: a cached Google target would outlive any future
+  repoint. 302 rather than 301 for the same reason — the short link is
+  permanent, the Google form URL is not ours to promise.
 - The destination needs the **place ID**, not the CID. Both identify the same
   listing; they are not interchangeable in this URL.
 - Print assets live in `public/print/`: `kartu-ulasan.pdf` (A4, four 74 × 105 mm

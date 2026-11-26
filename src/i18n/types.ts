@@ -330,4 +330,22 @@ export interface Dictionary {
     title: string;
     description: string;
   };
+
+  /**
+   * Copy for `/review`, the short link every review ask points at.
+   *
+   * Humans are redirected to Google by `src/proxy.ts` before this ever renders,
+   * so the visible card is a fallback — but the metadata is what link previews
+   * (WhatsApp, Telegram, Slack) actually read, which is why it lives here.
+   */
+  review: {
+    metaTitle: string;
+    metaDescription: string;
+    ogImageAlt: string;
+    eyebrow: string;
+    title: string;
+    description: string;
+    cta: string;
+    note: string;
+  };
 }
