@@ -383,7 +383,7 @@ export const id: Dictionary = {
     zoneLabel: 'Zona',
     destinationSummaryLabel: 'Tujuan',
     cta: 'Kunci Harga & Jadwal via WhatsApp',
-    subtext: 'Tanpa DP di awal • Admin langsung merespon rincian Anda',
+    subtext: 'Admin langsung merespon rincian Anda',
     properties: {
       kos: {
         label: 'Kos / Studio',
