@@ -384,7 +384,7 @@ export const en: Dictionary = {
     zoneLabel: 'Zone',
     destinationSummaryLabel: 'Destination',
     cta: 'Lock My Price & Date on WhatsApp',
-    subtext: 'No deposit needed • Our team replies with the full breakdown',
+    subtext: 'Our team replies with the full breakdown',
     properties: {
       kos: {
         label: 'Room / Studio',
