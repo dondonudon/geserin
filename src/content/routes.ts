@@ -160,7 +160,7 @@ export const ROUTE_CONTENT: Record<CorridorId, RouteContent> = {
         id: 'biaya',
         question: 'Berapa biaya pindah dari Semarang ke Jakarta?',
         answer:
-          'Untuk kos atau kamar sewa, estimasi mulai Rp 2,4 juta. Rumah 1–2 kamar sekitar Rp 4,2–5,5 juta, dan rumah 3 kamar ke atas Rp 6,5–8,2 juta. Angka ini mencakup armada, kru, dan material packing dasar; harga final setelah daftar barang.',
+          'Rute antar provinsi tidak kami patok tarifnya di website karena biayanya bergantung pada tujuan dan volume. Kirim daftar barang lewat WhatsApp untuk penawaran tertulis yang sudah mencakup armada, kru, dan material packing dasar; harga final setelah daftar barang.',
       },
       {
         id: 'durasi',
@@ -305,7 +305,7 @@ export const ROUTE_CONTENT: Record<CorridorId, RouteContent> = {
         id: 'biaya',
         question: 'Berapa biaya pindah dari Semarang ke Surabaya?',
         answer:
-          'Untuk kos atau kamar sewa, estimasi mulai Rp 2,4 juta. Rumah 1–2 kamar sekitar Rp 4,2–5,5 juta, dan rumah 3 kamar ke atas Rp 6,5–8,2 juta. Harga final dikunci setelah daftar barang atau survei.',
+          'Rute antar provinsi tidak kami patok tarifnya di website karena biayanya bergantung pada tujuan dan volume. Kirim daftar barang lewat WhatsApp untuk penawaran tertulis. Harga final dikunci setelah daftar barang atau survei.',
       },
       {
         id: 'jam-berangkat',
@@ -438,7 +438,7 @@ export const ROUTE_CONTENT: Record<CorridorId, RouteContent> = {
         id: 'biaya',
         question: 'Berapa biaya pindah dari Semarang ke Bandung?',
         answer:
-          'Untuk kos atau kamar sewa, estimasi mulai Rp 2,4 juta. Rumah 1–2 kamar sekitar Rp 4,2–5,5 juta, dan rumah 3 kamar ke atas Rp 6,5–8,2 juta. Harga final setelah daftar barang atau survei.',
+          'Rute antar provinsi tidak kami patok tarifnya di website karena biayanya bergantung pada tujuan dan volume. Kirim daftar barang lewat WhatsApp untuk penawaran tertulis. Harga final setelah daftar barang atau survei.',
       },
       {
         id: 'durasi',
@@ -577,7 +577,7 @@ export const ROUTE_CONTENT: Record<CorridorId, RouteContent> = {
         id: 'biaya',
         question: 'Berapa biaya pindah dari Semarang ke Solo?',
         answer:
-          'Untuk kos atau kamar sewa, estimasi mulai Rp 1,2 juta. Rumah 1–2 kamar sekitar Rp 2,3–3,1 juta, dan rumah 3 kamar ke atas Rp 3,6–4,8 juta. Harga final setelah daftar barang.',
+          'Untuk kos atau kamar sewa, estimasi mulai Rp 1,5 juta. Rumah 1–2 kamar sekitar Rp 2,6–3,5 juta, dan rumah 3 kamar ke atas Rp 4–5,8 juta. Harga final setelah daftar barang.',
       },
       {
         id: 'durasi',
@@ -651,7 +651,7 @@ export const ROUTE_CONTENT: Record<CorridorId, RouteContent> = {
         },
         {
           title: 'Harga rute Jawa Tengah–DIY',
-          body: 'Mulai Rp 1,2 juta untuk kos, hingga Rp 4,8 juta untuk rumah besar.',
+          body: 'Mulai Rp 1,5 juta untuk kos, hingga Rp 5,8 juta untuk rumah besar.',
         },
       ],
     },
@@ -716,7 +716,7 @@ export const ROUTE_CONTENT: Record<CorridorId, RouteContent> = {
         id: 'biaya',
         question: 'Berapa biaya pindah dari Semarang ke Jogja?',
         answer:
-          'Untuk kos atau kamar sewa, estimasi mulai Rp 1,2 juta. Rumah 1–2 kamar sekitar Rp 2,3–3,1 juta, dan rumah 3 kamar ke atas Rp 3,6–4,8 juta. Harga final setelah daftar barang.',
+          'Untuk kos atau kamar sewa, estimasi mulai Rp 1,5 juta. Rumah 1–2 kamar sekitar Rp 2,6–3,5 juta, dan rumah 3 kamar ke atas Rp 4–5,8 juta. Harga final setelah daftar barang.',
       },
       {
         id: 'durasi',
@@ -855,7 +855,7 @@ export const ROUTE_CONTENT: Record<CorridorId, RouteContent> = {
         id: 'biaya',
         question: 'Berapa biaya pindah dari Semarang ke Malang?',
         answer:
-          'Untuk kos atau kamar sewa, estimasi mulai Rp 2,4 juta. Rumah 1–2 kamar sekitar Rp 4,2–5,5 juta, dan rumah 3 kamar ke atas Rp 6,5–8,2 juta. Harga final setelah daftar barang.',
+          'Rute antar provinsi tidak kami patok tarifnya di website karena biayanya bergantung pada tujuan dan volume. Kirim daftar barang lewat WhatsApp untuk penawaran tertulis. Harga final setelah daftar barang.',
       },
       {
         id: 'durasi',

@@ -60,10 +60,13 @@ export function CostEstimatorSection({ dict }: { dict: Dictionary }) {
 
   const copy = dict.estimator;
   const estimate = calculateEstimate({ property, route, addonPacking, addonFurniture });
+  const band = estimate.kind === 'range' ? estimate : null;
   const propertyCopy = copy.properties[property];
   const routeCopy = copy.routes[route];
-  const priceRange = formatIDRRange(estimate.min, estimate.max);
-  const priceRangeDisplay = formatIDRRangeDisplay(estimate.min, estimate.max);
+  // A quote-only pair shows no figure: the card names the ask instead, and the
+  // WhatsApp payload carries no estimate so the operator quotes from scratch.
+  const priceRangeDisplay = band ? formatIDRRangeDisplay(band.min, band.max) : copy.quoteRange;
+  const priceRange = band ? formatIDRRange(band.min, band.max) : copy.quoteMessage;
 
   const addonsText =
     estimate.addons.length > 0
@@ -376,7 +379,9 @@ export function CostEstimatorSection({ dict }: { dict: Dictionary }) {
                 </div>
 
                 <div className="border-t border-navy-800 pt-3">
-                  <span className="block text-xs text-slate-400">{copy.priceLabel}</span>
+                  <span className="block text-xs text-slate-400">
+                    {band ? copy.priceLabel : copy.quoteLabel}
+                  </span>
                   <p
                     aria-live="polite"
                     className="mt-1 text-xl font-extrabold leading-tight text-emerald-400 tabular-nums sm:text-2xl"
@@ -384,7 +389,7 @@ export function CostEstimatorSection({ dict }: { dict: Dictionary }) {
                     {priceRangeDisplay}
                   </p>
                   <p id="estimasi-catatan" className="mt-2 text-[11px] leading-relaxed text-slate-400">
-                    {copy.note}
+                    {band ? copy.note : copy.quoteNote}
                   </p>
                   <p className="mt-1.5 flex items-center gap-1.5 text-[11px] text-slate-400">
                     <Info aria-hidden="true" className="h-3 w-3 shrink-0" />
@@ -402,7 +407,7 @@ export function CostEstimatorSection({ dict }: { dict: Dictionary }) {
               <div className="space-y-2">
                 <WhatsAppButton
                   sourceSection="cost_estimator_cta"
-                  estimatedValue={estimate.min}
+                  estimatedValue={band?.min ?? 0}
                   message={message}
                   contact={{ name: contactName, phone: contactPhone }}
                   leadContext={{
@@ -410,8 +415,8 @@ export function CostEstimatorSection({ dict }: { dict: Dictionary }) {
                     route: routeCopy.label,
                     destination: destination.trim() || undefined,
                     moveDate: moveDate || undefined,
-                    estimateMin: estimate.min,
-                    estimateMax: estimate.max,
+                    estimateMin: band?.min,
+                    estimateMax: band?.max,
                   }}
                   locale={dict.locale}
                   className="flex w-full items-center justify-center gap-2 rounded-xl bg-emerald-700 px-5 py-4 text-sm font-bold text-white shadow-lg shadow-emerald-500/20 transition-colors hover:bg-emerald-800"

@@ -56,12 +56,17 @@ export interface RouteEstimate {
   max: number;
 }
 
-/** Cheapest room move on this corridor → dearest full-house move on it. */
-export function routeEstimate(id: CorridorId): RouteEstimate {
+/**
+ * Cheapest room move on this corridor → dearest full-house move on it.
+ *
+ * `null` when the corridor's zone has no published band (every `antar_provinsi`
+ * corridor): the page then asks for a quote instead of showing a figure.
+ */
+export function routeEstimate(id: CorridorId): RouteEstimate | null {
   const zone = ROUTE_ZONE[id];
 
-  return {
-    min: PROPERTY_PRICING.kos.baseRanges[zone][0],
-    max: PROPERTY_PRICING.rumah2.baseRanges[zone][1],
-  };
+  const floor = PROPERTY_PRICING.kos.baseRanges[zone];
+  const ceiling = PROPERTY_PRICING.rumah2.baseRanges[zone];
+
+  return floor && ceiling ? { min: floor[0], max: ceiling[1] } : null;
 }

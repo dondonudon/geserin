@@ -40,7 +40,8 @@ import { buildRouteStructuredData, serializeJsonLd } from '@/lib/structured-data
 export function RoutePage({ dict, route }: { dict: Dictionary; route: RouteContent }) {
   const structuredData = buildRouteStructuredData(dict, route);
   const title = dict.routes.items[route.id].title;
-  const summary = routeSummary(dict, route.summaryLead, routeEstimate(route.id));
+  const estimate = routeEstimate(route.id);
+  const summary = routeSummary(dict, route.summaryLead, estimate);
 
   return (
     <>
@@ -62,7 +63,7 @@ export function RoutePage({ dict, route }: { dict: Dictionary; route: RouteConte
             ]}
             hero={route.hero}
             cardLabel={title}
-            estimate={{ ...routeEstimate(route.id), ...route.estimate }}
+            estimate={estimate ? { ...estimate, ...route.estimate } : null}
             waMessage={`Halo *Geserin*, saya ingin konsultasi pindah dari Semarang ke ${route.destination}.`}
             sourceSection={`route_hero_${route.id}`}
           />

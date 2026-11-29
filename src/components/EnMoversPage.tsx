@@ -35,6 +35,9 @@ export function EnMoversPage({ dict }: { dict: Dictionary }) {
   const faq = page.faq.map((entry) => ({ ...entry, answer: fillPriceTokens(entry.answer) }));
   const structuredData = buildEnMoversStructuredData(dict, page, faq);
   const summary = localSummary(dict, page.summaryLead);
+  // In-city floor (room) → in-city ceiling (family home), same cells as the ID page.
+  const floor = PROPERTY_PRICING.kos.baseRanges.dalam_kota;
+  const ceiling = PROPERTY_PRICING.rumah2.baseRanges.dalam_kota;
 
   return (
     <>
@@ -52,12 +55,16 @@ export function EnMoversPage({ dict }: { dict: Dictionary }) {
             crumbs={[{ label: dict.services.breadcrumbHome, href: '/en' }, { label: 'Movers in Semarang' }]}
             hero={page.hero}
             cardLabel="Movers in Semarang"
-            estimate={{
-              min: PROPERTY_PRICING.kos.baseRanges.dalam_kota[0],
-              max: PROPERTY_PRICING.rumah2.baseRanges.dalam_kota[1],
-              label: page.estimate.label,
-              note: page.estimate.note,
-            }}
+            estimate={
+              floor && ceiling
+                ? {
+                    min: floor[0],
+                    max: ceiling[1],
+                    label: page.estimate.label,
+                    note: page.estimate.note,
+                  }
+                : null
+            }
             waMessage="Hello *Geserin*, I would like a quote for moving in Semarang."
             sourceSection="en_hero"
           />

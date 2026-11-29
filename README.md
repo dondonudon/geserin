@@ -92,6 +92,9 @@ src/lib/formatters.ts     IDR + locale-aware date formatting
   three pricing **zones** plus a free-text destination: the zone sets the range,
   the destination is carried into the WhatsApp lead so routes outside the three
   buckets (e.g. Balikpapan) still reach sales with a manual-quote request.
+  A matrix cell may be `null` — that pair is **quoted on request**: the site
+  shows "Hubungi kami" instead of a figure and the estimator asks for a WhatsApp
+  quote. `antar_provinsi` and every `kantor` cell are quote-only today.
 - **Fleet / crew names, labels, route hints** → `src/i18n/*`, keyed by the ids in
   `pricing.ts`. They are translated copy, so they live with the rest of the copy.
 - **Any user-facing copy** → `src/i18n/id.ts` first, then mirror it in

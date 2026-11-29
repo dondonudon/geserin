@@ -40,6 +40,9 @@ export function PricePage({ dict }: { dict: Dictionary }) {
   const faq = page.faq.map((entry) => ({ ...entry, answer: fillPriceTokens(entry.answer) }));
   const structuredData = buildPriceStructuredData(dict, faq);
   const summary = localSummary(dict, page.summaryLead);
+  // Hero band: cheapest published in-city move → dearest one.
+  const heroFloor = PROPERTY_PRICING.kos.baseRanges.dalam_kota;
+  const heroCeiling = PROPERTY_PRICING.rumah2.baseRanges.dalam_kota;
 
   return (
     <>
@@ -57,12 +60,16 @@ export function PricePage({ dict }: { dict: Dictionary }) {
             crumbs={[{ label: dict.services.breadcrumbHome, href: '/' }, { label: 'Harga' }]}
             hero={page.hero}
             cardLabel="Daftar Harga"
-            estimate={{
-              min: PROPERTY_PRICING.kos.baseRanges.dalam_kota[0],
-              max: PROPERTY_PRICING.rumah2.baseRanges.dalam_kota[1],
-              label: 'Kisaran harga dalam kota Semarang',
-              note: 'Dari pindahan kos sampai rumah keluarga penuh. Antar kota memakai tarif zona sendiri — lihat tabel di bawah.',
-            }}
+            estimate={
+              heroFloor && heroCeiling
+                ? {
+                    min: heroFloor[0],
+                    max: heroCeiling[1],
+                    label: 'Kisaran harga dalam kota Semarang',
+                    note: 'Dari pindahan kos sampai rumah keluarga penuh. Antar kota memakai tarif zona sendiri — lihat tabel di bawah.',
+                  }
+                : null
+            }
             waMessage="Halo *Geserin*, saya ingin minta penawaran harga pindah di Semarang."
             sourceSection="price_hero"
           />
@@ -118,10 +125,16 @@ export function PricePage({ dict }: { dict: Dictionary }) {
                           </span>
                         </th>
                         {ZONE_ORDER.map((zone) => {
-                          const [min, max] = PROPERTY_PRICING[property].baseRanges[zone];
+                          const band = PROPERTY_PRICING[property].baseRanges[zone];
                           return (
                             <td key={zone} className="px-5 py-4 font-semibold text-slate-700">
-                              {formatIDRRange(min, max)}
+                              {band ? (
+                                formatIDRRange(band[0], band[1])
+                              ) : (
+                                <span className="block text-xs font-medium text-slate-500">
+                                  {dict.estimator.quoteCell}
+                                </span>
+                              )}
                             </td>
                           );
                         })}

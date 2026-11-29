@@ -39,15 +39,22 @@ export function localSummary(dict: Dictionary, lead: string): string {
   ]);
 }
 
-/** Inter-city corridor page: the band belongs to that one route. */
+/**
+ * Inter-city corridor page: the band belongs to that one route.
+ *
+ * A corridor we do not price publicly (`estimate === null`) gets the quote
+ * sentence instead — the paragraph must never end up with a dangling "mulai".
+ */
 export function routeSummary(
   dict: Dictionary,
   lead: string,
-  estimate: { min: number; max: number },
+  estimate: { min: number; max: number } | null,
 ): string {
-  const prices = dict.summary.routePrices
-    .replace('{min}', formatIDR(estimate.min))
-    .replace('{max}', formatIDR(estimate.max));
+  const prices = estimate
+    ? dict.summary.routePrices
+        .replace('{min}', formatIDR(estimate.min))
+        .replace('{max}', formatIDR(estimate.max))
+    : dict.summary.routeQuote;
 
   return assemble(dict, [lead, prices, dict.summary.coverage.replace('{areas}', serviceAreas(dict))]);
 }

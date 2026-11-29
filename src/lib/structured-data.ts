@@ -183,10 +183,11 @@ function serviceNode({
   name: string;
   serviceType: string;
   description: string;
-  estimate: { min: number; max: number };
+  estimate: { min: number; max: number } | null;
   /** Cities served beyond the Semarang base list, e.g. a route destination. */
   areaServed?: readonly string[];
 }) {
+  const priced = estimate !== null;
   return {
     '@context': 'https://schema.org',
     '@type': 'Service',
@@ -207,18 +208,24 @@ function serviceNode({
       serviceUrl: url,
       servicePhone: `+${site.waNumber}`,
     },
-    offers: {
-      '@type': 'Offer',
-      priceCurrency: 'IDR',
-      availability: 'https://schema.org/InStock',
-      url,
-      priceSpecification: {
-        '@type': 'PriceSpecification',
-        minPrice: estimate.min,
-        maxPrice: estimate.max,
-        priceCurrency: 'IDR',
-      },
-    },
+    // No `offers` for a quote-only page: publishing a number the page does not
+    // show is exactly the drift this shared node exists to prevent.
+    ...(priced
+      ? {
+          offers: {
+            '@type': 'Offer',
+            priceCurrency: 'IDR',
+            availability: 'https://schema.org/InStock',
+            url,
+            priceSpecification: {
+              '@type': 'PriceSpecification',
+              minPrice: estimate.min,
+              maxPrice: estimate.max,
+              priceCurrency: 'IDR',
+            },
+          },
+        }
+      : {}),
   };
 }
 
@@ -329,6 +336,8 @@ export function buildEnMoversStructuredData(
   faq: readonly { question: string; answer: string }[],
 ): unknown[] {
   const url = `${site.url}${EN_MOVERS_PATH}`;
+  const floor = PROPERTY_PRICING.kos.baseRanges.dalam_kota;
+  const ceiling = PROPERTY_PRICING.rumah2.baseRanges.dalam_kota;
 
   return [
     organisationNode(dict),
@@ -338,10 +347,7 @@ export function buildEnMoversStructuredData(
       name: page.hero.h1,
       serviceType: page.estimate.serviceType,
       description: page.meta.description,
-      estimate: {
-        min: PROPERTY_PRICING.kos.baseRanges.dalam_kota[0],
-        max: PROPERTY_PRICING.rumah2.baseRanges.dalam_kota[1],
-      },
+      estimate: floor && ceiling ? { min: floor[0], max: ceiling[1] } : null,
     }),
     breadcrumbNode([
       { name: dict.services.breadcrumbHome, item: `${site.url}/en` },
@@ -355,9 +361,9 @@ export function buildEnMoversStructuredData(
  * Price reference page graph.
  *
  * A price page has no single estimate, so instead of one `Offer` it publishes an
- * `OfferCatalog`: four property types, each with the in-city band the table
- * shows. That is the shape an answer engine reads a price matrix from, and it
- * carries the same numbers the page renders.
+ * `OfferCatalog`: one entry per property type that has a published in-city band.
+ * That is the shape an answer engine reads a price matrix from, and it carries
+ * the same numbers the page renders.
  */
 export function buildPriceStructuredData(
   dict: Dictionary,
@@ -381,22 +387,29 @@ export function buildPriceStructuredData(
     hasOfferCatalog: {
       '@type': 'OfferCatalog',
       name: 'Kisaran harga menurut jenis properti, dalam kota Semarang',
-      itemListElement: PROPERTY_ORDER.map((property) => {
-        const [minPrice, maxPrice] = PROPERTY_PRICING[property].baseRanges.dalam_kota;
+      // Quote-only types (kantor) are left out: an OfferCatalog entry without a
+      // number would either lie or repeat the site's silence to machines.
+      itemListElement: PROPERTY_ORDER.flatMap((property) => {
+        const band = PROPERTY_PRICING[property].baseRanges.dalam_kota;
+        if (!band) return [];
 
-        return {
-          '@type': 'Offer',
-          itemOffered: {
-            '@type': 'Service',
-            name: dict.estimator.properties[property].label,
+        const [minPrice, maxPrice] = band;
+
+        return [
+          {
+            '@type': 'Offer',
+            itemOffered: {
+              '@type': 'Service',
+              name: dict.estimator.properties[property].label,
+            },
+            priceSpecification: {
+              '@type': 'PriceSpecification',
+              minPrice,
+              maxPrice,
+              priceCurrency: 'IDR',
+            },
           },
-          priceSpecification: {
-            '@type': 'PriceSpecification',
-            minPrice,
-            maxPrice,
-            priceCurrency: 'IDR',
-          },
-        };
+        ];
       }),
     },
   };
