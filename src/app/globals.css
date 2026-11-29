@@ -28,8 +28,26 @@
 }
 
 @layer base {
-  html {
+  /*
+   * Smooth scrolling is scoped to in-page anchor navigation on purpose.
+   *
+   * A global `html { scroll-behavior: smooth }` breaks the App Router's scroll
+   * reset: on a client-side navigation Next sets `documentElement.scrollTop = 0`
+   * synchronously, the assignment is handed to the smooth animation instead of
+   * jumping, and the incoming page's layout move then leaves the viewport
+   * hundreds of pixels down the new page — the URL changes, the viewport does
+   * not. `data-scroll-behavior="smooth"` on <html> (see RootDocument) lets Next
+   * neutralise this for hash transitions, but not for the plain reset.
+   *
+   * `:has(:target)` keeps the animation where it earns its keep — clicking a
+   * section anchor on the page you are already on — and leaves every route
+   * change an instant jump to the top.
+   */
+  html:has(:target) {
     scroll-behavior: smooth;
+  }
+
+  html {
     /* Keeps anchor targets clear of the 80px sticky header. */
     scroll-padding-top: 6rem;
     -webkit-text-size-adjust: 100%;
