@@ -104,7 +104,7 @@ export const SERVICE_CONTENT: Record<ServiceId, ServiceContent> = {
       title: 'Pindahan rumah di Semarang tanpa drama tambahan biaya',
       paragraphs: [
         'Pindahan rumah jarang sesederhana memindahkan barang. Ada furnitur yang harus dibongkar, pecah belah yang harus dibungkus satu per satu, dan label ruangan yang menentukan seberapa cepat rumah baru bisa ditinggali. Geserin menangani ketiganya dalam satu alur kerja, bukan tiga vendor terpisah.',
-        'Untuk rumah 1–2 kamar di Banyumanik, Tembalang, atau Pedurungan, satu truk engkel box dengan 3–4 kru biasanya selesai dalam sehari. Rumah 3 kamar ke atas memakai truk CDD box dengan 4–5 kru dan material packing penuh. Estimasi dalam kota Semarang mulai Rp 900 ribu untuk rumah kecil dan Rp 1,55 juta untuk rumah keluarga.',
+        'Untuk rumah 1–2 kamar di Banyumanik, Tembalang, atau Pedurungan, satu truk engkel box dengan 3–4 kru biasanya selesai dalam sehari. Rumah 3 kamar ke atas memakai truk CDD box dengan 4–5 kru dan material packing penuh. Estimasi dalam kota Semarang mulai Rp 1,3 juta untuk rumah kecil dan Rp 1,95 juta untuk rumah keluarga.',
       ],
       highlights: [
         {
@@ -161,7 +161,7 @@ export const SERVICE_CONTENT: Record<ServiceId, ServiceContent> = {
         id: 'biaya',
         question: 'Berapa biaya jasa pindah rumah di Semarang?',
         answer:
-          'Untuk dalam kota Semarang, rumah 1–2 kamar umumnya berada di rentang Rp 900 ribu–Rp 1,3 juta, sedangkan rumah 3 kamar ke atas Rp 1,55–2,1 juta. Angka ini sudah mencakup armada, kru, dan material packing dasar. Harga final dikunci setelah daftar barang atau survei.',
+          'Untuk dalam kota Semarang, rumah 1–2 kamar umumnya berada di rentang Rp 1,3–1,6 juta, sedangkan rumah 3 kamar ke atas Rp 1,95–2,5 juta. Angka ini sudah mencakup armada, kru, dan material packing dasar. Harga final dikunci setelah daftar barang atau survei.',
       },
       {
         id: 'kardus',
@@ -209,7 +209,7 @@ export const SERVICE_CONTENT: Record<ServiceId, ServiceContent> = {
     summaryLead: 'Jasa pindah kantor dan ruko di Semarang yang bisa dijadwalkan di luar jam kerja agar operasional tidak berhenti.',
     faqTitle: 'Pertanyaan seputar relokasi kantor',
     estimate: {
-      label: 'Estimasi dalam kota Semarang',
+      label: 'Penawaran sesuai volume meja & arsip',
       note: 'Dari ruko dan kantor kecil sampai kantor 15–40 meja kerja, termasuk armada, kru, dan material packing dasar.',
     },
     hero: {
@@ -236,7 +236,7 @@ export const SERVICE_CONTENT: Record<ServiceId, ServiceContent> = {
       title: 'Relokasi kantor Semarang yang terukur, bukan serabutan',
       paragraphs: [
         'Kantor bukan rumah yang diperbesar. Ada meja kerja yang saling terhubung kabel, arsip yang urutan raknya harus dipertahankan, dan perangkat IT yang tidak boleh terguncang. Kami menyusun rencana per divisi sebelum hari-H: apa yang dibongkar malam sebelumnya, apa yang dipindah pagi, dan apa yang harus menyala lebih dulu di lokasi baru.',
-        'Untuk ruko atau kantor kecil di Semarang Tengah dan Gajahmungkur, satu truk engkel box dengan 4 kru biasanya cukup. Kantor dengan 15–40 meja kerja memakai CDD box dan tim 5–6 orang, dengan estimasi dalam kota mulai Rp 1,4 juta. Penawaran resmi dan invoice perusahaan tersedia untuk kebutuhan pengadaan Anda.',
+        'Untuk ruko atau kantor kecil di Semarang Tengah dan Gajahmungkur, satu truk engkel box dengan 4 kru biasanya cukup. Kantor dengan 15–40 meja kerja memakai CDD box dan tim 5–6 orang. Biaya pindah kantor kami hitung per volume meja, arsip, dan perangkat — kirim daftar inventaris lewat WhatsApp untuk penawaran tertulis. Penawaran resmi dan invoice perusahaan tersedia untuk kebutuhan pengadaan Anda.',
       ],
       highlights: [
         {
@@ -326,7 +326,7 @@ export const SERVICE_CONTENT: Record<ServiceId, ServiceContent> = {
   kos: {
     id: 'kos',
     meta: {
-      title: 'Jasa Pindah Kos Semarang — Mulai Rp 450 Ribu | Geserin',
+      title: 'Jasa Pindah Kos Semarang — Mulai Rp 650 Ribu | Geserin',
       description:
         'Pindahan kos, studio, dan kamar sewa di Semarang dengan blind van, dua kru, dan kardus gratis. Cocok untuk mahasiswa dan pekerja yang pindah cepat.',
       keywords: [
@@ -351,7 +351,7 @@ export const SERVICE_CONTENT: Record<ServiceId, ServiceContent> = {
         'Pindahan kos biasanya mendadak—kontrak habis, kampus pindah semester, atau dapat kerja di kota lain. Satu blind van, dua kru, dan setengah hari kerja sudah cukup untuk memindahkan seluruh isi kamar Anda.',
       bullets: [
         {
-          title: 'Mulai Rp 450 ribu dalam kota',
+          title: 'Mulai Rp 650 ribu dalam kota',
           body: 'Armada blind van atau pick-up box dipilih sesuai jumlah barang.',
         },
         {
@@ -425,7 +425,7 @@ export const SERVICE_CONTENT: Record<ServiceId, ServiceContent> = {
         id: 'biaya',
         question: 'Berapa biaya pindah kos di Semarang?',
         answer:
-          'Mulai Rp 450 ribu untuk satu trip dalam kota dengan blind van dan dua kru. Jika membawa furnitur besar atau barang lebih dari satu kamar, harga menyesuaikan volume. Simulasi biaya di halaman ini memberi rentang awal.',
+          'Mulai Rp 650 ribu untuk satu trip dalam kota dengan blind van dan dua kru. Jika membawa furnitur besar atau barang lebih dari satu kamar, harga menyesuaikan volume. Simulasi biaya di halaman ini memberi rentang awal.',
       },
       {
         id: 'mendadak',
@@ -449,7 +449,7 @@ export const SERVICE_CONTENT: Record<ServiceId, ServiceContent> = {
         id: 'luar-kota',
         question: 'Bisa pindah kos ke luar kota?',
         answer:
-          'Bisa. Rute Semarang–Solo, Semarang–Jogja, dan Semarang–Jabodetabek termasuk yang sering kami layani, dengan estimasi mulai Rp 1,2 juta untuk Jawa Tengah–DIY.',
+          'Bisa. Rute Semarang–Solo, Semarang–Jogja, dan Semarang–Jabodetabek termasuk yang sering kami layani, dengan estimasi mulai Rp 1,5 juta untuk Jawa Tengah–DIY.',
       },
     ],
     related: ['apartemen', 'rumah', 'murah'],
@@ -500,7 +500,7 @@ export const SERVICE_CONTENT: Record<ServiceId, ServiceContent> = {
       title: 'Pindahan apartemen tanpa benturan aturan gedung',
       paragraphs: [
         'Di apartemen, kendala terbesar sering bukan barang, melainkan akses. Lift penumpang tidak boleh dipakai untuk barang berat, loading dock hanya terbuka pada jam tertentu, dan jaminan koridor kadang diberlakukan. Kami biasa mengurus ini: mengajukan surat izin angkut, memesan lift barang, dan memasang pelindung di jalur yang dilalui.',
-        'Untuk unit studio dan 1BR di kawasan Simpang Lima, Pandanaran, atau Tembalang, satu blind van dan dua kru biasanya cukup. Unit 2–3BR dengan furnitur lengkap memakai engkel box dengan 3–4 kru. Estimasi dalam kota mengikuti skala rumah, mulai Rp 900 ribu untuk unit kecil.',
+        'Untuk unit studio dan 1BR di kawasan Simpang Lima, Pandanaran, atau Tembalang, satu blind van dan dua kru biasanya cukup. Unit 2–3BR dengan furnitur lengkap memakai engkel box dengan 3–4 kru. Estimasi dalam kota mengikuti skala rumah, mulai Rp 1,3 juta untuk unit kecil.',
       ],
       highlights: [
         {
@@ -563,7 +563,7 @@ export const SERVICE_CONTENT: Record<ServiceId, ServiceContent> = {
         id: 'biaya',
         question: 'Berapa biaya pindah apartemen di Semarang?',
         answer:
-          'Unit studio dan 1BR umumnya berada di rentang Rp 900 ribu–Rp 1,3 juta untuk dalam kota, sedangkan unit 2–3BR dengan furnitur lengkap Rp 1,55–2,1 juta. Biaya lift atau deposit gedung, bila ada, dibayarkan terpisah kepada pengelola.',
+          'Unit studio dan 1BR umumnya berada di rentang Rp 1,3–1,6 juta untuk dalam kota, sedangkan unit 2–3BR dengan furnitur lengkap Rp 1,95–2,5 juta. Biaya lift atau deposit gedung, bila ada, dibayarkan terpisah kepada pengelola.',
       },
       {
         id: 'jam-lift',
@@ -592,7 +592,7 @@ export const SERVICE_CONTENT: Record<ServiceId, ServiceContent> = {
     meta: {
       title: 'Jasa Pindah Murah Semarang — Harga Jelas | Geserin',
       description:
-        'Pilihan jasa pindah murah Semarang dengan rincian biaya di awal: angkut standar mulai Rp 450 ribu atau paket terima beres. Tanpa biaya tambahan mendadak.',
+        'Pilihan jasa pindah murah Semarang dengan rincian biaya di awal: angkut standar mulai Rp 650 ribu atau paket terima beres. Tanpa biaya tambahan mendadak.',
       keywords: [
         'jasa pindah murah semarang',
         'jasa pindahan murah semarang',
@@ -615,7 +615,7 @@ export const SERVICE_CONTENT: Record<ServiceId, ServiceContent> = {
         'Murah bukan berarti tanpa perlindungan, dan mahal belum tentu rapi. Kami menurunkan biaya dengan cara yang jujur: memilih armada sesuai volume, tidak menambah kru yang tidak perlu, dan menuliskan seluruh rincian sebelum hari-H.',
       bullets: [
         {
-          title: 'Angkut standar mulai Rp 450 ribu',
+          title: 'Angkut standar mulai Rp 650 ribu',
           body: 'Tanpa packing—Anda mengemas sendiri, kami mengangkut.',
         },
         {
@@ -689,7 +689,7 @@ export const SERVICE_CONTENT: Record<ServiceId, ServiceContent> = {
         id: 'seberapa-murah',
         question: 'Seberapa murah jasa pindah di Semarang?',
         answer:
-          'Untuk angkut standar dalam kota, harga mulai Rp 450 ribu. Paket terima beres dengan material lengkap mulai Rp 900 ribu untuk rumah kecil. Selisih terbesar datang dari material packing dan jumlah kru.',
+          'Untuk angkut standar dalam kota, harga mulai Rp 650 ribu. Paket terima beres dengan material lengkap mulai Rp 1,3 juta untuk rumah kecil. Selisih terbesar datang dari material packing dan jumlah kru.',
       },
       {
         id: 'beda-paket',
@@ -764,7 +764,7 @@ export const SERVICE_CONTENT: Record<ServiceId, ServiceContent> = {
       title: 'Pindahan jauh yang tidak menambah kecemasan',
       paragraphs: [
         'Rute Semarang–Jakarta menempuh lebih dari 400 km, dan Semarang–Surabaya sekitar 300 km. Di perjalanan sepanjang itu, barang yang tidak diikat dengan benar akan bergeser, dan barang yang tidak terlindung akan terkena debu jalan. Kami memuat dengan urutan berat-di-bawah, mengisi celah dengan bantalan, dan mengikat muatan ke titik aman armada.',
-        'Untuk rute Jawa Tengah–DIY seperti Solo, Jogja, dan Magelang, perjalanan umumnya selesai di hari yang sama. Rute antar provinsi biasanya memerlukan satu malam di jalan. Estimasi mulai Rp 1,2 juta untuk kos ke Jateng–DIY, dan mulai Rp 4,2 juta untuk rumah ke luar provinsi.',
+        'Untuk rute Jawa Tengah–DIY seperti Solo, Jogja, dan Magelang, perjalanan umumnya selesai di hari yang sama. Rute antar provinsi biasanya memerlukan satu malam di jalan. Estimasi mulai Rp 1,5 juta untuk kos ke Jateng–DIY. Rute antar provinsi dihitung per tujuan dan volume — minta penawaran tertulis lewat WhatsApp.',
       ],
       highlights: [
         {
@@ -827,7 +827,7 @@ export const SERVICE_CONTENT: Record<ServiceId, ServiceContent> = {
         id: 'jakarta',
         question: 'Berapa biaya pindah dari Semarang ke Jakarta?',
         answer:
-          'Untuk rumah 1–2 kamar, estimasi antar provinsi mulai Rp 4,2 juta. Rumah 3 kamar ke atas mulai Rp 6,5 juta. Angka ini mencakup armada, kru, dan material packing dasar; harga final setelah daftar barang.',
+          'Rute antar provinsi tidak kami patok tarifnya di website karena biayanya bergantung pada tujuan dan volume. Kirim daftar barang lewat WhatsApp untuk penawaran tertulis, sudah termasuk armada, kru, dan material packing dasar; harga final setelah daftar barang.',
       },
       {
         id: 'durasi',

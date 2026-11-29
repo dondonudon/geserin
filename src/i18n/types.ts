@@ -227,6 +227,16 @@ export interface Dictionary {
     protectionLabel: string;
     protectionValue: string;
     priceLabel: string;
+    /** Label swapped in for `priceLabel` when the pair has no published band. */
+    quoteLabel: string;
+    /** Value shown instead of a rupiah range, e.g. "Penawaran sesuai tujuan". */
+    quoteRange: string;
+    /** Explains the silence and sends the visitor to WhatsApp. */
+    quoteNote: string;
+    /** Price-table cell for a quote-only property/zone pair. */
+    quoteCell: string;
+    /** Estimator WhatsApp payload line when no range is published. */
+    quoteMessage: string;
     note: string;
     zoneLabel: string;
     destinationSummaryLabel: string;
@@ -309,6 +319,8 @@ export interface Dictionary {
     localPrices: string;
     /** `{min}` `{max}` — this corridor's bands. */
     routePrices: string;
+    /** Stands in for `routePrices` on a corridor with no published band. */
+    routeQuote: string;
     /** `{areas}` — joined from `site.serviceAreas` in the page language. */
     coverage: string;
   };

@@ -379,6 +379,12 @@ export const id: Dictionary = {
     protectionLabel: 'Proteksi Barang',
     protectionValue: 'Termasuk',
     priceLabel: 'Perkiraan Rentang Biaya',
+    quoteLabel: 'Biaya Menurut Tujuan',
+    quoteRange: 'Penawaran sesuai tujuan',
+    quoteNote:
+      'Rute dan skala properti ini tidak kami patok tarifnya di website. Kirim detail barang lewat WhatsApp — admin membalas dengan penawaran tertulis.',
+    quoteCell: 'Hubungi kami',
+    quoteMessage: 'Belum ada rentang — mohon penawaran',
     note: '*Estimasi awal berdasarkan rata-rata volume. Harga final dikunci setelah konsultasi daftar barang atau survei gratis.',
     zoneLabel: 'Zona',
     destinationSummaryLabel: 'Tujuan',
@@ -555,6 +561,8 @@ export const id: Dictionary = {
       'Pindahan kos mulai {kos}, rumah 1–2 kamar {rumah1}, dan rumah 3 kamar ke atas {rumah2}.',
     routePrices:
       'Untuk rute ini, pindahan kos mulai {min} dan rumah keluarga penuh sampai {max}.',
+    routeQuote:
+      'Untuk rute ini, biaya dihitung menurut tujuan dan volume barang — minta penawaran tertulis lewat WhatsApp.',
     coverage: 'Melayani {areas}. Buka 24 jam, konsultasi dan survei gratis.',
   },
 

@@ -11,7 +11,8 @@ import type { CopyBlock, FaqEntry, HeroBlock, IncludedBlock } from './types';
  * Rule for editing: never type a rupiah figure here. Prices come from
  * `pricing.ts` through the placeholders below (`{kos}`, `{rumah1}`, `{antarKota}`,
  * …) via `fillPriceTokens()`, and the table is generated from the same matrix.
- * If you need a new number, add a token — do not paste an amount.
+ * If you need a new number, add a token — do not paste an amount. Cells with no
+ * published band are "Hubungi kami": write those sentences without any figure.
  */
 
 export interface PricePageContent {
@@ -76,7 +77,7 @@ export const PRICE_PAGE: PricePageContent = {
     title: 'Daftar harga pindah per jenis properti',
     description:
       'Tarif dasar menurut jenis properti dan zona jarak. Angka ini yang kami kutip saat survei; tambahan hanya untuk full packing dan bongkar pasang furnitur.',
-    note: 'Harga berlaku 2026. Penyimpangan dari rentang ini hanya terjadi pada akses khusus — lantai tinggi tanpa lift, gang yang hanya bisa dilewati oper angkut, atau barang bernilai khusus yang perlu penanganan sendiri.',
+    note: 'Harga berlaku 2026. Sel yang bertuliskan "Hubungi kami" dihitung per tujuan dan volume, jadi tidak kami patok tarifnya di website. Penyimpangan dari rentang ini hanya terjadi pada akses khusus — lantai tinggi tanpa lift, gang yang hanya bisa dilewati oper angkut, atau barang bernilai khusus yang perlu penanganan sendiri.',
   },
   factors: {
     title: 'Apa yang membuat harga naik atau turun',
@@ -155,7 +156,7 @@ export const PRICE_PAGE: PricePageContent = {
       id: 'antar-kota',
       question: 'Berapa harga pindah antar kota dari Semarang?',
       answer:
-        'Rute Jawa Tengah–DIY seperti Solo dan Jogja mulai {antarKota}, sedangkan rute antar provinsi seperti Jakarta, Bandung, Surabaya, dan Malang mulai {antarProvinsi}. Semuanya untuk satu kamar; rumah keluarga penuh dihitung menurut volume.',
+        'Rute Jawa Tengah–DIY seperti Solo dan Jogja mulai {antarKota}. Rute antar provinsi seperti Jakarta, Bandung, Surabaya, dan Malang tidak kami patok tarifnya di website — kirim daftar barang lewat WhatsApp untuk penawaran tertulis. Semuanya untuk satu kamar; rumah keluarga penuh dihitung menurut volume.',
     },
     {
       id: 'tidak-termasuk',

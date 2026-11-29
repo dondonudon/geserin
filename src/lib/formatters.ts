@@ -9,19 +9,19 @@ const idrFormatter = new Intl.NumberFormat('id-ID', {
   maximumFractionDigits: 0,
 });
 
-/** `Rp 1.250.000` */
+/** `Rp 1.300.000` */
 export function formatIDR(value: number): string {
   return idrFormatter.format(value).replace(/\u00A0/g, ' ');
 }
 
-/** `Rp 1.250.000 – Rp 1.750.000` */
+/** `Rp 1.300.000 – Rp 1.600.000` */
 export function formatIDRRange(min: number, max: number): string {
   return `${formatIDR(min)} – ${formatIDR(max)}`;
 }
 
 /**
  * Same range for visual output. Non-breaking spaces keep each amount intact so
- * narrow cards wrap between the amounts, never inside `Rp 1.250.000`.
+ * narrow cards wrap between the amounts, never inside `Rp 1.300.000`.
  */
 export function formatIDRRangeDisplay(min: number, max: number): string {
   return `${formatIDR(min).replaceAll(' ', '\u00A0')} – ${formatIDR(max).replaceAll(' ', '\u00A0')}`;

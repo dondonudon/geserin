@@ -58,13 +58,19 @@ const ESTIMATE_BOUNDS: Record<ServiceId, { min: PriceBound; max: PriceBound }> =
   'antar-kota': { min: ['kos', 'jateng_diy'], max: ['kantor', 'antar_provinsi'] },
 };
 
-export function serviceEstimate(id: ServiceId): ServiceEstimate {
+/**
+ * The page's band, or `null` when either end of it is quoted on request.
+ *
+ * A half-band ("from X, ceiling on request") is not a thing the hero can
+ * render, so both ends must be published for a number to appear at all.
+ */
+export function serviceEstimate(id: ServiceId): ServiceEstimate | null {
   const bounds = ESTIMATE_BOUNDS[id];
   const [minProperty, minRoute] = bounds.min;
   const [maxProperty, maxRoute] = bounds.max;
 
-  return {
-    min: PROPERTY_PRICING[minProperty].baseRanges[minRoute][0],
-    max: PROPERTY_PRICING[maxProperty].baseRanges[maxRoute][1],
-  };
+  const floor = PROPERTY_PRICING[minProperty].baseRanges[minRoute];
+  const ceiling = PROPERTY_PRICING[maxProperty].baseRanges[maxRoute];
+
+  return floor && ceiling ? { min: floor[0], max: ceiling[1] } : null;
 }

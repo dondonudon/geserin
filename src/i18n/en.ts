@@ -380,6 +380,12 @@ export const en: Dictionary = {
     protectionLabel: 'Item Protection',
     protectionValue: 'Included',
     priceLabel: 'Estimated Cost Range',
+    quoteLabel: 'Cost by Destination',
+    quoteRange: 'Quoted per destination',
+    quoteNote:
+      'We do not publish a rate for this route and property size. Send your item list on WhatsApp — our team replies with a written quote.',
+    quoteCell: 'On request',
+    quoteMessage: 'No published range — quote requested',
     note: '*A starting estimate based on average volume. The final price is locked after an item list review or a free survey.',
     zoneLabel: 'Zone',
     destinationSummaryLabel: 'Destination',
@@ -556,6 +562,8 @@ export const en: Dictionary = {
       'A room move starts at {kos}, a one-to-two bedroom home at {rumah1}, and a three-bedroom home at {rumah2}.',
     routePrices:
       'On this route a room move starts at {min} and a full family home reaches {max}.',
+    routeQuote:
+      'On this route the cost depends on destination and volume — ask for a written quote on WhatsApp.',
     coverage: 'Serving {areas}. Open 24 hours, free consultation and survey.',
   },
 

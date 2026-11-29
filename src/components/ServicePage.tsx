@@ -44,6 +44,7 @@ export function ServicePage({ dict, service }: { dict: Dictionary; service: Serv
   const structuredData = buildServiceStructuredData(dict, service);
   const title = dict.services.items[service.id].title;
   const summary = localSummary(dict, service.summaryLead);
+  const estimate = serviceEstimate(service.id);
 
   return (
     <>
@@ -61,7 +62,7 @@ export function ServicePage({ dict, service }: { dict: Dictionary; service: Serv
             crumbs={[{ label: dict.services.breadcrumbHome, href: '/' }, { label: title }]}
             hero={service.hero}
             cardLabel={title}
-            estimate={{ ...serviceEstimate(service.id), ...service.estimate }}
+            estimate={estimate ? { ...estimate, ...service.estimate } : null}
             waMessage={`Halo *Geserin*, saya ingin konsultasi ${service.serviceType.toLowerCase()} di Semarang.`}
             sourceSection={`service_hero_${service.id}`}
           />

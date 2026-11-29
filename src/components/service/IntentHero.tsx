@@ -32,16 +32,23 @@ interface IntentHeroProps {
   /** Small label above the proof list — the page's own title. */
   cardLabel: string;
   /**
-   * Price band shown under the CTAs. Optional: a page about the company itself
-   * has no single band to quote, and inventing one to fill the slot would be
-   * worse than showing nothing.
+   * Price band shown under the CTAs.
+   *
+   * - a value → the band card;
+   * - `null` → this page has no public band, so the same slot asks for a quote
+   *   using `dict.estimator.quote*` instead;
+   * - omitted → no card at all (pages that sell company, not a route).
+   *
+   * Half-bands are not a thing: a page either has both ends or neither.
    */
-  estimate?: {
-    min: number;
-    max: number;
-    label: string;
-    note: string;
-  };
+  estimate?:
+    | {
+        min: number;
+        max: number;
+        label: string;
+        note: string;
+      }
+    | null;
   waMessage: string;
   /** Analytics source, e.g. `service_hero_rumah` or `route_hero_jakarta`. */
   sourceSection: string;
@@ -64,6 +71,22 @@ export function IntentHero({
   primaryAction,
 }: IntentHeroProps) {
   const primary = primaryAction ?? { href: '#simulasi', label: dict.cta.calculate };
+
+  // One card, three states: a published band, a quote request, or nothing.
+  const priceCard =
+    estimate === null
+      ? {
+          label: dict.estimator.quoteLabel,
+          value: dict.estimator.quoteRange,
+          note: dict.estimator.quoteNote,
+        }
+      : estimate
+        ? {
+            label: estimate.label,
+            value: formatIDRRangeDisplay(estimate.min, estimate.max),
+            note: estimate.note,
+          }
+        : null;
 
   return (
     <section
@@ -141,17 +164,15 @@ export function IntentHero({
               </WhatsAppButton>
             </div>
 
-            {estimate ? (
+            {priceCard ? (
               <div className="flex items-start gap-2.5 rounded-xl border border-emerald-200/70 bg-emerald-50/60 p-4">
                 <Wallet aria-hidden="true" className="mt-0.5 h-5 w-5 shrink-0 text-emerald-700" />
                 <div>
                   <p className="text-xs font-bold uppercase tracking-wider text-emerald-700">
-                    {estimate.label}
+                    {priceCard.label}
                   </p>
-                  <p className="mt-0.5 text-lg font-extrabold text-navy-900">
-                    {formatIDRRangeDisplay(estimate.min, estimate.max)}
-                  </p>
-                  <p className="mt-1 text-xs leading-relaxed text-slate-600">{estimate.note}</p>
+                  <p className="mt-0.5 text-lg font-extrabold text-navy-900">{priceCard.value}</p>
+                  <p className="mt-1 text-xs leading-relaxed text-slate-600">{priceCard.note}</p>
                 </div>
               </div>
             ) : null}
