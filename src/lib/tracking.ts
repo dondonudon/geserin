@@ -120,6 +120,22 @@ function isBrowser(): boolean {
 export function initAttribution(): void {
   if (!isBrowser()) return;
 
+  /*
+   * Read the GA4 session id before the visitor can convert.
+   *
+   * gtag.js loads after hydration, so the mount-time read usually finds a stub.
+   * The pointer-down listener catches the case that matters: by the time a thumb
+   * lands on a CTA, gtag is there, and the read is cached for the click handler
+   * that follows in the same gesture. Capture phase, once, passive — it cannot
+   * delay the tap it is listening to.
+   */
+  primeGaSessionId();
+  window.addEventListener('pointerdown', () => primeGaSessionId(), {
+    once: true,
+    capture: true,
+    passive: true,
+  });
+
   try {
     const params = new URLSearchParams(window.location.search);
     const captured: Attribution = {};
@@ -244,6 +260,53 @@ function getGaClientId(): string {
 }
 
 /**
+ * GA4 session id, cached for the life of the page.
+ *
+ * The Measurement Protocol attaches an event to a *client* by `client_id`, but a
+ * session only by `session_id`. Without it, `generate_lead` lands in GA4's
+ * "Unassigned" channel: the conversion counts, yet no campaign, landing page or
+ * query owns it — which is exactly the question a paid-traffic report has to
+ * answer. Ads still credits the click through the gclid, so the money is right
+ * and the funnel is not.
+ *
+ * `gtag('get', …)` invokes its callback synchronously once gtag.js has loaded
+ * and never at all before that, so this is read opportunistically: primed during
+ * init and on the first pointer down (both reliably after the script), and
+ * simply absent from the payload if neither has happened yet. A missing session
+ * id must never delay or block the lead fetch — the 300 ms WhatsApp hand-off is
+ * the constraint this whole file is built around.
+ */
+let cachedSessionId: string | null = null;
+
+function normalizeSessionId(value: unknown): string | null {
+  if (typeof value === 'number' && Number.isFinite(value)) return String(Math.trunc(value));
+  if (typeof value === 'string' && /^\d{1,20}$/.test(value)) return value;
+  return null;
+}
+
+function primeGaSessionId(): void {
+  if (!isBrowser()) return;
+  if (cachedSessionId) return;
+  if (!analytics.gaMeasurementId) return;
+  if (typeof window.gtag !== 'function') return;
+
+  try {
+    window.gtag('get', analytics.gaMeasurementId, 'session_id', (value: unknown) => {
+      const id = normalizeSessionId(value);
+      if (id) cachedSessionId = id;
+    });
+  } catch {
+    // gtag can be a stub before gtag.js loads; nothing to do.
+  }
+}
+
+/** Session id if it is already known. Never waits for it. */
+function getGaSessionId(): string | null {
+  primeGaSessionId();
+  return cachedSessionId;
+}
+
+/**
  * Records the lead server-side.
  *
  * `gtag('event', 'generate_lead', …)` never reaches Google on this site: gtag
@@ -264,6 +327,7 @@ function sendServerLeadEvent(sourceSection: string, estimatedValue: number): voi
       headers: { 'content-type': 'text/plain;charset=UTF-8' },
       body: JSON.stringify({
         clientId: getGaClientId(),
+        sessionId: getGaSessionId(),
         eventLabel: sourceSection,
         value: estimatedValue,
         aiSource: getAttribution().ai_source ?? null,

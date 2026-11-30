@@ -16,6 +16,9 @@ import { analytics, site } from '@/config/site';
  *
  * `client_id` is read from the `_ga` cookie on the client so the lead is
  * attributed to the same visitor as the page views already collected.
+ * `session_id` is read the same way, via `gtag('get', …)`: without it the event
+ * is attached to the client but to no session, which lands every lead in GA4's
+ * "Unassigned" channel and makes the paid funnel unreadable above the click.
  *
  * The measurement ID is public — it is in every page's HTML. The `api_secret` is
  * not, and must stay server-side: never prefix it with NEXT_PUBLIC_.
@@ -27,6 +30,7 @@ const MP_ENDPOINT = 'https://www.google-analytics.com/mp/collect';
 
 interface LeadEventBody {
   clientId?: unknown;
+  sessionId?: unknown;
   eventLabel?: unknown;
   value?: unknown;
   aiSource?: unknown;
@@ -35,6 +39,17 @@ interface LeadEventBody {
 /** GA4 requires a numeric client id of the form `1234567890.1699999999`. */
 function readClientId(value: unknown): string | null {
   return typeof value === 'string' && /^\d{1,20}\.\d{1,20}$/.test(value) ? value : null;
+}
+
+/**
+ * GA4 session id — a plain integer, as delivered by `gtag('get', …, 'session_id')`.
+ *
+ * Optional: a visitor can convert before gtag.js has loaded, and a lead without a
+ * session is still a lead. Sending a malformed value is worse than sending none,
+ * because MP would then attach the event to a session that does not exist.
+ */
+function readSessionId(value: unknown): string | null {
+  return typeof value === 'string' && /^\d{1,20}$/.test(value) ? value : null;
 }
 
 export async function POST(request: Request) {
@@ -70,6 +85,8 @@ export async function POST(request: Request) {
   const clientId = readClientId(body.clientId);
   if (!clientId) return new NextResponse(null, { status: 204 });
 
+  const sessionId = readSessionId(body.sessionId);
+
   const eventLabel =
     typeof body.eventLabel === 'string' && body.eventLabel ? body.eventLabel.slice(0, 64) : 'unknown';
   const value =
@@ -86,6 +103,7 @@ export async function POST(request: Request) {
           event_category: 'WhatsApp_Lead',
           event_label: eventLabel,
           ...(aiSource ? { ai_source: aiSource } : {}),
+          ...(sessionId ? { session_id: sessionId } : {}),
           value,
           currency: 'IDR',
           // Required for Measurement Protocol events to appear in reports rather
