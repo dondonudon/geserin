@@ -29,6 +29,13 @@ import { mapsAddressLine } from '@/lib/maps';
 export function Footer({ dict }: { dict: Dictionary }) {
   const year = new Date().getFullYear();
   const copy = dict.footer;
+  /**
+   * Legal-entity attribution for the bottom bar. The sentence comes from the
+   * dictionary, but `{legalName}` is filled from config: the invoice, the About
+   * page and the JSON-LD node must all show the same string, and a hand-typed
+   * variant here would split the entity.
+   */
+  const operatedBy = copy.operatedBy.replace('{legalName}', company.legalName);
   const waAria = dict.a11y.waChatAria.replace('{number}', site.waDisplay);
   /**
    * English pages get an English directory. Every link in the Indonesian
@@ -208,6 +215,8 @@ export function Footer({ dict }: { dict: Dictionary }) {
         <div className="flex flex-col items-center justify-between gap-3 pt-6 text-xs text-slate-500 sm:flex-row">
           <p className="flex flex-wrap items-center gap-x-2 gap-y-1">
             <span>{copy.copyright.replace('{year}', String(year))}</span>
+            <span aria-hidden="true" className="text-navy-600">·</span>
+            <span>{operatedBy}</span>
             {/* The About page is Indonesian-only, so it is not offered here. */}
             {isEnglish ? null : (
               <>
