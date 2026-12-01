@@ -335,6 +335,11 @@ export interface Dictionary {
     hours: string;
     /** `{year}` is replaced with the current year. */
     copyright: string;
+    /**
+     * Legal-entity attribution for the bottom bar. `{legalName}` is substituted
+     * from `config/company` so the footer can never drift from the invoice.
+     */
+    operatedBy: string;
     bottomLine: string;
   };
 

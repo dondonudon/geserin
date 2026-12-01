@@ -576,6 +576,7 @@ export const en: Dictionary = {
     mapsLabel: 'View on Google Maps',
     hours: 'Open 24 hours, every day',
     copyright: '© {year} Geserin (geserin.com). All rights reserved.',
+    operatedBy: 'Operated by {legalName}',
     bottomLine: 'Professional Moving & Packing • Semarang • Central Java • Inter-City',
   },
 

@@ -575,6 +575,7 @@ export const id: Dictionary = {
     mapsLabel: 'Lihat profil Google Maps',
     hours: 'Buka 24 Jam Setiap Hari',
     copyright: '© {year} Geserin (geserin.com). Hak Cipta Dilindungi.',
+    operatedBy: 'Dijalankan oleh {legalName}',
     bottomLine: 'Jasa Pindahan & Packing Profesional Semarang • Jawa Tengah • Antar-Kota',
   },
 
