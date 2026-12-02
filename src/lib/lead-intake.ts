@@ -95,7 +95,7 @@ export function getLeadSessionId(): string | null {
 export function buildLeadPayload(
   snapshot: LeadSnapshot,
   attribution: LeadAttribution,
-  extras: { sessionId?: string | null; pageUrl?: string | null } = {},
+  extras: { sessionId?: string | null; pageUrl?: string | null; clickRef?: string | null } = {},
 ): Record<string, unknown> {
   const payload: Record<string, unknown> = {
     name: snapshot.name.trim(),
@@ -110,6 +110,7 @@ export function buildLeadPayload(
     locale: snapshot.locale,
     sessionId: extras.sessionId ?? null,
     pageUrl: extras.pageUrl ?? null,
+    clickRef: extras.clickRef ?? null,
     utm: attribution,
   };
 
@@ -128,6 +129,7 @@ export function buildLeadPayload(
 export function sendLeadToDashboard(
   snapshot: LeadSnapshot,
   attribution: LeadAttribution,
+  extras: { clickRef?: string | null } = {},
 ): void {
   if (typeof window === 'undefined') return;
 
@@ -135,6 +137,7 @@ export function sendLeadToDashboard(
     const payload = buildLeadPayload(snapshot, attribution, {
       sessionId: getLeadSessionId(),
       pageUrl: window.location.href,
+      clickRef: extras.clickRef ?? null,
     });
 
     void fetch(`${site.dashboardUrl}/api/leads/intake`, {
