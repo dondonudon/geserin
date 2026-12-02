@@ -27,6 +27,14 @@ const TRACKING_KEYS = [
   'utm_term',
   'gclid',
   'fbclid',
+  // Google's auto-tagging companions. They identify the campaign behind a click
+  // that gclid alone does not name, and they are what the click-ref record keeps
+  // so an operator can resolve a chat back to the campaign. The dashboard drops
+  // keys it does not know when building the lead blob, so this is additive.
+  'gad_campaignid',
+  'gad_source',
+  'gbraid',
+  'wbraid',
 ] as const;
 
 type TrackingKey = (typeof TRACKING_KEYS)[number];
@@ -170,6 +178,16 @@ export function initAttribution(): void {
     // sessionStorage can be blocked (private mode, cookie banners). Attribution
     // is a nice-to-have; never let it break the page.
   }
+
+  /*
+   * Store the click behind this session while the visitor is still on the page.
+   *
+   * Printing a token in a message is only safe if the row it points at already
+   * exists, so this happens on arrival rather than at the CTA: if the CTA-time
+   * request is lost, the customer still carries a resolvable code. A session with
+   * no paid signal is skipped — organic traffic needs no token.
+   */
+  recordClickRef(getAttribution());
 }
 
 export function getAttribution(): Attribution {
@@ -187,7 +205,8 @@ export function getAttribution(): Attribution {
 
 /**
  * Produces the short tag appended to every WhatsApp message:
- * `[Ref: GADS | search-brand]`, `[Ref: META | ig-retarget]`, `[Ref: ORGANIC]`.
+ * `[Ref: G-8FQ2XK9]` for a paid click, `[Ref: META | ig-retarget]`,
+ * `[Ref: ORGANIC]`.
  */
 export function getAttributionTag(): string {
   const data = getAttribution();
@@ -195,6 +214,10 @@ export function getAttributionTag(): string {
   const campaign = data.utm_campaign ? ` | ${data.utm_campaign}` : '';
 
   if (data.gclid || source.includes('google')) {
+    // The token is the resolvable form; `GADS | campaign` remains the fallback
+    // for a session whose token could not be created (storage blocked).
+    const clickRef = readClickRef();
+    if (clickRef) return `[Ref: ${clickRef.token}]`;
     return `[Ref: GADS${campaign}]`;
   }
 
@@ -306,6 +329,180 @@ function getGaSessionId(): string | null {
   return cachedSessionId;
 }
 
+/* ------------------------------------------------------------------------- */
+/* Click ref                                                                  */
+/* ------------------------------------------------------------------------- */
+
+/**
+ * The short token printed in every paid WhatsApp message.
+ *
+ * `[Ref: GADS]` says "an ad", which is all the operator can act on today: the
+ * campaign, the ad group and the landing page are gone the moment the visitor
+ * leaves the page, so a lead typed in from WhatsApp can never be joined to the
+ * click that produced it. This token is that join: seven characters from an
+ * unambiguous alphabet, stored against the click by the dashboard
+ * (`click_refs`), short enough to survive a customer editing the message.
+ *
+ * Created on arrival, printed on the CTA, and re-sent with the phone number when
+ * the estimator captured one — so a deleted token can still be recovered by
+ * number. Fire-and-forget in every case: attribution must never delay the
+ * WhatsApp hand-off.
+ */
+const CLICK_REF_KEY = 'geserin_click_ref';
+const CLICK_REF_ALPHABET = '23456789ABCDEFGHJKMNPQRSTVWXYZ';
+const CLICK_REF_LENGTH = 7;
+
+interface ClickRefContext {
+  /** Canonical form, e.g. `G-8FQ2XK9`. */
+  token: string;
+  /** True once a touch has been posted for this token. */
+  sent: boolean;
+}
+
+function readClickRef(): ClickRefContext | null {
+  try {
+    const raw = window.sessionStorage.getItem(CLICK_REF_KEY);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw) as Partial<ClickRefContext>;
+    if (typeof parsed.token !== 'string' || !/^G-[0-9A-HJKMNP-TV-Z]{7}$/.test(parsed.token)) {
+      return null;
+    }
+    return { token: parsed.token, sent: parsed.sent === true };
+  } catch {
+    return null;
+  }
+}
+
+/** The token this session printed, if any. Used to claim the click from the lead. */
+export function getClickRefToken(): string | null {
+  return readClickRef()?.token ?? null;
+}
+
+function writeClickRef(context: ClickRefContext): void {
+  try {
+    window.sessionStorage.setItem(CLICK_REF_KEY, JSON.stringify(context));
+  } catch {
+    // Storage blocked: the tag falls back to `[Ref: GADS]` and nothing breaks.
+  }
+}
+
+function randomClickRefToken(): string {
+  const bytes = new Uint8Array(CLICK_REF_LENGTH);
+  crypto.getRandomValues(bytes);
+  let body = '';
+  for (const byte of bytes) body += CLICK_REF_ALPHABET[byte % CLICK_REF_ALPHABET.length];
+  return `G-${body}`;
+}
+
+/**
+ * True when the session arrived from a click we can identify.
+ *
+ * `gbraid` / `wbraid` are the iOS and privacy-preserving equivalents of gclid;
+ * requiring one of the four keeps the click table from filling with organic
+ * visits, where "no lead yet" is expected rather than interesting.
+ */
+function isPaidSession(attribution: Attribution): boolean {
+  return Boolean(
+    attribution.gclid ||
+      attribution.gbraid ||
+      attribution.wbraid ||
+      attribution.gad_campaignid,
+  );
+}
+
+function ensureClickRef(attribution: Attribution): ClickRefContext | null {
+  if (!isBrowser() || !site.dashboardUrl) return null;
+
+  const existing = readClickRef();
+  if (existing) return existing;
+  if (!isPaidSession(attribution)) return null;
+
+  const created: ClickRefContext = { token: randomClickRefToken(), sent: false };
+  writeClickRef(created);
+  return created;
+}
+
+/** POST the click to the dashboard. Never awaited, never allowed to throw. */
+function sendClickRefTouch(
+  attribution: Attribution,
+  context: ClickRefContext,
+  extra: { phone?: string; sourceSection?: string } = {},
+): void {
+  if (!site.dashboardUrl) return;
+
+  try {
+    void fetch(`${site.dashboardUrl}/api/leads/touch`, {
+      method: 'POST',
+      keepalive: true,
+      headers: { 'content-type': 'text/plain;charset=UTF-8' },
+      body: JSON.stringify({
+        token: context.token,
+        gclid: attribution.gclid,
+        gbraid: attribution.gbraid,
+        wbraid: attribution.wbraid,
+        gadCampaignId: attribution.gad_campaignid,
+        gadSource: attribution.gad_source,
+        utmSource: attribution.utm_source,
+        utmMedium: attribution.utm_medium,
+        utmCampaign: attribution.utm_campaign,
+        utmContent: attribution.utm_content,
+        utmTerm: attribution.utm_term,
+        landingPage: window.location.href,
+        sessionId: getGaSessionId(),
+        clientId: getGaClientId(),
+        phone: extra.phone,
+        sourceSection: extra.sourceSection,
+      }),
+    }).catch(() => {
+      // A lost touch costs the join, never the lead.
+    });
+  } catch {
+    // JSON.stringify / fetch can throw on exotic browsers — ignore.
+  }
+}
+
+/**
+ * Record the click for this session, once on arrival and again on the CTA.
+ *
+ * The second call carries the phone number and the CTA that was pressed, and
+ * upserts the same row, so it enriches rather than replaces.
+ */
+export function recordClickRef(
+  attribution: Attribution = getAttribution(),
+  sourceSection?: string,
+  phone?: string,
+): void {
+  if (!isBrowser()) return;
+
+  const context = ensureClickRef(attribution);
+  if (!context) return;
+
+  // Once per page load is enough for the arrival record; the CTA call always
+  // goes out because it carries the phone number and the section that fired.
+  const isConversion = Boolean(sourceSection || phone);
+  if (context.sent && !isConversion) return;
+
+  sendClickRefTouch(attribution, context, { phone, sourceSection });
+  if (!context.sent) writeClickRef({ ...context, sent: true });
+}
+
+/**
+ * Attach the tag to the first line of the message instead of after a blank line
+ * at the end. Customers delete the trailing block; the opening line reads like a
+ * greeting reference and survives the edit more often.
+ *
+ * Pure, so the placement can be tested without a browser.
+ */
+export function withRefTag(message: string, tag: string): string {
+  const [first, ...rest] = message.split('\n');
+
+  if (!first || !first.trim()) {
+    return rest.length > 0 ? [tag, ...rest].join('\n') : `${message}\n\n${tag}`;
+  }
+
+  return [`${first.trimEnd()} ${tag}`, ...rest].join('\n');
+}
+
 /**
  * Records the lead server-side.
  *
@@ -382,6 +579,7 @@ function persistLead({
       locale: locale ?? 'id',
     },
     getAttribution(),
+    { clickRef: getClickRefToken() },
   );
 }
 
@@ -400,7 +598,11 @@ export function handleWhatsAppConversion({
   if (!isBrowser() || isRedirecting) return;
   isRedirecting = true;
 
-  const finalMessage = `${message}\n\n${getAttributionTag()}`;
+  // The click record is enriched with the phone number before the hand-off: when
+  // the customer strips the tag, "which click was this?" is answerable by number.
+  recordClickRef(getAttribution(), sourceSection, contact?.phone);
+
+  const finalMessage = withRefTag(message, getAttributionTag());
   const whatsappUrl = buildWhatsAppUrl(finalMessage);
 
   // 0. Persist the lead while we still control the JS thread. `keepalive` lets
