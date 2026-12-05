@@ -21,9 +21,10 @@ export const ROUTE_SLUG: Record<CorridorId, string> = {
   solo: 'jasa-pindah-semarang-solo',
   jogja: 'jasa-pindah-semarang-jogja',
   malang: 'jasa-pindah-semarang-malang',
+  bali: 'jasa-pindah-semarang-bali',
 };
 
-/** Canonical listing order — roughly west to east along the island. */
+/** Canonical listing order — west to east, then Bali across the strait. */
 export const ROUTE_ORDER: readonly CorridorId[] = [
   'jakarta',
   'bandung',
@@ -31,6 +32,7 @@ export const ROUTE_ORDER: readonly CorridorId[] = [
   'jogja',
   'surabaya',
   'malang',
+  'bali',
 ];
 
 export function routePath(id: CorridorId): string {
@@ -49,6 +51,7 @@ const ROUTE_ZONE: Record<CorridorId, RouteType> = {
   malang: 'antar_provinsi',
   solo: 'jateng_diy',
   jogja: 'jateng_diy',
+  bali: 'antar_provinsi',
 };
 
 export interface RouteEstimate {

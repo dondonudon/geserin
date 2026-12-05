@@ -14,10 +14,10 @@ interface RouteLinksProps {
 
 /**
  * Inter-city link grid. Used twice:
- * - the `/jasa-pindah-antar-kota` hub, linking to all six corridors (this is
+ * - the `/jasa-pindah-antar-kota` hub, linking to all seven corridors (this is
  *   what makes the routes reachable by a crawler at all);
  * - each route page, linking to three siblings so the routes form a mesh
- *   instead of six orphan leaves.
+ *   instead of seven orphan leaves.
  */
 export function RouteLinks({
   dict,

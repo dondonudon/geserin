@@ -884,4 +884,151 @@ export const ROUTE_CONTENT: Record<CorridorId, RouteContent> = {
     ],
     related: ['surabaya', 'jakarta', 'bandung'],
   },
+
+  bali: {
+    id: 'bali',
+    meta: {
+      title: 'Jasa Pindah Semarang–Bali — Box Tertutup | Geserin',
+      description:
+        'Pindahan Semarang ke Bali dengan box tertutup, muatan diikat, dan ferry Ketapang–Gilimanuk. Rumah, kos, dan kantor. Harga per rute di awal.',
+      keywords: [
+        'jasa pindahan bali',
+        'jasa pindah semarang bali',
+        'pindahan semarang ke bali',
+        'jasa pindah antar kota semarang bali',
+        'biaya pindah semarang bali',
+        'ekspedisi pindahan semarang bali',
+      ],
+    },
+    serviceType: 'Jasa Pindah Semarang–Bali',
+    destination: 'Bali',
+    summaryLead:
+      'Pindah dari Semarang ke Bali ±700 km lewat Trans Jawa dan ferry Ketapang–Gilimanuk, dengan armada box tertutup dan kru yang sama memuat dan menurunkan barang.',
+    faqTitle: 'Pertanyaan seputar pindah Semarang–Bali',
+    estimate: {
+      label: 'Estimasi rute Semarang–Bali',
+      note: 'Dihitung per tujuan dan volume, termasuk penyeberangan ferry. Minta penawaran tertulis lewat WhatsApp.',
+    },
+    facts: [
+      { label: 'Jarak', value: '±700 km' },
+      { label: 'Waktu tempuh', value: '16–20 jam termasuk ferry' },
+      { label: 'Jalur', value: 'Trans Jawa–Banyuwangi–Gilimanuk' },
+      { label: 'Armada', value: 'Blind van sampai CDD box' },
+    ],
+    hero: {
+      eyebrow: 'Rute ±700 km · Ferry Ketapang–Gilimanuk',
+      h1: 'Jasa Pindah Semarang ke Bali, Aman Sampai Tujuan',
+      lead:
+        'Sekitar 700 km, satu penyeberangan ferry, dan 16–20 jam perjalanan memisahkan rumah lama Anda dari Bali. Barang melewati Trans Jawa dan Selat Bali dalam armada box tertutup, diikat ke rangka, dan diturunkan oleh kru yang sama yang memuatnya di Semarang.',
+      bullets: [
+        {
+          title: 'Box tertutup, bukan terbuka',
+          body: 'Debu, hujan, dan angin laut selama penyeberangan tidak menyentuh barang Anda.',
+        },
+        {
+          title: 'Ferry tanpa bongkar muat',
+          body: 'Armada naik ke ferry dengan barang tetap di dalam box; tidak ada serah-terima di pelabuhan.',
+        },
+        {
+          title: 'Satu kru dari muat sampai tata',
+          body: 'Kru yang sama menurunkan dan menyusun barang di Denpasar, Badung, atau Gianyar.',
+        },
+      ],
+    },
+    intro: {
+      title: 'Pindahan Semarang–Bali tanpa bongkar muat di pelabuhan',
+      paragraphs: [
+        'Rute ke Bali lebih panjang dari rute Jawa mana pun: Trans Jawa sampai Banyuwangi, lalu ferry Ketapang–Gilimanuk, lalu jalan lintas barat Bali menuju Denpasar dan sekitarnya. Yang membuat rute ini berbeda bukan hanya jaraknya, tetapi penyeberangan. Barang yang tidak diikat akan bergerak saat ferry bergoyang, dan barang yang dibongkar di pelabuhan berisiko hilang atau rusak.',
+        'Karena itu kami tidak membongkar muatan di pelabuhan. Armada box naik ke ferry dengan barang tetap terikat di dalamnya, kru mengawal, dan setelah tiba di Gilimanuk perjalanan dilanjutkan ke alamat tujuan. Untuk barang satu kamar, blind van dengan dua kru biasanya cukup; rumah 1–2 kamar memakai engkel box; rumah 3 kamar ke atas atau kantor kecil memakai CDD box.',
+      ],
+      highlights: [
+        {
+          title: 'Muatan diikat untuk ferry',
+          body: 'Goyangan ferry dan tanjakan Bali membuat pengikatan ke rangka armada wajib, bukan opsional.',
+        },
+        {
+          title: 'Jadwal ferry diperhitungkan',
+          body: 'Admin memilih waktu berangkat agar tidak mengejar ferry terakhir dan memberi kabar posisi di Ketapang dan Gilimanuk.',
+        },
+        {
+          title: 'Akses villa & gang Bali dicek',
+          body: 'Gang sempit, aturan banjar, dan parkir di sekitar villa dikonfirmasi sebelum armada berangkat.',
+        },
+        {
+          title: 'Pecah belah dipisah',
+          body: 'Kardus pecah belah tidak ditindih dan diberi label khusus untuk perjalanan panjang.',
+        },
+      ],
+    },
+    included: {
+      title: 'Cakupan pindah Semarang–Bali',
+      description:
+        'Rute antar pulau menuntut persiapan yang berbeda dari pindahan dalam kota. Enam hal ini selalu masuk penawaran.',
+      items: [
+        {
+          title: 'Konsultasi volume & alamat',
+          body: 'Daftar barang dan alamat lengkap di Bali menentukan armada, jadwal ferry, dan akses bongkar.',
+        },
+        {
+          title: 'Packing untuk perjalanan jauh',
+          body: 'Proteksi tambahan pada sudut furnitur dan barang pecah belah.',
+        },
+        {
+          title: 'Pengikatan muatan',
+          body: 'Diikat ke rangka armada, dengan celah diisi bantalan untuk jalan dan ferry.',
+        },
+        {
+          title: 'Armada box tertutup',
+          body: 'Blind van, engkel box, atau CDD box sesuai volume dan akses ke alamat tujuan.',
+        },
+        {
+          title: 'Pengurusan ferry',
+          body: 'Tiket, jadwal, dan penyeberangan Ketapang–Gilimanuk diurus kru; barang tidak dibongkar.',
+        },
+        {
+          title: 'Bongkar & penataan di Bali',
+          body: 'Kru yang sama menurunkan barang dan menyusunnya per ruangan.',
+        },
+      ],
+    },
+    faq: [
+      {
+        id: 'biaya',
+        question: 'Berapa biaya pindah dari Semarang ke Bali?',
+        answer:
+          'Rute antar provinsi tidak kami patok tarifnya di website karena biayanya bergantung pada tujuan, volume, dan jadwal ferry. Kirim daftar barang lewat WhatsApp untuk penawaran tertulis yang sudah mencakup armada, kru, material packing dasar, dan penyeberangan; harga final setelah daftar barang.',
+      },
+      {
+        id: 'durasi',
+        question: 'Berapa lama barang tiba di Bali?',
+        answer:
+          'Sekitar 16–20 jam di jalan dan ferry, tergantung jadwal penyeberangan dan kondisi lalu lintas. Umumnya barang tiba dalam dua hari sejak keberangkatan; cuaca dan antrean ferry bisa menambah waktu. Jadwal tiba disepakati sebelum berangkat.',
+      },
+      {
+        id: 'ferry',
+        question: 'Apakah barang dibongkar saat menyeberang ferry?',
+        answer:
+          'Tidak. Armada box naik ke ferry dengan barang tetap terikat di dalamnya, dan kru mengawal. Tidak ada bongkar muat di Ketapang atau Gilimanuk, sehingga risiko barang tertukar atau rusak di pelabuhan berkurang.',
+      },
+      {
+        id: 'armada',
+        question: 'Armada apa yang dipakai untuk rute ini?',
+        answer:
+          'Blind van untuk barang satu kamar, truk engkel box untuk rumah 1–2 kamar, dan CDD box untuk rumah 3 kamar ke atas atau kantor kecil. Semuanya box tertutup dan bisa menyeberang ferry.',
+      },
+      {
+        id: 'akses',
+        question: 'Bagaimana kalau alamat tujuan di gang sempit atau villa?',
+        answer:
+          'Sampaikan saat konsultasi. Kami cek lebar gang, aturan banjar, dan titik parkir armada. Untuk villa atau kompleks dengan aturan khusus, pengajuan izin bongkar muat bisa kami bantu urus.',
+      },
+      {
+        id: 'gabung',
+        question: 'Bisakah barang saya digabung dengan pengiriman lain?',
+        answer:
+          'Bisa untuk barang sedikit, dan biayanya lebih ringan. Konsekuensinya jadwal tiba kurang pasti. Kalau tanggal kedatangan penting, sebaiknya pakai armada khusus.',
+      },
+    ],
+    related: ['surabaya', 'malang', 'jakarta'],
+  },
 };

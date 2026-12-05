@@ -34,7 +34,7 @@ import { buildRouteStructuredData, serializeJsonLd } from '@/lib/structured-data
  *
  * Everything else is the same skeleton as a service page, which is the point:
  * the shared sections are the same promise on every page, and the unique parts
- * (hero, facts, intro, includes, FAQ) are what stop six corridors from
+ * (hero, facts, intro, includes, FAQ) are what stop seven corridors from
  * competing for the same query.
  */
 export function RoutePage({ dict, route }: { dict: Dictionary; route: RouteContent }) {

@@ -821,7 +821,7 @@ export const SERVICE_CONTENT: Record<ServiceId, ServiceContent> = {
         id: 'rute',
         question: 'Kota tujuan mana saja yang dilayani dari Semarang?',
         answer:
-          'Rute Jawa Tengah–DIY meliputi Solo, Yogyakarta, Magelang, Salatiga, Kudus, Pekalongan, dan Tegal. Antar provinsi mencakup Jabodetabek, Bandung, Surabaya, dan Malang. Kota lain tetap bisa—tulis tujuan Anda untuk penawaran.',
+          'Rute Jawa Tengah–DIY meliputi Solo, Yogyakarta, Magelang, Salatiga, Kudus, Pekalongan, dan Tegal. Antar provinsi mencakup Jabodetabek, Bandung, Surabaya, Malang, dan Bali. Kota lain tetap bisa—tulis tujuan Anda untuk penawaran.',
       },
       {
         id: 'jakarta',
@@ -833,7 +833,7 @@ export const SERVICE_CONTENT: Record<ServiceId, ServiceContent> = {
         id: 'durasi',
         question: 'Berapa lama barang tiba di kota tujuan?',
         answer:
-          'Rute Jateng–DIY umumnya tiba di hari yang sama. Jabodetabek, Bandung, Surabaya, dan Malang biasanya memerlukan satu malam di jalan, tergantung jam keberangkatan dan kondisi lalu lintas.',
+          'Rute Jateng–DIY umumnya tiba di hari yang sama. Jabodetabek, Bandung, Surabaya, dan Malang biasanya memerlukan satu malam di jalan; Bali sekitar dua hari termasuk penyeberangan ferry, tergantung jadwal dan kondisi lalu lintas.',
       },
       {
         id: 'asuransi',

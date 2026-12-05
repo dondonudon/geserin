@@ -299,7 +299,7 @@ export const en: Dictionary = {
     eyebrow: 'Inter-City Routes',
     title: 'Inter-City Moving Routes from Semarang',
     description:
-      'The six routes we run most often, each with its own distance, travel time and price band.',
+      'The seven routes we run most often, each with its own distance, travel time and price band.',
     factsHeading: 'Route summary',
     items: {
       jakarta: {
@@ -331,6 +331,11 @@ export const en: Dictionary = {
         title: 'Semarang – Malang Moving',
         description: '±380 km via Surabaya, arriving the next day.',
         ctaLabel: 'See the Malang route',
+      },
+      bali: {
+        title: 'Semarang – Bali Moving',
+        description: '±700 km via the Trans Java toll road and the Ketapang–Gilimanuk ferry, arriving in two days.',
+        ctaLabel: 'See the Bali route',
       },
     },
     relatedHeading: 'Other routes from Semarang',
