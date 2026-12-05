@@ -4,11 +4,13 @@ import { BrandLogo } from '@/components/BrandLogo';
 import { InstagramIcon } from '@/components/icons/InstagramIcon';
 import { WhatsAppButton } from '@/components/ui/WhatsAppButton';
 import { company } from '@/config/company';
+import { GUIDE_HUB_PATH } from '@/config/guides';
 import { EN_MOVERS_PATH, PRICE_PAGE_PATH } from '@/config/pages';
 import { ROUTE_ORDER, routePath } from '@/config/routes';
 import { servicePath } from '@/config/services';
 import { site } from '@/config/site';
 import { EN_MOVERS } from '@/content/en/movers';
+import { GUIDE_CHROME } from '@/content/guides';
 import type { Dictionary } from '@/i18n/types';
 import { mapsAddressLine } from '@/lib/maps';
 
@@ -134,6 +136,14 @@ export function Footer({ dict }: { dict: Dictionary }) {
                       className="rounded font-semibold text-emerald-400 transition-colors hover:text-emerald-300"
                     >
                       {dict.services.priceLabel}
+                    </Link>
+                  </li>
+                  <li>
+                    <Link
+                      href={GUIDE_HUB_PATH}
+                      className="rounded transition-colors hover:text-emerald-400"
+                    >
+                      {GUIDE_CHROME.hubLabel}
                     </Link>
                   </li>
                 </>

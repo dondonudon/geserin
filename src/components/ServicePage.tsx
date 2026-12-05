@@ -31,19 +31,19 @@ import { buildServiceStructuredData, serializeJsonLd } from '@/lib/structured-da
  * 4. packages + estimator — the conversion engine, reused from the homepage
  * 5. differentiators + process — trust, reused
  * 6. page-specific FAQ — mirrors the `FAQPage` JSON-LD exactly
- * 7. sibling links — so every page is a crawl path to the other five
+ * 7. sibling links — so every page is a crawl path to the other six
  * 8. route links — only on the inter-city hub, which is the sole path to the
  *    six corridor pages
  * 9. coverage — districts and inter-city routes, reused
  *
  * The shared sections carry the site's boilerplate, which is intentional: they
  * are the same promise on every page. The unique parts (hero, intro, includes,
- * FAQ) are what stop six pages from competing for the same query.
+ * FAQ) are what stop seven pages from competing for the same query.
  */
 export function ServicePage({ dict, service }: { dict: Dictionary; service: ServiceContent }) {
   const structuredData = buildServiceStructuredData(dict, service);
   const title = dict.services.items[service.id].title;
-  const summary = localSummary(dict, service.summaryLead);
+  const summary = service.summaryOverride ?? localSummary(dict, service.summaryLead);
   const estimate = serviceEstimate(service.id);
 
   return (
@@ -63,13 +63,22 @@ export function ServicePage({ dict, service }: { dict: Dictionary; service: Serv
             hero={service.hero}
             cardLabel={title}
             estimate={estimate ? { ...estimate, ...service.estimate } : null}
+            quoteCopy={
+              service.id === 'packing'
+                ? {
+                    label: 'Biaya packing',
+                    range: 'Dihitung dari volume barang',
+                    note: 'Kirim daftar atau foto barang lewat WhatsApp; kami beri perkiraan volume dan penawaran sebelum kru datang.',
+                  }
+                : undefined
+            }
             waMessage={`Halo *Geserin*, saya ingin konsultasi ${service.serviceType.toLowerCase()} di Semarang.`}
             sourceSection={`service_hero_${service.id}`}
           />
           <SummaryBlock dict={dict} text={summary} />
           <ServiceIntro intro={service.intro} />
           <ServiceIncludes included={service.included} />
-          <PackagesSection dict={dict} />
+          {service.showPackages === false ? null : <PackagesSection dict={dict} />}
           <CostEstimatorSection dict={dict} />
           <DifferentiatorsSection dict={dict} />
           <HowItWorksSection dict={dict} />

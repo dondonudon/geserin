@@ -53,9 +53,9 @@ export interface EnMoversContent {
 
 export const EN_MOVERS: EnMoversContent = {
   meta: {
-    title: 'Movers in Semarang — House, Apartment & Office Moving | Geserin',
+    title: 'Movers in Semarang — House, Apartment & Office | Geserin',
     description:
-      'English-speaking moving company in Semarang. Fixed price after a survey, crew of 2–6, box trucks only, and an invoice from a registered PT. House, apartment and office moves.',
+      'English-speaking movers in Semarang. Fixed price after a survey, crew of 2–6, box trucks only, and a registered-PT invoice.',
     keywords: [
       'movers semarang',
       'moving company semarang',

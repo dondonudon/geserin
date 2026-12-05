@@ -16,9 +16,9 @@ export const en: Dictionary = {
   alternatePath: '/',
 
   meta: {
-    title: 'Moving Services in Semarang — Home, Room, Office & Inter-City | Geserin',
+    title: 'English-Speaking Moving Company in Semarang | Geserin',
     description:
-      'Full-service moving in Semarang for homes, rooms, apartments and offices: packing, furniture assembly, and a fixed price agreed upfront.',
+      'English-language guide to Geserin moving services in Semarang: house, office, apartment and inter-city moves, with a fixed price agreed upfront.',
     keywords: [
       'moving company semarang',
       'home moving semarang',
@@ -252,8 +252,8 @@ export const en: Dictionary = {
     eyebrow: 'Geserin Services',
     title: 'Moving in Semarang, Whatever the Scale',
     description:
-      'From a single rented room to an office relocation or an inter-city delivery. The detail pages are written in Indonesian — the English page above covers all six in one place.',
-    order: ['rumah', 'kantor', 'kos', 'apartemen', 'murah', 'antar-kota'],
+      'From a single rented room to an office relocation or an inter-city delivery. The detail pages are written in Indonesian — the English page above covers all seven in one place.',
+    order: ['rumah', 'kantor', 'kos', 'apartemen', 'murah', 'packing', 'antar-kota'],
     items: {
       rumah: {
         title: 'Home Moving in Semarang',
@@ -279,6 +279,11 @@ export const en: Dictionary = {
         title: 'Budget Moving in Semarang',
         description: 'Transport-only or fully handled — a clear price either way.',
         ctaLabel: 'See budget options',
+      },
+      packing: {
+        title: 'Packing Services in Semarang',
+        description: 'Fragile, electronics, furniture and wooden-crate packing by the crew.',
+        ctaLabel: 'See packing services',
       },
       'antar-kota': {
         title: 'Inter-City Moving',

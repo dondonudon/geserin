@@ -1,7 +1,9 @@
+import Link from 'next/link';
 import { MapPin, MessageCircle, Milestone, Route, type LucideIcon } from 'lucide-react';
 import { MiniMap } from '@/components/MiniMap';
 import { SectionHeading } from '@/components/ui/SectionHeading';
 import { WhatsAppButton } from '@/components/ui/WhatsAppButton';
+import { AREA_CITY, AREA_ORDER, areaPath } from '@/config/areas';
 import type { CoverageId, Dictionary } from '@/i18n/types';
 
 /**
@@ -27,6 +29,8 @@ const AREAS: readonly { id: CoverageId; icon: LucideIcon; cities: readonly strin
       'Ungaran',
       'Mranggen',
       'Kaliwungu',
+      'Kendal',
+      'Demak',
     ],
   },
   {
@@ -40,6 +44,9 @@ const AREAS: readonly { id: CoverageId; icon: LucideIcon; cities: readonly strin
     cities: ['Jabodetabek', 'Bandung', 'Surabaya', 'Malang'],
   },
 ];
+
+/** The five cities that own a local page. */
+const CITY_TO_AREA = new Map(AREA_ORDER.map((id) => [AREA_CITY[id], id] as const));
 
 export function CoverageSection({ dict }: { dict: Dictionary }) {
   const copy = dict.coverage;
@@ -74,14 +81,28 @@ export function CoverageSection({ dict }: { dict: Dictionary }) {
               </div>
 
               <ul className="flex flex-wrap gap-1.5">
-                {cities.map((city) => (
-                  <li
-                    key={city}
-                    className="rounded-full border border-navy-700 bg-navy-900/60 px-2.5 py-1 text-xs font-medium text-slate-300"
-                  >
-                    {city}
-                  </li>
-                ))}
+                {cities.map((city) => {
+                  const areaId = CITY_TO_AREA.get(city);
+                  const href = areaId && dict.locale === 'id' ? areaPath(areaId) : null;
+
+                  return (
+                    <li
+                      key={city}
+                      className="rounded-full border border-navy-700 bg-navy-900/60 px-2.5 py-1 text-xs font-medium text-slate-300"
+                    >
+                      {href ? (
+                        <Link
+                          href={href}
+                          className="transition-colors hover:text-emerald-300"
+                        >
+                          {city}
+                        </Link>
+                      ) : (
+                        city
+                      )}
+                    </li>
+                  );
+                })}
               </ul>
             </li>
           ))}

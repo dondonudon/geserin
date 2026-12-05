@@ -49,6 +49,16 @@ interface IntentHeroProps {
         note: string;
       }
     | null;
+  /**
+   * Overrides the generic quote card copy when `estimate` is `null`. Packing is
+   * priced by volume, not by destination, so "penawaran sesuai tujuan" would
+   * be the wrong sentence on that page.
+   */
+  quoteCopy?: {
+    label: string;
+    range: string;
+    note: string;
+  };
   waMessage: string;
   /** Analytics source, e.g. `service_hero_rumah` or `route_hero_jakarta`. */
   sourceSection: string;
@@ -66,6 +76,7 @@ export function IntentHero({
   hero,
   cardLabel,
   estimate,
+  quoteCopy,
   waMessage,
   sourceSection,
   primaryAction,
@@ -76,9 +87,9 @@ export function IntentHero({
   const priceCard =
     estimate === null
       ? {
-          label: dict.estimator.quoteLabel,
-          value: dict.estimator.quoteRange,
-          note: dict.estimator.quoteNote,
+          label: quoteCopy?.label ?? dict.estimator.quoteLabel,
+          value: quoteCopy?.range ?? dict.estimator.quoteRange,
+          note: quoteCopy?.note ?? dict.estimator.quoteNote,
         }
       : estimate
         ? {

@@ -22,6 +22,7 @@ export const SERVICE_SLUG: Record<ServiceId, string> = {
   kos: 'jasa-pindah-kos-semarang',
   apartemen: 'jasa-pindah-apartemen-semarang',
   murah: 'jasa-pindah-murah-semarang',
+  packing: 'jasa-packing-semarang',
   'antar-kota': 'jasa-pindah-antar-kota',
 };
 
@@ -46,7 +47,7 @@ type PriceBound = readonly [PropertyType, RouteType];
  * a landing page and the range the estimator produces are the *same* numbers —
  * a price change is made once, in `pricing.ts`, and every page follows.
  */
-const ESTIMATE_BOUNDS: Record<ServiceId, { min: PriceBound; max: PriceBound }> = {
+const ESTIMATE_BOUNDS: Partial<Record<ServiceId, { min: PriceBound; max: PriceBound }>> = {
   // 1–2 bedroom house floor → 3+ bedroom ceiling, in-city.
   rumah: { min: ['rumah1', 'dalam_kota'], max: ['rumah2', 'dalam_kota'] },
   kantor: { min: ['kantor', 'dalam_kota'], max: ['kantor', 'dalam_kota'] },
@@ -56,6 +57,8 @@ const ESTIMATE_BOUNDS: Record<ServiceId, { min: PriceBound; max: PriceBound }> =
   murah: { min: ['kos', 'dalam_kota'], max: ['rumah1', 'dalam_kota'] },
   // Cheapest inter-city room move → dearest office move out of province.
   'antar-kota': { min: ['kos', 'jateng_diy'], max: ['kantor', 'antar_provinsi'] },
+  // packing is an add-on priced by volume and material, not a property move;
+  // the hero asks for a quote instead of showing the wrong band.
 };
 
 /**
@@ -66,6 +69,8 @@ const ESTIMATE_BOUNDS: Record<ServiceId, { min: PriceBound; max: PriceBound }> =
  */
 export function serviceEstimate(id: ServiceId): ServiceEstimate | null {
   const bounds = ESTIMATE_BOUNDS[id];
+  if (!bounds) return null;
+
   const [minProperty, minRoute] = bounds.min;
   const [maxProperty, maxRoute] = bounds.max;
 

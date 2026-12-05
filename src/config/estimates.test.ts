@@ -17,8 +17,9 @@ describe('serviceEstimate', () => {
   });
 
   it('returns null when the page has no published band', () => {
-    // kantor: every cell is quote-only.
+    // kantor: every cell is quote-only; packing is priced by volume, not a move.
     expect(serviceEstimate('kantor')).toBeNull();
+    expect(serviceEstimate('packing')).toBeNull();
     // antar-kota: its ceiling is an office move out of province.
     expect(serviceEstimate('antar-kota')).toBeNull();
   });

@@ -40,9 +40,9 @@ export interface PricePageContent {
 
 export const PRICE_PAGE: PricePageContent = {
   meta: {
-    title: 'Harga Jasa Pindah Semarang 2026 — Daftar Harga Lengkap | Geserin',
+    title: 'Harga Jasa Pindah Semarang 2026 — Daftar Lengkap | Geserin',
     description:
-      'Daftar harga jasa pindah Semarang: kos mulai {kos}, rumah 1–2 kamar {rumah1}, rumah 3 kamar ke atas {rumah2}, antar kota mulai {antarKota}. Sudah termasuk armada, kru, dan packing dasar.',
+      'Daftar harga jasa pindah Semarang 2026 untuk kos, rumah, apartemen, kantor, dan antar kota. Armada, kru, dan packing dasar termasuk. Survei gratis.',
     keywords: [
       'harga jasa pindah semarang',
       'biaya pindah rumah semarang',
@@ -55,7 +55,7 @@ export const PRICE_PAGE: PricePageContent = {
   hero: {
     eyebrow: 'Daftar Harga 2026 · Semarang & Sekitarnya',
     h1: 'Harga Jasa Pindah Semarang, Jelas Sejak Awal',
-    lead: 'Kisaran harga pindah di Semarang untuk kos, rumah, apartemen, dan kantor — angka yang benar-benar kami pakai saat survei, bukan harga teaser. Hanya empat hal yang menggesernya: volume barang, akses lokasi, jarak tempuh, dan tambahan layanan yang Anda pilih.',
+    lead: 'Kisaran harga pindah di Semarang untuk kos, rumah, apartemen, dan kantor — angka yang benar-benar kami pakai saat survei, bukan harga teaser. Hanya lima hal yang menggesernya: volume barang, akses lokasi, jarak tempuh, waktu, dan tambahan layanan yang Anda pilih.',
     bullets: [
       {
         title: 'Harga tetap, bukan perkiraan',
@@ -82,7 +82,7 @@ export const PRICE_PAGE: PricePageContent = {
   factors: {
     title: 'Apa yang membuat harga naik atau turun',
     description:
-      'Ini yang kami tanyakan saat survei. Kalau keempatnya sudah jelas, harga tidak bergerak lagi setelah penawaran.',
+      'Ini yang kami tanyakan saat survei. Kalau kelimanya sudah jelas, harga tidak bergerak lagi setelah penawaran.',
     items: [
       {
         title: 'Volume barang',
@@ -95,6 +95,10 @@ export const PRICE_PAGE: PricePageContent = {
       {
         title: 'Jarak tempuh',
         body: 'Dalam kota Semarang, Jawa Tengah–DIY, atau antar provinsi. Setiap zona punya tarif dasarnya sendiri.',
+      },
+      {
+        title: 'Waktu dan musim',
+        body: 'Akhir bulan, akhir pekan, dan masa kontrak kos habis membuat jadwal kru padat. Tanggal yang lebih fleksibel bisa menurunkan biaya; tanggal yang mengunci satu tim di satu hari menaikkannya.',
       },
       {
         title: 'Tambahan layanan',

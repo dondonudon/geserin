@@ -59,7 +59,7 @@ export const ABOUT_PAGE: AboutPageContent = {
   meta: {
     title: 'Tentang Geserin — Jasa Pindah Semarang oleh PT Pindah Tanpa Drama',
     description:
-      'Geserin adalah jasa pindah di Semarang yang dijalankan PT Pindah Tanpa Drama sejak 2026. Kru dan armada dipanggil per pindahan, harga dikunci di awal, dan klaim punya badan usaha yang bisa ditagih.',
+      'Geserin adalah jasa pindah Semarang oleh PT Pindah Tanpa Drama: kru terlatih, harga dikunci di awal, dan klaim yang punya badan usaha untuk ditagih.',
     keywords: [
       'tentang geserin',
       'pt pindah tanpa drama',
@@ -141,7 +141,7 @@ export const ABOUT_PAGE: AboutPageContent = {
   pricing: {
     title: 'Cara kami menetapkan harga',
     paragraphs: [
-      'Harga ditentukan oleh empat hal: volume barang, akses lokasi, jarak tempuh, dan tambahan layanan yang Anda pilih. Semuanya diperiksa saat survei — gratis untuk area Semarang dan sekitarnya. Setelah itu angkanya dikunci; tidak ada biaya tambahan yang muncul saat barang sudah di atas truk.',
+      'Harga ditentukan oleh lima hal: volume barang, akses lokasi, jarak tempuh, waktu, dan tambahan layanan yang Anda pilih. Semuanya diperiksa saat survei — gratis untuk area Semarang dan sekitarnya. Setelah itu angkanya dikunci; tidak ada biaya tambahan yang muncul saat barang sudah di atas truk.',
       'Rentang harga per jenis properti dan per zona jarak kami terbitkan terbuka di halaman daftar harga, dengan angka yang sama persis seperti yang keluar dari simulasi biaya di situs ini.',
     ],
   },
