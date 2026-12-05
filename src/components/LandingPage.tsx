@@ -12,6 +12,8 @@ import { Navbar } from '@/components/Navbar';
 import { PackagesSection } from '@/components/PackagesSection';
 import { ReviewsSection } from '@/components/ReviewsSection';
 import { ServiceLinks } from '@/components/service/ServiceLinks';
+import { RouteLinks } from '@/components/service/RouteLinks';
+import { ROUTE_ORDER } from '@/config/routes';
 import { SummaryBlock } from '@/components/ui/SummaryBlock';
 import type { Dictionary } from '@/i18n/types';
 import { localSummary } from '@/lib/page-summary';
@@ -49,6 +51,16 @@ export function LandingPage({ dict }: { dict: Dictionary }) {
             description={dict.services.description}
             tone="slate"
           />
+          {dict.locale === 'id' ? (
+            <RouteLinks
+              dict={dict}
+              ids={ROUTE_ORDER}
+              headingId="rute-antar-kota"
+              eyebrow={dict.routes.eyebrow}
+              title={dict.routes.title}
+              description={dict.routes.description}
+            />
+          ) : null}
           <DifferentiatorsSection dict={dict} />
           <PackagesSection dict={dict} />
           <CostEstimatorSection dict={dict} />

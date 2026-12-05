@@ -2,8 +2,12 @@ import { company } from '@/config/company';
 import { EN_MOVERS_PATH, PRICE_PAGE_PATH } from '@/config/pages';
 import { PROPERTY_PRICING, PROPERTY_ORDER } from '@/config/pricing';
 import { routeEstimate, routePath } from '@/config/routes';
+import { areaEstimate, areaPath } from '@/config/areas';
+import { GUIDE_HUB_PATH, guidePath } from '@/config/guides';
 import { serviceEstimate, servicePath } from '@/config/services';
 import type { EnMoversContent } from '@/content/en/movers';
+import type { AreaContent } from '@/content/areas';
+import type { GuideContent } from '@/content/guides';
 import type { RouteContent } from '@/content/routes';
 import type { ServiceContent } from '@/content/services';
 import { site } from '@/config/site';
@@ -284,6 +288,67 @@ export function buildServiceStructuredData(
       { name: dict.services.items[service.id].title, item: url },
     ]),
     faqNode(dict, service.faq),
+  ];
+}
+
+/**
+ * Local area graph: organization + the area's own `Service` + breadcrumb + FAQ.
+ * The `Service` node carries the same zone band the hero renders, and the
+ * city is added to `areaServed` so the markup does not claim only Semarang.
+ */
+export function buildAreaStructuredData(dict: Dictionary, area: AreaContent): unknown[] {
+  const url = `${site.url}${areaPath(area.id)}`;
+
+  return [
+    organisationNode(dict),
+    serviceNode({
+      dict,
+      url,
+      name: area.hero.h1,
+      serviceType: area.serviceType,
+      description: area.meta.description,
+      estimate: areaEstimate(area.id),
+      areaServed: [area.city],
+    }),
+    breadcrumbNode([
+      { name: dict.services.breadcrumbHome, item: site.url },
+      { name: area.title, item: url },
+    ]),
+    faqNode(dict, area.faq),
+  ];
+}
+
+/**
+ * Editorial guide graph: organization + `Article` + breadcrumb + FAQ.
+ *
+ * The article is an editorial object, not a `Service`: it has no offer and no
+ * price, so adding a `Service` node here would claim the guide sells something.
+ * The `dateModified` is the content's own updated date, not the request time.
+ */
+export function buildGuideStructuredData(dict: Dictionary, guide: GuideContent): unknown[] {
+  const url = `${site.url}${guidePath(guide.id)}`;
+
+  return [
+    organisationNode(dict),
+    {
+      '@context': 'https://schema.org',
+      '@type': 'Article',
+      headline: guide.title,
+      description: guide.meta.description,
+      inLanguage: 'id-ID',
+      datePublished: '2026-11-23',
+      dateModified: guide.updated,
+      author: { '@id': organisationId() },
+      publisher: { '@id': organisationId() },
+      mainEntityOfPage: url,
+      image: `${site.url}/og-image.png`,
+    },
+    breadcrumbNode([
+      { name: dict.services.breadcrumbHome, item: site.url },
+      { name: 'Panduan', item: `${site.url}${GUIDE_HUB_PATH}` },
+      { name: guide.title, item: url },
+    ]),
+    faqNode(dict, guide.faq),
   ];
 }
 

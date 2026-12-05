@@ -251,7 +251,7 @@ export const id: Dictionary = {
     title: 'Jasa Pindah Semarang untuk Setiap Skala',
     description:
       'Dari satu kamar kos sampai relokasi kantor dan pengiriman antar kota—pilih halaman yang paling sesuai dengan kebutuhan Anda.',
-    order: ['rumah', 'kantor', 'kos', 'apartemen', 'murah', 'antar-kota'],
+    order: ['rumah', 'kantor', 'kos', 'apartemen', 'murah', 'packing', 'antar-kota'],
     items: {
       rumah: {
         title: 'Jasa Pindah Rumah Semarang',
@@ -277,6 +277,11 @@ export const id: Dictionary = {
         title: 'Jasa Pindah Murah Semarang',
         description: 'Angkut standar tanpa packing, atau terima beres—harga jelas di awal.',
         ctaLabel: 'Lihat opsi hemat',
+      },
+      packing: {
+        title: 'Jasa Packing Semarang',
+        description: 'Packing barang pecah belah, elektronik, furnitur, dan packing kayu.',
+        ctaLabel: 'Lihat jasa packing',
       },
       'antar-kota': {
         title: 'Jasa Pindah Antar Kota',

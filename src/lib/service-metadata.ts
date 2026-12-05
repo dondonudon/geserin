@@ -1,10 +1,14 @@
 import type { Metadata } from 'next';
 import { routePath } from '@/config/routes';
 import { site } from '@/config/site';
+import { areaPath } from '@/config/areas';
+import { GUIDE_HUB_PATH, guidePath } from '@/config/guides';
 import { servicePath } from '@/config/services';
 import { company } from '@/config/company';
 import { EN_MOVERS_PATH, PRICE_PAGE_PATH } from '@/config/pages';
 import type { RouteContent } from '@/content/routes';
+import type { AreaContent } from '@/content/areas';
+import type { GuideContent } from '@/content/guides';
 import type { AboutPageContent } from '@/content/about-page';
 import type { PricePageContent } from '@/content/pricing-page';
 import type { EnMoversContent } from '@/content/en/movers';
@@ -85,6 +89,18 @@ export function buildServiceMetadata(service: ServiceContent): Metadata {
 
 export function buildRouteMetadata(route: RouteContent): Metadata {
   return buildIntentMetadata({ meta: route.meta, path: routePath(route.id) });
+}
+
+export function buildAreaMetadata(area: AreaContent): Metadata {
+  return buildIntentMetadata({ meta: area.meta, path: areaPath(area.id) });
+}
+
+export function buildGuideMetadata(guide: GuideContent): Metadata {
+  return buildIntentMetadata({ meta: guide.meta, path: guidePath(guide.id) });
+}
+
+export function buildGuideHubMetadata(meta: IntentMeta): Metadata {
+  return buildIntentMetadata({ meta, path: GUIDE_HUB_PATH });
 }
 
 /**

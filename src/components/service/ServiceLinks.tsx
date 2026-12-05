@@ -15,7 +15,7 @@ interface ServiceLinksProps {
 
 /**
  * Service-page link grid. Used twice:
- * - homepage, linking to all six intent pages (this is what gives them crawl
+ * - homepage, linking to all seven intent pages (this is what gives them crawl
  *   depth and keyword-bearing anchor text);
  * - intent pages, linking to three siblings so no page is a dead end.
  */

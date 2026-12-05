@@ -36,7 +36,14 @@ export type ChecklistId = 'furniture' | 'boxing' | 'loading' | 'unload';
 export type DifferentiatorId = 'packing' | 'price' | 'assembly' | 'inventory';
 export type PackageId = 'kos' | 'rumah2' | 'kantor';
 /** Intent pages under `/jasa-pindah-*`. Routes live in `src/config/services.ts`. */
-export type ServiceId = 'rumah' | 'kantor' | 'kos' | 'apartemen' | 'murah' | 'antar-kota';
+export type ServiceId =
+  | 'rumah'
+  | 'kantor'
+  | 'kos'
+  | 'apartemen'
+  | 'murah'
+  | 'packing'
+  | 'antar-kota';
 /** Inter-city pages under `/jasa-pindah-semarang-*`. Routes in `src/config/routes.ts`. */
 export type CorridorId = 'jakarta' | 'surabaya' | 'bandung' | 'solo' | 'jogja' | 'malang' | 'bali';
 export type StepId = 'consult' | 'lock' | 'load' | 'deliver';

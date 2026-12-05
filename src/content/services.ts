@@ -35,6 +35,16 @@ export interface ServiceContent {
    * by `localSummary()` from `pricing.ts` — never type a price here.
    */
   summaryLead: string;
+  /**
+   * Replaces the summary paragraph when the page has no property-price sentence
+   * to append (packing is an add-on, not a move with a published band).
+   */
+  summaryOverride?: string;
+  /**
+   * `false` on pages where the property packages are the wrong cross-sell
+   * (packing), so the shared package grid is omitted.
+   */
+  showPackages?: boolean;
   /** H2 above the page-specific FAQ accordion. */
   faqTitle: string;
   /**
@@ -854,5 +864,147 @@ export const SERVICE_CONTENT: Record<ServiceId, ServiceContent> = {
      * site would reach them — they would exist only in the sitemap.
      */
     routeLinks: ROUTE_ORDER,
+  },
+  packing: {
+    id: 'packing',
+    meta: {
+      title: 'Jasa Packing Semarang — Pecah Belah & Packing Kayu | Geserin',
+      description:
+        'Jasa packing Semarang untuk barang pecah belah, elektronik, furnitur, dan packing kayu. Material tebal, kru datang ke lokasi, harga dihitung per volume.',
+      keywords: [
+        'jasa packing semarang',
+        'jasa packing kayu semarang',
+        'jasa packing barang semarang',
+        'packing barang pindahan semarang',
+        'jasa bungkus barang pindahan',
+        'packing elektronik semarang',
+      ],
+    },
+    serviceType: 'Jasa Packing Barang',
+    summaryLead:
+      'Jasa packing Semarang untuk barang pecah belah, elektronik, dan furnitur, dikerjakan kru yang sama dengan jasa pindah Geserin.',
+    summaryOverride:
+      'Jasa packing Semarang untuk barang pecah belah, elektronik, dan furnitur, dikerjakan kru yang sama dengan jasa pindah Geserin. Material tebal dan packing kayu tersedia; harga dihitung dari volume dan jenis barang.',
+    faqTitle: 'Pertanyaan seputar jasa packing',
+    estimate: {
+      label: 'Estimasi packing',
+      note: 'Dihitung dari volume dan jenis barang; kirim daftar barang untuk penawaran.',
+    },
+    hero: {
+      eyebrow: 'Packing & crating · Semarang',
+      h1: 'Jasa Packing Semarang, Barang Aman Sampai Tujuan',
+      lead: 'Kardus tebal, bubble wrap, dan packing kayu untuk barang pecah belah, elektronik, dan furnitur. Kru datang ke lokasi, mencatat barang, dan menyerahkan semuanya siap dimuat.',
+      bullets: [
+        {
+          title: 'Packing di lokasi, bukan di gudang',
+          body: 'Kru mengemas di tempat Anda, sehingga barang tidak berpindah dua kali sebelum dimuat.',
+        },
+        {
+          title: 'Packing kayu untuk barang rapuh',
+          body: 'Peti dibuat sesuai ukuran barang untuk pecah belah, elektronik, atau barang bernilai.',
+        },
+        {
+          title: 'Bisa packing saja',
+          body: 'Tidak harus memakai armada Geserin; barang diserahkan siap dimuat.',
+        },
+      ],
+    },
+    intro: {
+      title: 'Packing yang mengikuti cara barang Anda bergerak',
+      paragraphs: [
+        'Packing bukan sekadar memasukkan barang ke kardus. Barang pecah belah perlu lapisan tebal dan sekat, elektronik perlu pelindung benturan dan kelembapan, sedangkan furnitur perlu dibongkar sebagian dan dibungkus agar sudutnya tidak merusak barang lain. Kru Geserin memeriksa barang di lokasi sebelum menentukan material yang dipakai.',
+        'Layanan ini bisa berdiri sendiri atau menyambung ke jasa pindah rumah dan jasa pindah kantor. Jika Anda hanya butuh barang dikemas, kru datang, mencatat, dan menyerahkan barang siap dimuat oleh armada yang sudah Anda siapkan. Jika Anda memakai jasa pindah Geserin, packing langsung terhubung ke bongkar muat dan pemasangan di lokasi tujuan.',
+        'Packing kayu tersedia untuk barang yang tidak boleh tertumpuk atau mudah retak. Peti dibuat sesuai ukuran barang dan dilabeli; barang bernilai khusus dicatat dalam inventaris agar pengecekan di tujuan lebih mudah. Semua material dan volume kerja dihitung sebelum harga disepakati, bukan setelah barang selesai dikemas.',
+      ],
+      highlights: [
+        {
+          title: 'Datang ke lokasi',
+          body: 'Kru mengemas di tempat, tidak memindahkan barang ke gudang.',
+        },
+        {
+          title: 'Bukan satu ukuran',
+          body: 'Material dan jumlah lapisan mengikuti jenis barang.',
+        },
+        {
+          title: 'Bisa packing saja',
+          body: 'Tanpa angkut jalan, tanpa biaya tambahan yang tidak dibutuhkan.',
+        },
+        {
+          title: 'Lanjut ke pemasangan',
+          body: 'Paket lengkap dengan jasa pindah yang sama.',
+        },
+      ],
+    },
+    included: {
+      title: 'Yang termasuk dalam jasa packing',
+      description:
+        'Packing dikerjakan di lokasi dengan material yang dibawa kru. Volume dan jenis barang menentukan jumlah material, bukan daftar paket yang kaku.',
+      items: [
+        {
+          title: 'Pemeriksaan barang dan volume',
+          body: 'Kru mencatat barang di lokasi untuk menentukan material dan perkiraan waktu kerja.',
+        },
+        {
+          title: 'Kardus, bubble wrap, dan stretch film',
+          body: 'Material tebal untuk pembungkusan per item, termasuk pita perekat dan sekat.',
+        },
+        {
+          title: 'Pembungkusan barang pecah belah',
+          body: 'Setiap item diberi lapisan dan sekat agar tidak saling bergesekan di dalam kardus.',
+        },
+        {
+          title: 'Packing kayu',
+          body: 'Peti dibuat untuk barang rapuh atau bernilai yang tidak boleh tertumpuk.',
+        },
+        {
+          title: 'Pelabelan dan inventaris',
+          body: 'Setiap kardus dan peti diberi label serta dicatat dalam daftar barang.',
+        },
+        {
+          title: 'Koordinasi dengan kru angkut',
+          body: 'Jika lanjut ke jasa pindah, barang diserahkan langsung ke kru yang sama.',
+        },
+      ],
+    },
+    faq: [
+      {
+        id: 'biaya',
+        question: 'Berapa biaya jasa packing Semarang?',
+        answer:
+          'Biaya dihitung dari volume barang, jenis material, dan kebutuhan packing kayu. Kirim daftar atau foto barang lewat WhatsApp; kami beri perkiraan volume dan penawaran sebelum kru datang, sehingga tidak ada biaya yang muncul setelah pekerjaan selesai.',
+      },
+      {
+        id: 'packing-saja',
+        question: 'Apakah bisa hanya packing tanpa angkut?',
+        answer:
+          'Bisa. Kru datang ke lokasi, mengemas barang, dan menyerahkan siap dimuat. Angkut bisa Anda atur sendiri atau lanjutkan dengan jasa pindah Geserin dalam satu jadwal.',
+      },
+      {
+        id: 'kayu',
+        question: 'Apakah tersedia packing kayu?',
+        answer:
+          'Ya. Peti kayu dibuat untuk barang rapuh, barang bernilai, atau barang yang tidak boleh tertumpuk. Ukuran dan jumlah peti disepakati dari hasil pemeriksaan barang, bukan dari daftar standar.',
+      },
+      {
+        id: 'elektronik',
+        question: 'Apakah elektronik dan barang pecah belah aman?',
+        answer:
+          'Barang pecah belah dibungkus per item dengan sekat, sedangkan elektronik memakai pelindung benturan dan kelembapan. Jika barang masih memiliki dus asli, dus tetap dipakai sebagai lapisan pertama agar bentuknya terjaga.',
+      },
+      {
+        id: 'durasi',
+        question: 'Berapa lama proses packing?',
+        answer:
+          'Tergantung volume. Kamar kos atau studio biasanya selesai dalam satu kunjungan; rumah penuh atau kantor bisa butuh satu hari kerja penuh. Jadwal ditentukan setelah volume barang diketahui.',
+      },
+      {
+        id: 'area',
+        question: 'Area mana yang dilayani?',
+        answer:
+          'Semarang, Ungaran, Salatiga, Magelang, Kendal, dan Demak. Untuk luar area tersebut, packing bisa digabung dengan jasa pindah antar kota yang sudah menjangkau rute Jawa Tengah–DIY dan luar kota.',
+      },
+    ],
+    related: ['rumah', 'kantor', 'antar-kota'],
+    showPackages: false,
   },
 };
