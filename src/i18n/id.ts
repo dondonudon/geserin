@@ -297,7 +297,7 @@ export const id: Dictionary = {
     eyebrow: 'Rute Antar Kota',
     title: 'Rute Pindah Antar Kota dari Semarang',
     description:
-      'Enam rute yang paling sering kami layani, masing-masing dengan jarak, waktu tempuh, dan kisaran biaya sendiri.',
+      'Tujuh rute yang paling sering kami layani, masing-masing dengan jarak, waktu tempuh, dan kisaran biaya sendiri.',
     factsHeading: 'Ringkasan rute',
     items: {
       jakarta: {
@@ -329,6 +329,11 @@ export const id: Dictionary = {
         title: 'Jasa Pindah Semarang – Malang',
         description: '±380 km lewat Surabaya, tiba hari berikutnya.',
         ctaLabel: 'Lihat rute Malang',
+      },
+      bali: {
+        title: 'Jasa Pindah Semarang – Bali',
+        description: '±700 km lewat Trans Jawa dan ferry Ketapang–Gilimanuk, tiba dalam dua hari.',
+        ctaLabel: 'Lihat rute Bali',
       },
     },
     relatedHeading: 'Rute lain dari Semarang',

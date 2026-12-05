@@ -176,13 +176,13 @@ export function Footer({ dict }: { dict: Dictionary }) {
         </div>
 
         {/*
-          The corridors as one line rather than a six-item list. They stay
+          The corridors as one line rather than a seven-item list. They stay
           crawlable and reachable from every page, without turning the footer
           into a second sitemap.
 
           Suppressed on English pages: the corridor pages are written in
-          Indonesian, so offering six of them to a visitor who arrived for an
-          English page would hand them six dead ends.
+          Indonesian, so offering seven of them to a visitor who arrived for an
+          English page would hand them seven dead ends.
         */}
         {isEnglish ? null : (
           <nav

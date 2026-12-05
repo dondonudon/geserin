@@ -40,7 +40,7 @@ describe('routeEstimate', () => {
   });
 
   it('asks for a quote on every antar-provinsi corridor', () => {
-    for (const id of ['jakarta', 'surabaya', 'bandung', 'malang'] as const) {
+    for (const id of ['jakarta', 'surabaya', 'bandung', 'malang', 'bali'] as const) {
       expect(routeEstimate(id), id).toBeNull();
     }
   });
@@ -48,6 +48,6 @@ describe('routeEstimate', () => {
   it('covers every corridor exactly once', () => {
     const priced = ROUTE_ORDER.filter((id) => routeEstimate(id) !== null).sort();
     expect(priced).toEqual(['jogja', 'solo']);
-    expect(ROUTE_ORDER).toHaveLength(6);
+    expect(ROUTE_ORDER).toHaveLength(7);
   });
 });

@@ -19,7 +19,7 @@ import { site } from '@/config/site';
  * Google learns to ignore — and it is simply untrue. Bump this constant when
  * page copy actually changes.
  */
-const CONTENT_UPDATED_AT = '2026-11-25';
+const CONTENT_UPDATED_AT = '2026-12-05';
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const lastModified = CONTENT_UPDATED_AT;
