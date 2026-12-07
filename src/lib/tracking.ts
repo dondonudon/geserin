@@ -4,8 +4,9 @@
  * The important rule in this file: a WhatsApp click must never be allowed to
  * outrun its analytics beacons. Mobile in-app browsers (Instagram / Facebook
  * WebView, iOS Safari) suspend JavaScript the moment `wa.me` hands over to the
- * native app, so the redirect is always delayed until the Google Ads
- * `event_callback` fires *or* a guaranteed 300 ms timeout elapses.
+ * native app, so the redirect is always delayed by a short timeout after the
+ * click hand-off starts. Lead conversions are not sent from this file; the
+ * dashboard fires `generate_lead` only after a click is claimed by a lead.
  */
 
 import { analytics, site } from '@/config/site';
@@ -261,10 +262,10 @@ function fbq(...args: unknown[]): void {
 /**
  * GA4 client id, from `_ga=GA1.2.1234567890.1699999999` → `1234567890.1699999999`.
  *
- * Sent with the server-side lead event so it is attributed to the same visitor
- * whose page views gtag already delivered. Falls back to a stored random id when
- * the cookie is missing (consent mode, blocked storage), which is still better
- * than an event without an identity.
+ * Stored on the click-ref row so the dashboard can report a real lead against
+ * the same visitor whose page views gtag already delivered. Falls back to a
+ * stored random id when the cookie is missing (consent mode, blocked storage),
+ * which is still better than an event without an identity.
  */
 function getGaClientId(): string {
   const fromCookie = document.cookie.match(/_ga=GA\d\.\d\.(\d+\.\d+)/)?.[1];
@@ -504,40 +505,8 @@ export function withRefTag(message: string, tag: string): string {
 }
 
 /**
- * Records the lead server-side.
- *
- * `gtag('event', 'generate_lead', …)` never reaches Google on this site: gtag
- * batches for seconds while the click navigates to WhatsApp in 300 ms, so the
- * batch dies with the page (measured — after a real click, no collect request is
- * ever issued). `/api/analytics/lead` forwards the event through the Measurement
- * Protocol instead, which has no page to lose.
+ * Micro-conversion, e.g. the first time someone changes the estimator.
  */
-function sendServerLeadEvent(sourceSection: string, estimatedValue: number): void {
-  if (!isBrowser()) return;
-
-  try {
-    void fetch('/api/analytics/lead', {
-      method: 'POST',
-      // Survives the hand-off; `text/plain` keeps it a simple request with no
-      // preflight eating into the ~300 ms the page has before the app switch.
-      keepalive: true,
-      headers: { 'content-type': 'text/plain;charset=UTF-8' },
-      body: JSON.stringify({
-        clientId: getGaClientId(),
-        sessionId: getGaSessionId(),
-        eventLabel: sourceSection,
-        value: estimatedValue,
-        aiSource: getAttribution().ai_source ?? null,
-      }),
-    }).catch(() => {
-      // Analytics must never be the reason a lead fails.
-    });
-  } catch {
-    // JSON.stringify / fetch can throw on exotic browsers — ignore.
-  }
-}
-
-/** Micro-conversion, e.g. the first time someone changes the estimator. */
 export function trackMicroConversion(eventName: string, details: Record<string, unknown> = {}): void {
   fbq('trackCustom', eventName, details);
   gtag('event', eventName, details);
@@ -584,12 +553,12 @@ function persistLead({
 }
 
 /**
- * Fires every configured lead signal, then hands the user to WhatsApp.
+ * Starts the click touch and lead persistence, then hands the user to WhatsApp.
+ * Lead conversions are reported later, only after a click is claimed.
  * Never use a raw `<a href="https://wa.me/...">` on a primary CTA.
  */
 export function handleWhatsAppConversion({
   sourceSection,
-  estimatedValue = 0,
   message,
   contact,
   leadContext,
@@ -622,30 +591,11 @@ export function handleWhatsAppConversion({
     window.location.href = whatsappUrl;
   };
 
-  // 1. Meta Pixel — Lead with dynamic value for value-based bidding.
-  fbq('track', 'Lead', {
-    content_name: sourceSection,
-    value: estimatedValue,
-    currency: 'IDR',
-  });
+  // 1. No lead conversion is fired here. A WhatsApp open is not a lead: the
+  //    dashboard fires `generate_lead` only after a click is claimed by a lead.
+  //    Keeping the pixel and Ads conversion here would count every hand-off as
+  //    a conversion again.
 
-  // 2. GA4 lead event, sent by our own server.
-  //
-  // Deliberately not `gtag(...)`: the browser loses it on every click (see
-  // `sendServerLeadEvent`). `event_label` carries the section and GA4's own
-  // `page_location` carries the page.
-  sendServerLeadEvent(sourceSection, estimatedValue);
-
-  // 3. Google Ads conversion with callback-driven redirect.
-  if (analytics.googleAdsSendTo) {
-    gtag('event', 'conversion', {
-      send_to: analytics.googleAdsSendTo,
-      value: estimatedValue,
-      currency: 'IDR',
-      event_callback: executeRedirect,
-    });
-  }
-
-  // 4. Guaranteed fallback: beacons have ~300 ms before the app switch.
+  // 2. Guaranteed fallback: beacons have ~300 ms before the app switch.
   window.setTimeout(executeRedirect, 300);
 }
