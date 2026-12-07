@@ -2,23 +2,18 @@ import { NextResponse } from 'next/server';
 import { analytics, site } from '@/config/site';
 
 /**
- * Server-side `generate_lead` for GA4.
+ * Server-side `generate_lead` relay for a claimed lead.
  *
- * The event cannot be sent from the browser. Measured on the live site: gtag
- * batches, the WhatsApp hand-off navigates ~300 ms later, and the batch dies
- * with the page. `event_callback` is no help — it fires ~12 ms after the call,
- * long before any `/g/collect` request is issued, and after a real click no hit
- * ever leaves. Every other CTA event would be a guess; this one is the business.
+ * The dashboard owns the lead and the click claim. Once a click-ref row is
+ * claimed, `geserin-ops` calls this endpoint server-to-server with that row's
+ * GA client/session identity; this route forwards the event through the
+ * Measurement Protocol. The public site does not call it on the WhatsApp
+ * hand-off, because an open is not a lead.
  *
- * So it goes through the Measurement Protocol, where nothing can navigate away.
- * Two side benefits: it works when an ad blocker kills gtag.js (the visitor still
- * reaches WhatsApp), and it cannot be lost to a slow phone.
- *
- * `client_id` is read from the `_ga` cookie on the client so the lead is
- * attributed to the same visitor as the page views already collected.
- * `session_id` is read the same way, via `gtag('get', …)`: without it the event
- * is attached to the client but to no session, which lands every lead in GA4's
- * "Unassigned" channel and makes the paid funnel unreadable above the click.
+ * `client_id` is read from the `_ga` cookie on the client and stored on the
+ * click-ref row; `session_id` is captured from gtag when it is already known.
+ * Without the session the event is attached to the client but not the paid
+ * session, which is why the dashboard sends both when available.
  *
  * The measurement ID is public — it is in every page's HTML. The `api_secret` is
  * not, and must stay server-side: never prefix it with NEXT_PUBLIC_.
